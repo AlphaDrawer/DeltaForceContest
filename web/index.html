@@ -1,0 +1,1426 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>纵横巅峰赛 · 香港大学打洲社 | Delta Force Society, HKU</title>
+  <style>
+    @font-face {
+      font-family: 'LeagueGothic';
+      src: url('assets/fonts/LeagueGothic-Regular.ttf') format('truetype');
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'LeagueGothicItalic';
+      src: url('assets/fonts/LeagueGothic-Italic.otf') format('opentype');
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'ZalandoBlack';
+      src: url('assets/fonts/ZalandoSansExpanded-Black.ttf') format('truetype');
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'ZalandoMedium';
+      src: url('assets/fonts/ZalandoSansExpanded-Medium.ttf') format('truetype');
+      font-display: swap;
+    }
+
+    :root {
+      --brand-green: #04FF8A;
+      --brand-green-mid: #0BDC7A;
+      --deep-green: #1C774B;
+      --dark-green: #171D1A;
+      --dark-green-box: #152720;
+      --panel-card: #1F2622;
+      --electric-blue: #292BF9;
+      --alert-orange: #FB9701;
+      --charcoal: #181818;
+      --warm-gray: #D7D0CA;
+      --white: #FFFFFF;
+      --gold: #F5C451;
+      --silver: #C8D0D8;
+      --bronze: #D98A4E;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    html, body {
+      width: 100%;
+      max-width: 100%;
+      background: var(--dark-green);
+      color: var(--white);
+      font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+      line-height: 1.5;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .container {
+      width: 100%;
+      max-width: min(100vw, 1060px);
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    /* ================= 管理员隐藏栏 (?admin=1) ================= */
+    .admin-bar {
+      display: none;
+      background: #101211;
+      border-bottom: 2px solid var(--alert-orange);
+      padding: 10px 16px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    body.is-admin .admin-bar { display: block; }
+    .admin-bar-inner {
+      max-width: 1060px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .admin-label {
+      font-family: 'ZalandoBlack', sans-serif;
+      font-size: 11px;
+      color: var(--alert-orange);
+      letter-spacing: 0.6px;
+    }
+    .admin-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .admin-btn {
+      background: var(--brand-green);
+      color: var(--charcoal);
+      border: none;
+      padding: 7px 14px;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .admin-btn.secondary {
+      background: #272D2A;
+      color: var(--warm-gray);
+      border: 1px solid rgba(255,255,255,0.2);
+    }
+
+    /* ================= 模块 1：首屏 HERO ================= */
+    .hero {
+      position: relative;
+      background: linear-gradient(150deg, var(--brand-green) 0%, var(--brand-green-mid) 100%);
+      color: var(--charcoal);
+      overflow: hidden;
+      padding-bottom: 42px;
+    }
+
+    /* 超大背景字（海报同款 LeagueGothic） */
+    .hero-bg-type {
+      position: absolute;
+      left: -8px;
+      top: 46px;
+      font-family: 'LeagueGothic', sans-serif;
+      font-size: 160px;
+      line-height: 0.82;
+      color: rgba(17, 45, 31, 0.12);
+      letter-spacing: 2px;
+      pointer-events: none;
+      user-select: none;
+      z-index: 0;
+      white-space: nowrap;
+    }
+
+    .hero-dither {
+      position: absolute;
+      right: -90px;
+      top: -20px;
+      width: 560px;
+      max-width: none;
+      mix-blend-mode: multiply;
+      opacity: 0.18;
+      pointer-events: none;
+      user-select: none;
+      z-index: 1;
+    }
+
+    /* 干员麦晓雯几何裁切主视觉 */
+    .hero-operator {
+      position: absolute;
+      right: -54px;
+      bottom: 4px;
+      height: 360px;
+      width: auto;
+      max-width: none;
+      pointer-events: none;
+      user-select: none;
+      z-index: 3;
+      filter: drop-shadow(-8px 8px 0 rgba(24, 24, 24, 0.22));
+      opacity: 0.92;
+    }
+
+    .topbar {
+      position: relative;
+      z-index: 10;
+      border-bottom: 1.5px solid rgba(24, 24, 24, 0.22);
+      padding: 12px 0;
+    }
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .topbar-tag {
+      background: var(--charcoal);
+      color: var(--brand-green);
+      font-family: 'ZalandoBlack', sans-serif;
+      font-size: 11px;
+      padding: 4px 9px;
+      flex-shrink: 0;
+    }
+    .topbar-title {
+      font-family: 'ZalandoMedium', sans-serif;
+      font-size: 11px;
+      letter-spacing: 0.4px;
+      color: var(--charcoal);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .brand-logo {
+      display: none;
+      height: 24px;
+      width: auto;
+      flex-shrink: 0;
+    }
+    body.show-logo .brand-logo { display: block; }
+
+    .hero-content {
+      position: relative;
+      z-index: 10;
+      padding-top: 26px;
+    }
+
+    .hero-badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .date-pill {
+      background: var(--charcoal);
+      color: var(--brand-green);
+      font-size: 13px;
+      font-weight: 800;
+      padding: 5px 12px;
+      letter-spacing: 0.4px;
+    }
+    .demo-pill {
+      display: none;
+      background: var(--alert-orange);
+      color: var(--charcoal);
+      font-family: 'ZalandoBlack', sans-serif;
+      font-size: 11px;
+      padding: 5px 10px;
+    }
+    body.is-demo .demo-pill { display: inline-block; }
+
+    .hero-title-wrap {
+      position: relative;
+      padding-left: 12px;
+      padding-top: 8px;
+      margin-bottom: 20px;
+    }
+    /* 橙色像素阶梯直角框（海报同款） */
+    .pixel-bracket {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 28px;
+      height: 28px;
+      pointer-events: none;
+    }
+    .pixel-bracket::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 24px;
+      height: 5px;
+      background: var(--alert-orange);
+    }
+    .pixel-bracket::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 5px;
+      height: 24px;
+      background: var(--alert-orange);
+    }
+    .hero-title-block {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 7px;
+    }
+    .title-blue-tag {
+      background: var(--electric-blue);
+      color: var(--white);
+      font-family: 'ZalandoBlack', sans-serif;
+      font-size: 11px;
+      letter-spacing: 0.8px;
+      padding: 3px 10px;
+      display: inline-block;
+      box-shadow: 3px 3px 0 var(--charcoal);
+    }
+    .hero-h1 {
+      background: var(--charcoal);
+      color: var(--brand-green);
+      font-size: 40px;
+      font-weight: 900;
+      line-height: 1.06;
+      padding: 8px 18px;
+      letter-spacing: -0.5px;
+      display: inline-block;
+      box-shadow: 4px 4px 0 rgba(24, 24, 24, 0.25);
+    }
+    .hero-sub {
+      background: var(--white);
+      color: var(--charcoal);
+      font-size: 17px;
+      font-weight: 900;
+      padding: 6px 14px;
+      line-height: 1.25;
+      display: inline-block;
+      border-left: 4px solid var(--electric-blue);
+    }
+
+    /* 3 状态自动倒计时条（HUD 放大版） */
+    .countdown-card {
+      position: relative;
+      background: rgba(24, 24, 24, 0.96);
+      color: var(--white);
+      padding: 16px 18px;
+      border: 1px solid rgba(4, 255, 138, 0.32);
+      border-left: 6px solid var(--alert-orange);
+      margin-bottom: 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 8px;
+      box-shadow: 5px 5px 0 rgba(24, 24, 24, 0.28);
+    }
+    .countdown-card::after {
+      content: "";
+      position: absolute;
+      right: 8px;
+      bottom: 8px;
+      width: 14px;
+      height: 14px;
+      border-right: 2px solid var(--brand-green);
+      border-bottom: 2px solid var(--brand-green);
+      opacity: 0.7;
+    }
+    .cd-status {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--warm-gray);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      letter-spacing: 0.4px;
+    }
+    .cd-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--brand-green);
+      display: inline-block;
+      box-shadow: 0 0 8px var(--brand-green);
+      animation: cdPulse 1.8s ease-in-out infinite;
+    }
+    @keyframes cdPulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.85); }
+    }
+    .cd-dot.ended {
+      background: var(--warm-gray);
+      box-shadow: none;
+      animation: none;
+    }
+    .cd-timer {
+      font-family: 'ZalandoBlack', 'PingFang SC', monospace;
+      font-size: 30px;
+      line-height: 1.05;
+      color: var(--brand-green);
+      letter-spacing: 1px;
+    }
+
+    /* 主操作按钮 */
+    .hero-cta-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 10px;
+      font-size: 14px;
+      font-weight: 900;
+      cursor: pointer;
+      border: none;
+      text-align: center;
+      white-space: nowrap;
+      transition: transform 0.12s ease, opacity 0.12s ease;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary {
+      background: var(--charcoal);
+      color: var(--brand-green);
+    }
+    .btn-blue {
+      background: var(--electric-blue);
+      color: var(--white);
+    }
+    .btn-outline {
+      background: transparent;
+      color: var(--white);
+      border: 1.5px solid rgba(4, 255, 138, 0.5);
+    }
+
+    /* 轻量数据概览条 */
+    .stats-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      background: rgba(24, 24, 24, 0.12);
+      border: 1px solid rgba(24, 24, 24, 0.22);
+      padding: 10px 12px;
+    }
+    .stat-item {
+      display: flex;
+      flex-direction: column;
+    }
+    .stat-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: rgba(24, 24, 24, 0.78);
+    }
+    .stat-val {
+      font-family: 'ZalandoBlack', 'PingFang SC', sans-serif;
+      font-size: 16px;
+      color: var(--charcoal);
+      margin-top: 2px;
+    }
+
+    /* 海报同款荧光绿故障条带 */
+    .glitch-bar {
+      position: absolute;
+      height: 5px;
+      background: var(--charcoal);
+      opacity: 0.22;
+      z-index: 11;
+      pointer-events: none;
+    }
+    .gb-1 { left: 18px; bottom: 26px; width: 96px; }
+    .gb-2 { left: 140px; bottom: 20px; width: 42px; background: var(--electric-blue); opacity: 0.7; }
+    .gb-3 { right: 24px; bottom: 24px; width: 68px; }
+
+    .hero-bottom-step {
+      position: absolute;
+      left: 0; right: 0; bottom: 0;
+      height: 16px;
+      background: var(--dark-green);
+      clip-path: polygon(
+        0 60%, 14% 60%, 14% 15%, 26% 15%, 26% 70%,
+        45% 70%, 45% 0%, 58% 0%, 58% 55%,
+        76% 55%, 76% 20%, 88% 20%, 88% 65%, 100% 65%,
+        100% 100%, 0 100%
+      );
+      z-index: 12;
+    }
+
+    /* ================= 主体深墨绿区域 ================= */
+    .main-section {
+      padding: 26px 0 36px;
+      width: 100%;
+      overflow-x: hidden;
+      background-color: var(--dark-green);
+      background-image: radial-gradient(rgba(4, 255, 138, 0.06) 1px, transparent 1.2px);
+      background-size: 8px 8px;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .sl-box {
+      background: var(--brand-green);
+      color: var(--charcoal);
+      font-size: 16px;
+      font-weight: 900;
+      padding: 4px 12px;
+      flex-shrink: 0;
+    }
+    .sl-en {
+      font-family: 'ZalandoMedium', sans-serif;
+      font-size: 11px;
+      color: var(--brand-green);
+      flex-shrink: 0;
+    }
+    .sl-line {
+      flex: 1;
+      height: 1px;
+      background: rgba(4, 255, 138, 0.35);
+    }
+    .sl-sq {
+      width: 8px;
+      height: 8px;
+      background: var(--brand-green);
+      flex-shrink: 0;
+    }
+
+    /* 赛道切换 Tab */
+    .track-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+    .track-tab {
+      background: var(--panel-card);
+      color: var(--warm-gray);
+      border: 1.5px solid rgba(4, 255, 138, 0.25);
+      padding: 12px 14px;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    .track-tab.active {
+      background: var(--brand-green);
+      color: var(--charcoal);
+      border-color: var(--brand-green);
+    }
+    .track-count {
+      font-family: 'ZalandoBlack', sans-serif;
+      font-size: 12px;
+      padding: 2px 7px;
+      background: rgba(24, 24, 24, 0.2);
+    }
+    .track-tab.active .track-count {
+      background: var(--charcoal);
+      color: var(--brand-green);
+    }
+
+    /* ================= 模块 2：实时主榜 ================= */
+    .top3-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .top-card {
+      background: var(--panel-card);
+      border: 1px solid rgba(255,255,255,0.14);
+      padding: 15px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      position: relative;
+      overflow: hidden;
+    }
+    .top-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: rgba(255, 255, 255, 0.14);
+    }
+    .top-card::after {
+      content: "";
+      position: absolute;
+      right: 6px;
+      bottom: 6px;
+      width: 10px;
+      height: 10px;
+      border-right: 2px solid rgba(4, 255, 138, 0.55);
+      border-bottom: 2px solid rgba(4, 255, 138, 0.55);
+    }
+    .tc-wm {
+      position: absolute;
+      right: 10px;
+      top: -6px;
+      font-family: 'LeagueGothicItalic', 'LeagueGothic', sans-serif;
+      font-size: 54px;
+      line-height: 1;
+      color: rgba(255, 255, 255, 0.045);
+      pointer-events: none;
+      user-select: none;
+    }
+    .top-card.rank-1 {
+      border-left: 5px solid var(--gold);
+      background: linear-gradient(90deg, rgba(245, 196, 81, 0.16) 0%, var(--panel-card) 72%);
+    }
+    .top-card.rank-1::before { background: var(--gold); opacity: 0.7; }
+    .top-card.rank-2 {
+      border-left: 5px solid var(--silver);
+      background: linear-gradient(90deg, rgba(200, 208, 216, 0.14) 0%, var(--panel-card) 72%);
+    }
+    .top-card.rank-2::before { background: var(--silver); opacity: 0.65; }
+    .top-card.rank-3 {
+      border-left: 5px solid var(--bronze);
+      background: linear-gradient(90deg, rgba(217, 138, 78, 0.12) 0%, var(--panel-card) 70%);
+    }
+
+    .tc-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+    .tc-rank {
+      font-family: 'LeagueGothicItalic', 'LeagueGothic', sans-serif;
+      font-size: 36px;
+      line-height: 0.9;
+      width: 38px;
+      flex-shrink: 0;
+    }
+    .rank-1 .tc-rank { color: var(--gold); }
+    .rank-2 .tc-rank { color: var(--silver); }
+    .rank-3 .tc-rank { color: var(--bronze); }
+
+    .tc-info { min-width: 0; }
+    .tc-id {
+      font-size: 17px;
+      font-weight: 900;
+      color: var(--white);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .tc-meta {
+      font-size: 12px;
+      color: var(--warm-gray);
+      margin-top: 2px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .tag-tie {
+      background: rgba(251, 151, 1, 0.2);
+      color: var(--alert-orange);
+      padding: 0 5px;
+      font-weight: 700;
+    }
+    .tag-tier {
+      background: rgba(4, 255, 138, 0.15);
+      color: var(--brand-green);
+      padding: 0 5px;
+      font-weight: 700;
+    }
+
+    .tc-score {
+      text-align: right;
+      flex-shrink: 0;
+    }
+    .tc-score-num {
+      font-family: 'ZalandoBlack', 'PingFang SC', sans-serif;
+      font-size: 19px;
+      color: var(--brand-green);
+    }
+    .tc-score-unit {
+      font-size: 11px;
+      color: var(--warm-gray);
+    }
+
+    /* 第 4 名起紧凑列表 */
+    .board-table-wrap {
+      width: 100%;
+      max-width: 100%;
+      background: var(--dark-green-box);
+      border: 1px solid rgba(4, 255, 138, 0.25);
+      overflow-x: auto;
+      margin-bottom: 28px;
+    }
+    .board-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    .board-table th {
+      text-align: left;
+      padding: 10px 12px;
+      background: rgba(24, 24, 24, 0.6);
+      color: var(--brand-green);
+      font-size: 11px;
+      font-weight: 800;
+      border-bottom: 1px solid rgba(4, 255, 138, 0.25);
+      white-space: nowrap;
+    }
+    .board-table td {
+      padding: 10px 12px;
+      border-bottom: 1px dashed rgba(215, 208, 202, 0.14);
+      color: var(--white);
+      vertical-align: middle;
+    }
+    .board-table tr:last-child td { border-bottom: none; }
+    .td-rank {
+      font-family: 'ZalandoBlack', sans-serif;
+      color: var(--warm-gray);
+      width: 56px;
+      white-space: nowrap;
+    }
+    .td-score {
+      font-family: 'ZalandoBlack', sans-serif;
+      color: var(--brand-green);
+      white-space: nowrap;
+    }
+
+    .empty-state {
+      background: var(--panel-card);
+      border: 1px dashed rgba(4, 255, 138, 0.4);
+      padding: 32px 18px;
+      text-align: center;
+      margin-bottom: 28px;
+    }
+    .empty-en {
+      font-family: 'ZalandoBlack', sans-serif;
+      font-size: 14px;
+      color: var(--brand-green);
+      letter-spacing: 0.8px;
+      margin-bottom: 8px;
+    }
+    .empty-cn {
+      font-size: 15px;
+      color: var(--warm-gray);
+    }
+
+    /* ================= 模块 3：五大成就实时擂主 ================= */
+    .ach-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 30px;
+    }
+    .ach-card {
+      position: relative;
+      overflow: hidden;
+      background: var(--panel-card);
+      border: 1px solid rgba(251, 151, 1, 0.32);
+      border-top: 3px solid var(--alert-orange);
+      padding: 13px 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+      min-width: 0;
+    }
+    .ach-card::after {
+      content: "";
+      position: absolute;
+      right: 6px;
+      bottom: 6px;
+      width: 9px;
+      height: 9px;
+      border-right: 2px solid rgba(251, 151, 1, 0.6);
+      border-bottom: 2px solid rgba(251, 151, 1, 0.6);
+    }
+    .ach-idx {
+      position: absolute;
+      right: 10px;
+      top: 4px;
+      font-family: 'LeagueGothicItalic', 'LeagueGothic', sans-serif;
+      font-size: 28px;
+      line-height: 1;
+      color: rgba(251, 151, 1, 0.28);
+      pointer-events: none;
+    }
+    .ach-card:last-child {
+      grid-column: span 2;
+    }
+    .ach-name {
+      font-size: 16px;
+      font-weight: 900;
+      color: var(--alert-orange);
+    }
+    .ach-cond {
+      font-size: 11px;
+      color: rgba(215, 208, 202, 0.72);
+    }
+    .ach-holder {
+      font-size: 14px;
+      font-weight: 900;
+      color: var(--white);
+      margin-top: 4px;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+    .ach-holder.vacant {
+      color: rgba(215, 208, 202, 0.42);
+      font-weight: 600;
+    }
+    .ach-val {
+      font-family: 'ZalandoBlack', 'PingFang SC', sans-serif;
+      font-size: 13px;
+      color: var(--brand-green);
+    }
+
+    /* ================= 模块 4：报名 & 赛规入口 ================= */
+    .entry-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+    .entry-card {
+      position: relative;
+      background: var(--panel-card);
+      border: 1px solid rgba(4, 255, 138, 0.32);
+      border-left: 5px solid var(--brand-green);
+      padding: 16px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+    }
+    .entry-card::after {
+      content: "";
+      position: absolute;
+      right: 6px;
+      bottom: 6px;
+      width: 9px;
+      height: 9px;
+      border-right: 2px solid rgba(4, 255, 138, 0.55);
+      border-bottom: 2px solid rgba(4, 255, 138, 0.55);
+    }
+    .entry-card.is-blue {
+      background: var(--electric-blue);
+      border-color: var(--electric-blue);
+      border-left: 5px solid var(--alert-orange);
+    }
+    .entry-card.is-blue::after {
+      border-right-color: var(--white);
+      border-bottom-color: var(--white);
+    }
+    .entry-title {
+      font-size: 16px;
+      font-weight: 900;
+      color: var(--white);
+    }
+    .entry-sub {
+      font-size: 12px;
+      color: var(--warm-gray);
+      margin-top: 2px;
+    }
+    .entry-card.is-blue .entry-sub { color: rgba(255,255,255,0.85); }
+    .entry-arrow {
+      font-family: 'ZalandoBlack', sans-serif;
+      font-size: 13px;
+      background: var(--brand-green);
+      color: var(--charcoal);
+      padding: 7px 13px;
+      flex-shrink: 0;
+      clip-path: polygon(0 0, 82% 0, 100% 50%, 82% 100%, 0 100%);
+    }
+    .entry-card.is-blue .entry-arrow {
+      background: var(--alert-orange);
+      color: var(--charcoal);
+    }
+
+    /* ================= 模块 5：底边条带 ================= */
+    .bottom-ribbon {
+      width: 100%;
+      overflow-x: hidden;
+      background: #101211;
+      border-top: 2px solid var(--brand-green);
+      display: flex;
+      align-items: stretch;
+      justify-content: space-between;
+      min-height: 48px;
+    }
+    .ribbon-left {
+      background: var(--white);
+      color: var(--charcoal);
+      font-family: 'ZalandoBlack', sans-serif;
+      font-size: 13px;
+      padding: 0 16px;
+      display: flex;
+      align-items: center;
+      flex-shrink: 0;
+    }
+    .ribbon-mid {
+      flex: 1;
+      padding: 8px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: var(--warm-gray);
+    }
+    .ribbon-mid strong {
+      font-family: 'ZalandoBlack', sans-serif;
+      font-size: 11px;
+      color: var(--brand-green);
+    }
+    .ribbon-right {
+      background: var(--alert-orange);
+      color: var(--charcoal);
+      font-family: 'ZalandoBlack', sans-serif;
+      font-size: 11px;
+      padding: 0 14px;
+      display: flex;
+      align-items: center;
+      flex-shrink: 0;
+    }
+
+    /* 轻量 Toast 提示 */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 28px;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--charcoal);
+      color: var(--brand-green);
+      border: 1.5px solid var(--brand-green);
+      padding: 10px 18px;
+      font-size: 13px;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.2s ease;
+      z-index: 200;
+      max-width: 90vw;
+      text-align: center;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* ================= 桌面端适配 (>= 768px) ================= */
+    @media (min-width: 768px) {
+      .hero { padding-bottom: 54px; }
+      .hero-bg-type { font-size: 270px; top: 38px; left: 10px; }
+      .hero-dither { right: -20px; top: -40px; width: 680px; }
+      .hero-operator { right: 0; bottom: -14px; height: 590px; opacity: 1; }
+      .hero-content > * { max-width: 660px; }
+      .hero-h1 { font-size: 62px; padding: 10px 24px; }
+      .hero-sub { font-size: 23px; padding: 8px 20px; }
+      .countdown-card { padding: 20px 24px; }
+      .cd-timer { font-size: 44px; letter-spacing: 1.5px; }
+      .hero-cta-row { max-width: 480px; }
+      .top3-grid { grid-template-columns: repeat(3, 1fr); }
+      .ach-grid { grid-template-columns: repeat(5, 1fr); }
+      .ach-card:last-child { grid-column: span 1; }
+      .entry-grid { grid-template-columns: repeat(3, 1fr); }
+      .stat-val { font-size: 19px; }
+    }
+  </style>
+</head>
+<body class="show-logo">
+
+  <!-- 管理员隐藏条：URL 加 ?admin=1 触发 -->
+  <div class="admin-bar" id="adminBar">
+    <div class="admin-bar-inner">
+      <span class="admin-label">ADMIN MODE // 群播报与预览工具</span>
+      <div class="admin-actions">
+        <button class="admin-btn" onclick="copyBroadcast()">📋 一键复制今日群播报</button>
+        <button class="admin-btn secondary" onclick="toggleDemoMode()">切换 Demo 预览数据</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 模块 1：首屏 HERO -->
+  <section class="hero">
+    <div class="hero-bg-type" aria-hidden="true">DELTA<br />FORCE</div>
+    <img class="hero-dither" src="assets/hero_dither.png" alt="" aria-hidden="true" />
+    <img class="hero-operator" src="assets/hero_operator.webp" alt="麦晓雯" aria-hidden="true" />
+
+    <header class="topbar">
+      <div class="container topbar-inner">
+        <div class="topbar-left">
+          <span class="topbar-tag">HKU</span>
+          <span class="topbar-title">▸▸ DELTA FORCE SOCIETY, HKU // 2026.12</span>
+        </div>
+        <img class="brand-logo" src="assets/logo_black.png" alt="打洲社" />
+      </div>
+    </header>
+
+    <div class="container hero-content">
+      <div class="hero-badge-row">
+        <span class="date-pill">▸▸ 12.18 12:00 – 12.29 02:00 · 跨双周末自由冲榜</span>
+        <span class="demo-pill">DEMO PREVIEW</span>
+      </div>
+
+      <div class="hero-title-wrap">
+        <span class="pixel-bracket" aria-hidden="true"></span>
+        <div class="hero-title-block">
+          <span class="title-blue-tag">HKU // 2026</span>
+          <h1 class="hero-h1">纵横巅峰赛</h1>
+          <div class="hero-sub">争夺香港大学纵横王权之巅</div>
+        </div>
+      </div>
+
+      <div class="countdown-card">
+        <div class="cd-status">
+          <span class="cd-dot" id="cdDot"></span>
+          <span id="cdLabel">正在计算赛事时间...</span>
+        </div>
+        <div class="cd-timer" id="cdTimer">--天 --:--:--</div>
+      </div>
+
+      <div class="hero-cta-row">
+        <button class="btn btn-primary" onclick="openConfigLink('scoreSubmit', '成绩提交表将在开赛后群内公布，暂可前往活动群查看')">提交战绩</button>
+        <a class="btn btn-blue" href="#entries">报名参赛 / 查看赛规</a>
+      </div>
+
+      <div class="stats-strip">
+        <div class="stat-item">
+          <span class="stat-label">最近更新</span>
+          <span class="stat-val" id="statUpdated">待开榜</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-label">有效对局数</span>
+          <span class="stat-val" id="statMatches">0</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-label">当前上榜人数</span>
+          <span class="stat-val" id="statPlayers">0</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="glitch-bar gb-1" aria-hidden="true"></div>
+    <div class="glitch-bar gb-2" aria-hidden="true"></div>
+    <div class="glitch-bar gb-3" aria-hidden="true"></div>
+    <div class="hero-bottom-step"></div>
+  </section>
+
+  <!-- 主体面板：榜单 + 五大成就 + 报名入口 -->
+  <main class="main-section">
+    <div class="container">
+
+      <!-- 赛道 Tab 切换 -->
+      <div class="track-tabs">
+        <button class="track-tab active" id="tabPC" onclick="switchTrack('PC')">
+          PC 端榜单 <span class="track-count" id="countPC">0</span>
+        </button>
+        <button class="track-tab" id="tabMOBILE" onclick="switchTrack('MOBILE')">
+          移动端榜单 <span class="track-count" id="countMOBILE">0</span>
+        </button>
+      </div>
+
+      <!-- 模块 2：实时主榜 -->
+      <div class="section-head">
+        <span class="sl-box">实时积分主榜</span>
+        <span class="sl-en">// LEADERBOARD</span>
+        <span class="sl-line"></span>
+        <span class="sl-sq"></span>
+      </div>
+
+      <div id="boardContainer"></div>
+
+      <!-- 模块 3：五大成就实时擂主 -->
+      <div class="section-head">
+        <span class="sl-box">五大成就擂主</span>
+        <span class="sl-en">// ACHIEVEMENTS</span>
+        <span class="sl-line"></span>
+        <span class="sl-sq"></span>
+      </div>
+
+      <div class="ach-grid" id="achGrid"></div>
+
+      <!-- 模块 4：报名 & 赛规入口 -->
+      <div id="entries" class="section-head">
+        <span class="sl-box">报名与赛规入口</span>
+        <span class="sl-en">// REGISTRATION & RULES</span>
+        <span class="sl-line"></span>
+        <span class="sl-sq"></span>
+      </div>
+
+      <div class="entry-grid">
+        <div class="entry-card" onclick="openConfigLink('hkuSignup', '请前往活动群置顶公告获取《HKU 同学报名表》链接')">
+          <div>
+            <div class="entry-title">HKU 同学报名表</div>
+            <div class="entry-sub">港大在读同学登记及外校固排备案</div>
+          </div>
+          <span class="entry-arrow">GO</span>
+        </div>
+
+        <div class="entry-card" onclick="openConfigLink('externalSignup', '请前往活动群置顶公告获取《外校固排报名表》链接')">
+          <div>
+            <div class="entry-title">外校固排报名表</div>
+            <div class="entry-sub">HKU 同学的固定外校队友登记入口</div>
+          </div>
+          <span class="entry-arrow">GO</span>
+        </div>
+
+        <a class="entry-card is-blue" href="assets/rules.pdf" target="_blank" rel="noopener">
+          <div>
+            <div class="entry-title">阅读完整选手赛规</div>
+            <div class="entry-sub">A4 正式版 PDF · 点开即看</div>
+          </div>
+          <span class="entry-arrow">PDF</span>
+        </a>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- 模块 5：底边条带 -->
+  <footer class="bottom-ribbon">
+    <div class="ribbon-left">HKU</div>
+    <div class="ribbon-mid">
+      <strong>▸▸ DELTA FORCE SOCIETY, HKU</strong>
+      <span>// 洲同学，打洲吗</span>
+    </div>
+    <div class="ribbon-right">// 2026.12</div>
+  </footer>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const FALLBACK_CONFIG = {
+      showLogo: true,
+      updatedAt: "",
+      startTime: "2026-12-18T12:00:00+08:00",
+      endTime: "2026-12-29T02:00:00+08:00",
+      links: {
+        hkuSignup: "",
+        externalSignup: "",
+        scoreSubmit: "",
+        rulesPdf: "assets/rules.pdf"
+      }
+    };
+
+    const DEMO_MATCHES = [
+      { platform: "PC", time: "12-18 21:15", score: 24800000, rank: 1, tier: "巅峰绝密", kills: 9, loot: 14300000, solo: false, classified: true, players: ["港大阿哲", "外校小黑", "HKU_Kite"] },
+      { platform: "PC", time: "12-19 20:40", score: 21500000, rank: 1, tier: "巅峰机密", kills: 11, loot: 11000000, solo: false, classified: false, players: ["HKU_Nova", "港大阿哲"] },
+      { platform: "PC", time: "12-20 15:10", score: 18600000, rank: 2, tier: "巅峰绝密", kills: 4, loot: 14900000, solo: true, classified: true, players: ["孤狼陈"] },
+      { platform: "PC", time: "12-20 22:05", score: 15200000, rank: 4, tier: "巅峰机密", kills: 5, loot: 11700000, solo: false, classified: false, players: ["StarrHall鼠王", "Engi老六"] },
+      { platform: "MOBILE", time: "12-18 23:10", score: 19400000, rank: 1, tier: "巅峰机密", kills: 8, loot: 12400000, solo: false, classified: false, players: ["MobileKing", "港大糖糖"] },
+      { platform: "MOBILE", time: "12-19 19:30", score: 16800000, rank: 2, tier: "巅峰绝密", kills: 5, loot: 13800000, solo: true, classified: true, players: ["掌上威龙"] },
+      { platform: "MOBILE", time: "12-20 21:00", score: 12900000, rank: 4, tier: "巅峰机密", kills: 3, loot: 11400000, solo: false, classified: false, players: ["薄扶林摸金校尉"] }
+    ];
+
+    let state = {
+      config: FALLBACK_CONFIG,
+      matches: [],
+      track: 'PC',
+      isDemo: new URLSearchParams(location.search).get('demo') === '1',
+      isAdmin: new URLSearchParams(location.search).get('admin') === '1'
+    };
+
+    if (state.isAdmin) document.body.classList.add('is-admin');
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
+    }
+
+    function openConfigLink(key, fallbackMsg) {
+      const url = state.config.links && state.config.links[key];
+      if (url && url.trim()) {
+        window.open(url.trim(), '_blank', 'noopener');
+      } else {
+        showToast(fallbackMsg);
+      }
+    }
+
+    function toggleDemoMode() {
+      state.isDemo = !state.isDemo;
+      renderAll();
+      showToast(state.isDemo ? '已切换至 Demo 模拟数据预览' : '已切回真实数据');
+    }
+
+    function fmtScore(num) {
+      if (!num && num !== 0) return '--';
+      if (num >= 10000) {
+        const wan = (num / 10000).toFixed(1).replace(/\.0$/, '');
+        return `${wan} 万`;
+      }
+      return num.toLocaleString('en-US');
+    }
+
+    function getActiveMatches() {
+      return state.isDemo ? DEMO_MATCHES : state.matches;
+    }
+
+    // 计算单端去重后个人最高榜（保留同分并列）
+    function computeLeaderboard(platform) {
+      const matches = getActiveMatches().filter(m => m.platform === platform);
+      const bestByPlayer = new Map();
+
+      for (const m of matches) {
+        for (const pid of (m.players || [])) {
+          const prev = bestByPlayer.get(pid);
+          if (!prev || m.score > prev.score) {
+            bestByPlayer.set(pid, {
+              id: pid,
+              score: m.score,
+              tier: m.tier || '纵横巅峰',
+              time: m.time || '--',
+              rankInMatch: m.rank
+            });
+          }
+        }
+      }
+
+      const list = Array.from(bestByPlayer.values()).sort((a, b) => b.score - a.score);
+      // 计算并列名次
+      let curRank = 0;
+      let prevScore = null;
+      list.forEach((item, idx) => {
+        if (item.score !== prevScore) {
+          curRank = idx + 1;
+          prevScore = item.score;
+          item.tied = false;
+        } else {
+          item.tied = true;
+          if (idx > 0) list[idx - 1].tied = true;
+        }
+        item.rank = curRank;
+      });
+      return list;
+    }
+
+    // 计算单端五大成就擂主
+    function computeAchievements(platform) {
+      const matches = getActiveMatches().filter(m => m.platform === platform);
+      const pickBest = (filterFn, valFn, tieBreakFn = m => m.score) => {
+        const cand = matches.filter(filterFn);
+        if (!cand.length) return null;
+        cand.sort((a, b) => (valFn(b) - valFn(a)) || (tieBreakFn(b) - tieBreakFn(a)));
+        return cand[0];
+      };
+
+      const mSolo = pickBest(m => m.solo === true, m => m.score);
+      const mKills = pickBest(m => (m.kills || 0) > 0, m => m.kills);
+      const mLoot = pickBest(m => (m.loot || 0) > 0, m => m.loot);
+      const mClass = pickBest(m => m.classified === true, m => m.score);
+      const mFourth = pickBest(m => m.rank === 4, m => m.score);
+
+      return [
+        { name: '单三魔王', cond: '单排关闭补齐最高队伍分', match: mSolo, val: mSolo ? fmtScore(mSolo.score) : '' },
+        { name: '击败狂魔', cond: '单局队伍击败干员数最高', match: mKills, val: mKills ? `${mKills.kills} 击败` : '' },
+        { name: '天才鼠鼠', cond: '单局队伍带出物资分最高', match: mLoot, val: mLoot ? fmtScore(mLoot.loot) : '' },
+        { name: '激战巅峰', cond: '巅峰绝密行动最高队伍分', match: mClass, val: mClass ? fmtScore(mClass.score) : '' },
+        { name: '空悲切', cond: '单局第 4 名最高队伍积分', match: mFourth, val: mFourth ? fmtScore(mFourth.score) : '' }
+      ];
+    }
+
+    function switchTrack(t) {
+      state.track = t;
+      document.getElementById('tabPC').classList.toggle('active', t === 'PC');
+      document.getElementById('tabMOBILE').classList.toggle('active', t === 'MOBILE');
+      renderBoardAndAch();
+    }
+
+    function renderBoardAndAch() {
+      const pcBoard = computeLeaderboard('PC');
+      const mobBoard = computeLeaderboard('MOBILE');
+      document.getElementById('countPC').textContent = pcBoard.length;
+      document.getElementById('countMOBILE').textContent = mobBoard.length;
+
+      const board = state.track === 'PC' ? pcBoard : mobBoard;
+      const container = document.getElementById('boardContainer');
+
+      if (!board.length) {
+        container.innerHTML = `
+          <div class="empty-state">
+            <div class="empty-en">WAITING FOR FIRST DROP // 12.18 12:00 正式开榜</div>
+            <div class="empty-cn">暂未收录有效战绩，开赛后提交对局双截图即可登上实时榜单</div>
+          </div>`;
+      } else {
+        const top3 = board.slice(0, 3);
+        const rest = board.slice(3);
+        let html = '<div class="top3-grid">';
+        top3.forEach(p => {
+          const rClass = p.rank <= 3 ? `rank-${p.rank}` : 'rank-3';
+          const rPad = String(p.rank).padStart(2, '0');
+          html += `
+            <div class="top-card ${rClass}">
+              <span class="tc-wm" aria-hidden="true">${rPad}</span>
+              <div class="tc-left">
+                <div class="tc-rank">${rPad}</div>
+                <div class="tc-info">
+                  <div class="tc-id">${escapeHtml(p.id)}</div>
+                  <div class="tc-meta">
+                    <span class="tag-tier">${escapeHtml(p.tier)}</span>
+                    ${p.tied ? '<span class="tag-tie">同分并列</span>' : ''}
+                    <span>${escapeHtml(p.time)}</span>
+                  </div>
+                </div>
+              </div>
+              <div class="tc-score">
+                <div class="tc-score-num">${fmtScore(p.score)}</div>
+                <div class="tc-score-unit">${p.score.toLocaleString('en-US')} 分</div>
+              </div>
+            </div>`;
+        });
+        html += '</div>';
+
+        if (rest.length) {
+          html += `
+            <div class="board-table-wrap">
+              <table class="board-table">
+                <thead>
+                  <tr><th>名次</th><th>游戏 ID</th><th>最高队伍积分</th><th>段位</th><th>对局时间</th></tr>
+                </thead>
+                <tbody>`;
+          rest.forEach(p => {
+            html += `
+              <tr>
+                <td class="td-rank">#${p.rank}${p.tied ? ' =' : ''}</td>
+                <td><strong>${escapeHtml(p.id)}</strong></td>
+                <td class="td-score">${fmtScore(p.score)}</td>
+                <td>${escapeHtml(p.tier)}</td>
+                <td style="color:var(--warm-gray);white-space:nowrap;">${escapeHtml(p.time)}</td>
+              </tr>`;
+          });
+          html += '</tbody></table></div>';
+        }
+        container.innerHTML = html;
+      }
+
+      // 渲染五大成就
+      const achs = computeAchievements(state.track);
+      document.getElementById('achGrid').innerHTML = achs.map((a, idx) => {
+        const holders = a.match ? (a.match.players || []).join(' / ') : '';
+        return `
+          <div class="ach-card">
+            <span class="ach-idx" aria-hidden="true">${String(idx + 1).padStart(2, '0')}</span>
+            <div>
+              <div class="ach-name">${a.name}</div>
+              <div class="ach-cond">${a.cond}</div>
+            </div>
+            <div>
+              <div class="ach-holder ${holders ? '' : 'vacant'}">${holders ? escapeHtml(holders) : '虚位以待'}</div>
+              ${a.val ? `<div class="ach-val">${a.val}</div>` : ''}
+            </div>
+          </div>`;
+      }).join('');
+    }
+
+    function renderAll() {
+      document.body.classList.toggle('is-demo', state.isDemo);
+      document.body.classList.toggle('show-logo', state.config.showLogo !== false);
+
+      const matches = getActiveMatches();
+      const allPlayers = new Set();
+      matches.forEach(m => (m.players || []).forEach(p => allPlayers.add(p)));
+
+      document.getElementById('statUpdated').textContent = state.isDemo ? 'DEMO 模拟' : (state.config.updatedAt || '待开榜');
+      document.getElementById('statMatches').textContent = matches.length;
+      document.getElementById('statPlayers').textContent = allPlayers.size;
+
+      renderBoardAndAch();
+    }
+
+    function updateCountdown() {
+      const now = Date.now();
+      const start = new Date(state.config.startTime).getTime();
+      const end = new Date(state.config.endTime).getTime();
+      const dot = document.getElementById('cdDot');
+      const label = document.getElementById('cdLabel');
+      const timer = document.getElementById('cdTimer');
+
+      let diff = 0;
+      if (now < start) {
+        dot.classList.remove('ended');
+        label.textContent = '距离开榜还有';
+        diff = start - now;
+      } else if (now <= end) {
+        dot.classList.remove('ended');
+        label.textContent = '活动进行中 · 距截榜还有';
+        diff = end - now;
+      } else {
+        dot.classList.add('ended');
+        label.textContent = '活动已结束';
+        timer.textContent = 'ENDED // 12.29';
+        return;
+      }
+
+      const d = Math.floor(diff / 86400000);
+      const h = Math.floor((diff % 86400000) / 3600000);
+      const m = Math.floor((diff % 3600000) / 60000);
+      const s = Math.floor((diff % 60000) / 1000);
+      const pad = n => String(n).padStart(2, '0');
+      timer.textContent = `${d}天 ${pad(h)}:${pad(m)}:${pad(s)}`;
+    }
+
+    function copyBroadcast() {
+      const pc = computeLeaderboard('PC');
+      const mob = computeLeaderboard('MOBILE');
+      const fmtTop = (arr) => arr.length ? `${arr.filter(x => x.rank === 1).map(x => x.id).join(' / ')}（${fmtScore(arr[0].score)}）` : '暂无人上榜';
+      const fmtAch = (platform) => computeAchievements(platform)
+        .filter(a => a.match)
+        .map(a => `  · ${a.name}：${a.match.players.join('/')}（${a.val}）`)
+        .join('\n') || '  · 虚位以待';
+
+      const cleanUrl = location.href.split('?')[0];
+      const text = `【HKU 纵横巅峰赛 · 实时战报】\n\n🔥 PC 端暂列榜首：${fmtTop(pc)}\n📱 移动端暂列榜首：${fmtTop(mob)}\n\n🏅 PC 端五大成就擂主：\n${fmtAch('PC')}\n\n🏅 移动端五大成就擂主：\n${fmtAch('MOBILE')}\n\n📊 查看完整实时榜单 & 报名入口：${cleanUrl}`;
+
+      navigator.clipboard.writeText(text).then(() => {
+        showToast('已复制今日群播报文稿，可直接粘贴发群！');
+      }).catch(() => {
+        prompt('请手动复制以下群播报：', text);
+      });
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, s => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[s]));
+    }
+
+    async function init() {
+      try {
+        const res = await fetch('data/scores.json', { cache: 'no-store' });
+        if (res.ok) {
+          const json = await res.json();
+          if (json.config) state.config = { ...FALLBACK_CONFIG, ...json.config };
+          if (Array.isArray(json.matches)) state.matches = json.matches;
+        }
+      } catch (e) {
+        // file:// 直接双击打开时静默降级，保证页面仍正常渲染
+      }
+      renderAll();
+      updateCountdown();
+      setInterval(updateCountdown, 1000);
+    }
+
+    init();
+  </script>
+</body>
+</html>
