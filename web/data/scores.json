@@ -1,7 +1,7 @@
 {
   "config": {
     "showLogo": true,
-    "updatedAt": "12-23 13:55",
+    "updatedAt": "12-23 14:25",
     "startTime": "2026-12-18T12:00:00+08:00",
     "endTime": "2026-12-29T02:00:00+08:00",
     "links": {
@@ -31,11 +31,11 @@
       "time": "12-22 19:34",
       "score": 13561089,
       "rank": 1,
-      "tier": "骑士II",
+      "tier": "堡垒IV",
       "kills": 9,
       "loot": 3061089,
       "solo": false,
-      "classified": false,
+      "classified": true,
       "players": [
         "我很忙u",
         "Mybiochemicalr",
