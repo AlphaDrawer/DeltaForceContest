@@ -1,9 +1,10 @@
 /* ==========================================================================
    Delta Force Society, HKU — Homepage Interactive Controller
-   1. Scroll-scrubbed 4-chapter choreography (stop = freeze, reverse = reverse)
-   2. Smooth chapter ruler navigation (cancels immediately on user input)
-   3. Live scores.json hydration for Chapter 02
-   4. Zero-dependency 3D V11 Membercard drag/touch physics & lighting sheen
+   1. Choreographed Hero staggered entrance activation (body.hero-ready)
+   2. Scroll-scrubbed 4-chapter choreography (stop = freeze, reverse = reverse)
+   3. Smooth chapter ruler navigation (cancels immediately on user input)
+   4. Live scores.json hydration for Chapter 01 pill & Chapter 02 telemetry
+   5. Shared 3D V11 Membercard physics + lazy Three.js PBR spot-emboss upgrade
    ========================================================================== */
 (function () {
   'use strict';
@@ -14,6 +15,13 @@
   const rulerBtns = Array.from(document.querySelectorAll('.ruler-btn'));
   const h03Rows = Array.from(document.querySelectorAll('.h03-row'));
   const rootEl = document.documentElement;
+
+  // Trigger staggered Hero entrance sequence immediately on load
+  if (!reducedMotion) {
+    requestAnimationFrame(function () {
+      document.body.classList.add('hero-ready');
+    });
+  }
 
   let activeChapterIdx = 0;
   let rafScrollQueued = false;
@@ -62,8 +70,7 @@
       let best = 0;
       let bestDist = Infinity;
       tracks.forEach(function (t, idx) {
-        const rect = t.getBoundingClientRect();
-        const dist = Math.abs(rect.top - navH);
+        const dist = Math.abs(t.getBoundingClientRect().top - navH);
         if (dist < bestDist) {
           bestDist = dist;
           best = idx;
@@ -86,7 +93,6 @@
         const travel = Math.max(1, rect.height - stageH);
         p = clamp((navH - rect.top) / travel, 0, 1);
         if (idx === 0) {
-          // Chapter 01 starts fully locked at scrollY=0 (enter=0) and exits as user scrolls down
           enter = p;
         } else if (rect.top > navH) {
           enter = -clamp((rect.top - navH) / stageH, 0, 1);
@@ -96,15 +102,12 @@
           enter = 0;
         }
 
-        const centerY = rect.top + rect.height / 2;
-        const viewCenter = navH + stageH / 2;
-        // Pick active chapter when sticky occupies viewport
         const inView = rect.top <= navH + stageH * 0.45 && rect.bottom >= navH + stageH * 0.45;
         if (inView) {
           bestIdx = idx;
           bestScore = 0;
         } else if (bestScore > 0) {
-          const dist = Math.abs(centerY - viewCenter);
+          const dist = Math.abs((rect.top + rect.height / 2) - (navH + stageH / 2));
           if (dist < bestScore) {
             bestScore = dist;
             bestIdx = idx;
@@ -125,7 +128,6 @@
       track.style.setProperty('--p', p.toFixed(4));
       track.style.setProperty('--enter', enter.toFixed(4));
 
-      // Progressive hairline highlight inside Chapter 03
       if (idx === 2) {
         const litThreshold = stickyMode ? [0.05, 0.3, 0.55] : [0.22, 0.38, 0.54];
         h03Rows.forEach(function (row, rIdx) {
@@ -160,6 +162,7 @@
   function glideToChapter(targetId) {
     const el = document.getElementById(targetId);
     if (!el) return;
+    if (targetId === 'ch-04') ensureThreeCardLoaded();
     cancelGlide();
 
     const dest = getChapterTargetScroll(el);
@@ -177,7 +180,6 @@
 
     function step(now) {
       const t = clamp((now - t0) / duration, 0, 1);
-      // Smooth cubic ease-out passing visibly through intermediate scrubbed frames
       const eased = 1 - Math.pow(1 - t, 3);
       window.scrollTo(0, startY + dist * eased);
       if (t < 1) {
@@ -213,7 +215,7 @@
   window.addEventListener('scroll', scheduleScrollUpdate, { passive: true });
   window.addEventListener('resize', scheduleScrollUpdate, { passive: true });
 
-  /* ================= Chapter 02: Live scores.json Hydration ================= */
+  /* ================= Live scores.json Hydration (Ch01 pill + Ch02 console) ================= */
   const ch2State = {
     config: site.FALLBACK_CONFIG,
     matches: []
@@ -227,11 +229,24 @@
     const timer = document.getElementById('h02CdTimer');
     const title = document.getElementById('h02Title');
     const desc = document.getElementById('h02Desc');
+    const h01Pill = document.getElementById('h01LivePill');
+    const h01Text = document.getElementById('h01LiveText');
 
     if (badge) badge.classList.toggle('is-ended', cd.phase === 'ended');
     if (badgeText) badgeText.textContent = cd.badge;
     if (label) label.textContent = cd.label;
     if (timer) timer.textContent = cd.timerText;
+
+    if (h01Pill && h01Text) {
+      h01Pill.classList.toggle('is-ended', cd.phase === 'ended');
+      if (cd.phase === 'ended') {
+        h01Text.textContent = 'S12 纵横巅峰赛已归档 →';
+      } else if (cd.phase === 'upcoming') {
+        h01Text.textContent = 'S12 纵横巅峰赛即将开榜 →';
+      } else {
+        h01Text.textContent = 'S12 纵横巅峰赛进行中 →';
+      }
+    }
 
     if (cd.phase === 'ended' && title && desc) {
       title.textContent = 'S12 纵横巅峰赛 · 已归档';
@@ -314,8 +329,9 @@
     renderCh2Data();
   }
 
-  /* ================= Chapter 04: Interactive 3D V11 Membercard ================= */
+  /* ================= Chapter 04: Shared 3D Physics + Lazy Three.js PBR Emboss ================= */
   const cardStage = document.getElementById('card3dStage');
+  const cardCanvas = document.getElementById('cardWebglCanvas');
   const cardRig = document.getElementById('card3dRig');
   const cardShadow = document.getElementById('card3dShadow');
   const sheenFront = document.getElementById('sheenFront');
@@ -324,11 +340,13 @@
   const btnFront = document.getElementById('btnCardFront');
   const btnBack = document.getElementById('btnCardBack');
   const btnReset = document.getElementById('btnCardReset');
+  const btnSweep = document.getElementById('btnCardSweep');
+  const ch03El = document.getElementById('ch-03');
   const ch04El = document.getElementById('ch-04');
 
   const cardState = {
-    rotX: 8,
-    rotY: -18,
+    rotX: 9,
+    rotY: -19,
     velX: 0,
     velY: 0,
     targetX: null,
@@ -340,6 +358,44 @@
     pointerId: null
   };
 
+  window.__DFS_CARD_ENGINE = 'css3d';
+  window.__DFS_CARD = cardState;
+  window.__DFS_CARD_CTRL = null;
+
+  let threeLoadStarted = false;
+
+  function ensureThreeCardLoaded() {
+    if (threeLoadStarted || !cardStage || !cardCanvas) return;
+    threeLoadStarted = true;
+    import('./card3d.js')
+      .then(function (mod) {
+        return mod.mountEmbossCard3D({
+          stage: cardStage,
+          canvas: cardCanvas,
+          cardState: cardState,
+          getScrollTilt: getChapter04ScrollTilt,
+          reducedMotion: reducedMotion,
+          basePath: site.base
+        });
+      })
+      .then(function (ctrl) {
+        if (ctrl) {
+          window.__DFS_CARD_ENGINE = 'webgl';
+          window.__DFS_CARD_CTRL = ctrl;
+          if (btnSweep) {
+            const on = ctrl.getAutoSweep();
+            btnSweep.textContent = on ? '浮雕光扫 ON' : '浮雕光扫 OFF';
+            btnSweep.setAttribute('aria-pressed', on ? 'true' : 'false');
+            btnSweep.classList.toggle('is-sweep-on', on);
+          }
+        }
+      })
+      .catch(function () {
+        // Keep CSS3D fallback seamlessly active
+        window.__DFS_CARD_ENGINE = 'css3d';
+      });
+  }
+
   function getChapter04ScrollTilt() {
     if (reducedMotion || !ch04El || cardState.dragging || cardState.targetY !== null) return 0;
     const enter = parseFloat(getComputedStyle(ch04El).getPropertyValue('--enter')) || 0;
@@ -347,14 +403,26 @@
   }
 
   function applyCardTransform() {
-    if (!cardRig) return;
     const scrollBiasY = window.__dfsCardScrollTilt || 0;
     const rx = cardState.rotX;
     const ry = cardState.rotY + scrollBiasY;
 
-    cardRig.style.transform = 'rotateX(' + rx.toFixed(2) + 'deg) rotateY(' + ry.toFixed(2) + 'deg)';
+    // CSS3D fallback rig transform (hidden smoothly once WebGL is active)
+    if (cardRig && window.__DFS_CARD_ENGINE !== 'webgl') {
+      cardRig.style.transform = 'rotateX(' + rx.toFixed(2) + 'deg) rotateY(' + ry.toFixed(2) + 'deg)';
+      const posX = clamp(50 + Math.sin(ry * Math.PI / 180) * 46, 0, 100);
+      const posY = clamp(50 - Math.sin(rx * Math.PI / 180) * 46, 0, 100);
+      const sheenOpacity = clamp(0.28 + Math.abs(Math.sin(ry * Math.PI / 180)) * 0.44, 0.24, 0.72);
+      if (sheenFront) {
+        sheenFront.style.backgroundPosition = posX.toFixed(1) + '% ' + posY.toFixed(1) + '%';
+        sheenFront.style.opacity = sheenOpacity.toFixed(2);
+      }
+      if (sheenBack) {
+        sheenBack.style.backgroundPosition = (100 - posX).toFixed(1) + '% ' + posY.toFixed(1) + '%';
+        sheenBack.style.opacity = sheenOpacity.toFixed(2);
+      }
+    }
 
-    // Dynamic shadow tracking card angle
     if (cardShadow) {
       const cosY = Math.cos(ry * Math.PI / 180);
       const sx = clamp(Math.abs(cosY), 0.25, 1);
@@ -362,20 +430,6 @@
       cardShadow.style.transform = 'translateX(' + tx.toFixed(1) + 'px) scaleX(' + sx.toFixed(3) + ')';
     }
 
-    // Specular sheen shifts across embossed brushed PVC surface with viewing angle
-    const posX = clamp(50 + Math.sin(ry * Math.PI / 180) * 46, 0, 100);
-    const posY = clamp(50 - Math.sin(rx * Math.PI / 180) * 46, 0, 100);
-    const sheenOpacity = clamp(0.28 + Math.abs(Math.sin(ry * Math.PI / 180)) * 0.44, 0.24, 0.72);
-    if (sheenFront) {
-      sheenFront.style.backgroundPosition = posX.toFixed(1) + '% ' + posY.toFixed(1) + '%';
-      sheenFront.style.opacity = sheenOpacity.toFixed(2);
-    }
-    if (sheenBack) {
-      sheenBack.style.backgroundPosition = (100 - posX).toFixed(1) + '% ' + posY.toFixed(1) + '%';
-      sheenBack.style.opacity = sheenOpacity.toFixed(2);
-    }
-
-    // Live face indicator
     const facingFront = Math.cos(ry * Math.PI / 180) >= 0;
     if (sideBadge) {
       sideBadge.textContent = facingFront ? 'FRONT · 001 / 100' : 'BACK · ALPHA SIGN';
@@ -401,9 +455,8 @@
         cardState.velY *= 0.93;
         cardState.velX *= 0.90;
 
-        // Gentle spring back on pitch after momentum settles
         if (Math.abs(cardState.velX) < 0.08) {
-          cardState.rotX += (6 - cardState.rotX) * 0.015;
+          cardState.rotX += (7 - cardState.rotX) * 0.015;
         }
       }
     }
@@ -412,8 +465,9 @@
     requestAnimationFrame(animateCard);
   }
 
-  if (cardStage && cardRig) {
+  if (cardStage) {
     cardStage.addEventListener('pointerdown', function (e) {
+      ensureThreeCardLoaded();
       cardState.dragging = true;
       cardState.targetX = null;
       cardState.targetY = null;
@@ -452,7 +506,6 @@
       cardState.dragging = false;
       cardState.pointerId = null;
       cardStage.classList.remove('is-dragging');
-      // Clamp release inertia so flick feels natural, never erratic
       cardState.velY = clamp(cardState.velY, -12, 12);
       cardState.velX = clamp(cardState.velX, -6, 6);
     }
@@ -460,33 +513,34 @@
     cardStage.addEventListener('pointerup', endDrag);
     cardStage.addEventListener('pointercancel', endDrag);
 
-    // Double click flips cleanly between front and back
     cardStage.addEventListener('dblclick', function () {
       const facingFront = Math.cos(cardState.rotY * Math.PI / 180) >= 0;
       const baseTurn = Math.round(cardState.rotY / 360) * 360;
       cardState.velX = 0;
       cardState.velY = 0;
-      cardState.targetX = 6;
+      cardState.targetX = 7;
       cardState.targetY = facingFront ? (baseTurn + 180) : baseTurn;
     });
 
     if (btnFront) {
       btnFront.addEventListener('click', function () {
+        ensureThreeCardLoaded();
         const baseTurn = Math.round(cardState.rotY / 360) * 360;
         cardState.velX = 0;
         cardState.velY = 0;
-        cardState.targetX = 6;
-        cardState.targetY = baseTurn;
+        cardState.targetX = 8;
+        cardState.targetY = baseTurn - 14;
       });
     }
 
     if (btnBack) {
       btnBack.addEventListener('click', function () {
+        ensureThreeCardLoaded();
         const baseTurn = Math.round(cardState.rotY / 360) * 360;
         cardState.velX = 0;
         cardState.velY = 0;
-        cardState.targetX = 6;
-        cardState.targetY = baseTurn + 180;
+        cardState.targetX = 8;
+        cardState.targetY = baseTurn + 166;
       });
     }
 
@@ -494,19 +548,41 @@
       btnReset.addEventListener('click', function () {
         cardState.velX = 0;
         cardState.velY = 0;
-        cardState.targetX = 8;
-        cardState.targetY = -18;
+        cardState.targetX = 9;
+        cardState.targetY = -19;
       });
     }
 
-    // Expose safe programmatic hook for automated inspection if needed
-    window.__DFS_CARD = cardState;
+    if (btnSweep) {
+      btnSweep.addEventListener('click', function () {
+        ensureThreeCardLoaded();
+        const ctrl = window.__DFS_CARD_CTRL;
+        if (!ctrl) return;
+        const next = ctrl.setAutoSweep(!ctrl.getAutoSweep());
+        btnSweep.textContent = next ? '浮雕光扫 ON' : '浮雕光扫 OFF';
+        btnSweep.setAttribute('aria-pressed', next ? 'true' : 'false');
+        btnSweep.classList.toggle('is-sweep-on', next);
+      });
+    }
+
+    // Lazy-load Three.js once user approaches Chapter 03 or 04
+    if (window.IntersectionObserver) {
+      const lazyIO = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            ensureThreeCardLoaded();
+            lazyIO.disconnect();
+          }
+        });
+      }, { rootMargin: '500px 0px' });
+      if (ch03El) lazyIO.observe(ch03El);
+      if (ch04El) lazyIO.observe(ch04El);
+    }
 
     applyCardTransform();
     requestAnimationFrame(animateCard);
   }
 
-  // Initial synchronous frame so Chapter 01 renders cleanly at scrollY=0
   updateScrollState();
   loadScores();
   setInterval(updateCh2Countdown, 1000);
