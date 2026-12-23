@@ -4,7 +4,7 @@
    2. Scroll-scrubbed 4-chapter choreography (stop = freeze, reverse = reverse)
    3. Smooth chapter ruler navigation (cancels immediately on user input)
    4. Live scores.json hydration for Chapter 01 pill & Chapter 02 telemetry
-   5. Shared 3D V11 Membercard physics + lazy Three.js PBR spot-emboss upgrade
+   5. Shared 3D Membercard physics + lazy Three.js PBR spot-emboss upgrade
    ========================================================================== */
 (function () {
   'use strict';
@@ -384,7 +384,7 @@
           window.__DFS_CARD_CTRL = ctrl;
           if (btnSweep) {
             const on = ctrl.getAutoSweep();
-            btnSweep.textContent = on ? '浮雕光扫 ON' : '浮雕光扫 OFF';
+            btnSweep.textContent = on ? '光扫 ON' : '光扫 OFF';
             btnSweep.setAttribute('aria-pressed', on ? 'true' : 'false');
             btnSweep.classList.toggle('is-sweep-on', on);
           }
@@ -559,7 +559,7 @@
         const ctrl = window.__DFS_CARD_CTRL;
         if (!ctrl) return;
         const next = ctrl.setAutoSweep(!ctrl.getAutoSweep());
-        btnSweep.textContent = next ? '浮雕光扫 ON' : '浮雕光扫 OFF';
+        btnSweep.textContent = next ? '光扫 ON' : '光扫 OFF';
         btnSweep.setAttribute('aria-pressed', next ? 'true' : 'false');
         btnSweep.classList.toggle('is-sweep-on', next);
       });
