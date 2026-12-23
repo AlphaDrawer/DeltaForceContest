@@ -549,7 +549,7 @@
       border: 1px solid rgba(255,255,255,0.14);
       padding: 15px 16px;
       display: flex;
-      align-items: center;
+      flex-direction: column;
       justify-content: space-between;
       gap: 12px;
       position: relative;
@@ -600,6 +600,14 @@
       background: linear-gradient(90deg, rgba(217, 138, 78, 0.12) 0%, var(--panel-card) 70%);
     }
 
+    .tc-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      position: relative;
+      z-index: 1;
+    }
     .tc-left {
       display: flex;
       align-items: center;
@@ -629,7 +637,7 @@
     .tc-meta {
       font-size: 12px;
       color: var(--warm-gray);
-      margin-top: 2px;
+      margin-top: 0;
       display: flex;
       flex-wrap: wrap;
       gap: 6px;
@@ -659,6 +667,39 @@
     .tc-score-unit {
       font-size: 11px;
       color: var(--warm-gray);
+    }
+    .tc-players {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding-top: 10px;
+      border-top: 1px dashed rgba(215, 208, 202, 0.18);
+      position: relative;
+      z-index: 1;
+    }
+    .tc-player-chip {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 9px;
+      background: rgba(24, 24, 24, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: var(--white);
+      font-size: 13px;
+      font-weight: 800;
+      line-height: 1.35;
+      word-break: break-word;
+    }
+    .rank-1 .tc-player-chip { border-color: rgba(245, 196, 81, 0.38); }
+    .rank-2 .tc-player-chip { border-color: rgba(200, 208, 216, 0.34); }
+    .rank-3 .tc-player-chip { border-color: rgba(217, 138, 78, 0.34); }
+    .td-players {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+    .tc-player-chip.is-sm {
+      font-size: 12px;
+      padding: 2px 7px;
     }
 
     /* 第 4 名起紧凑列表 */
@@ -1199,12 +1240,12 @@
       }
 
       const list = Array.from(bestByPlayer.values()).sort((a, b) => b.score - a.score);
-      // 计算并列名次
+      // 计算密次分档并列名次（1, 1, 1 → 2 → 3）
       let curRank = 0;
       let prevScore = null;
       list.forEach((item, idx) => {
         if (item.score !== prevScore) {
-          curRank = idx + 1;
+          curRank += 1;
           prevScore = item.score;
           item.tied = false;
         } else {
@@ -1214,6 +1255,28 @@
         item.rank = curRank;
       });
       return list;
+    }
+
+    // 按档位合并同分选手
+    function groupByRank(list) {
+      const groups = [];
+      for (const item of list) {
+        const last = groups[groups.length - 1];
+        if (last && last.rank === item.rank) {
+          last.players.push(item.id);
+          if (!last.tiers.includes(item.tier)) last.tiers.push(item.tier);
+          if (!last.times.includes(item.time)) last.times.push(item.time);
+        } else {
+          groups.push({
+            rank: item.rank,
+            score: item.score,
+            players: [item.id],
+            tiers: [item.tier],
+            times: [item.time]
+          });
+        }
+      }
+      return groups;
     }
 
     // 计算单端五大成就擂主
@@ -1264,29 +1327,32 @@
             <div class="empty-cn">暂未收录有效战绩，开赛后提交《战绩详情》展开截图即可登上实时榜单</div>
           </div>`;
       } else {
-        const top3 = board.slice(0, 3);
-        const rest = board.slice(3);
+        const groups = groupByRank(board);
+        const top3 = groups.slice(0, 3);
+        const rest = groups.slice(3);
         let html = '<div class="top3-grid">';
-        top3.forEach(p => {
-          const rClass = p.rank <= 3 ? `rank-${p.rank}` : 'rank-3';
-          const rPad = String(p.rank).padStart(2, '0');
+        top3.forEach(g => {
+          const rClass = g.rank <= 3 ? `rank-${g.rank}` : 'rank-3';
+          const rPad = String(g.rank).padStart(2, '0');
           html += `
             <div class="top-card ${rClass}">
               <span class="tc-wm" aria-hidden="true">${rPad}</span>
-              <div class="tc-left">
-                <div class="tc-rank">${rPad}</div>
-                <div class="tc-info">
-                  <div class="tc-id">${escapeHtml(p.id)}</div>
+              <div class="tc-head">
+                <div class="tc-left">
+                  <div class="tc-rank">${rPad}</div>
                   <div class="tc-meta">
-                    <span class="tag-tier">${escapeHtml(p.tier)}</span>
-                    ${p.tied ? '<span class="tag-tie">同分并列</span>' : ''}
-                    <span>${escapeHtml(p.time)}</span>
+                    ${g.tiers.map(t => `<span class="tag-tier">${escapeHtml(t)}</span>`).join('')}
+                    ${g.players.length > 1 ? `<span class="tag-tie">${g.players.length}人并列</span>` : ''}
+                    <span>${escapeHtml(g.times[0])}</span>
                   </div>
                 </div>
+                <div class="tc-score">
+                  <div class="tc-score-num">${fmtScore(g.score)}</div>
+                  <div class="tc-score-unit">${g.score.toLocaleString('en-US')} 分</div>
+                </div>
               </div>
-              <div class="tc-score">
-                <div class="tc-score-num">${fmtScore(p.score)}</div>
-                <div class="tc-score-unit">${p.score.toLocaleString('en-US')} 分</div>
+              <div class="tc-players">
+                ${g.players.map(pid => `<span class="tc-player-chip">${escapeHtml(pid)}</span>`).join('')}
               </div>
             </div>`;
         });
@@ -1300,14 +1366,14 @@
                   <tr><th>名次</th><th>游戏 ID</th><th>最高队伍积分</th><th>段位</th><th>对局时间</th></tr>
                 </thead>
                 <tbody>`;
-          rest.forEach(p => {
+          rest.forEach(g => {
             html += `
               <tr>
-                <td class="td-rank">#${p.rank}${p.tied ? ' =' : ''}</td>
-                <td><strong>${escapeHtml(p.id)}</strong></td>
-                <td class="td-score">${fmtScore(p.score)}</td>
-                <td>${escapeHtml(p.tier)}</td>
-                <td style="color:var(--warm-gray);white-space:nowrap;">${escapeHtml(p.time)}</td>
+                <td class="td-rank">#${g.rank}${g.players.length > 1 ? ' =' : ''}</td>
+                <td><div class="td-players">${g.players.map(pid => `<span class="tc-player-chip is-sm">${escapeHtml(pid)}</span>`).join('')}</div></td>
+                <td class="td-score">${fmtScore(g.score)}</td>
+                <td>${escapeHtml(g.tiers.join(' / '))}</td>
+                <td style="color:var(--warm-gray);white-space:nowrap;">${escapeHtml(g.times[0])}</td>
               </tr>`;
           });
           html += '</tbody></table></div>';
