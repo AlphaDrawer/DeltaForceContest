@@ -6,17 +6,30 @@
   <title>社员指南 · 香港大学打洲社 | Delta Force Society, HKU</title>
   <link rel="stylesheet" href="../assets/common.css?v=20261224c" />
   <style>
-    .guide-main {
-      min-height: calc(100vh - var(--nav-h) - 52px);
-      display: flex;
-      align-items: center;
-      padding: 48px 0;
+    html {
+      scroll-behavior: smooth;
     }
 
-    .guide-wrap {
-      width: 100%;
-      max-width: 720px;
-      margin: 0 auto;
+    .guide-hero {
+      position: relative;
+      background: linear-gradient(160deg, #101714 0%, var(--dark-green) 100%);
+      border-bottom: 1px solid rgba(4, 255, 138, 0.24);
+      padding: 44px 0 36px;
+      overflow: hidden;
+    }
+
+    .guide-hero-wm {
+      position: absolute;
+      right: -12px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-family: var(--font-display-italic);
+      font-size: clamp(120px, 20vw, 240px);
+      line-height: 0.85;
+      color: rgba(4, 255, 138, 0.045);
+      pointer-events: none;
+      user-select: none;
+      white-space: nowrap;
     }
 
     .guide-kicker {
@@ -27,7 +40,7 @@
       font-size: 11px;
       letter-spacing: 1.4px;
       color: var(--brand-green);
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     .guide-kicker-sq {
@@ -37,92 +50,692 @@
     }
 
     .guide-title {
-      font-size: clamp(30px, 5vw, 44px);
+      font-size: clamp(32px, 5vw, 48px);
       font-weight: 900;
+      line-height: 1.08;
       color: var(--white);
-      line-height: 1.1;
-      margin-bottom: 24px;
+      margin-bottom: 10px;
     }
 
-    .guide-placeholder {
+    .guide-sub {
+      font-size: 15px;
+      color: rgba(215, 208, 202, 0.84);
+      max-width: 640px;
+      line-height: 1.65;
+      margin-bottom: 22px;
+    }
+
+    /* Quick jump anchors */
+    .guide-anchors {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .guide-anchor-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--panel-card);
+      border: 1px solid rgba(4, 255, 138, 0.28);
+      color: rgba(255, 255, 255, 0.9);
+      padding: 8px 14px;
+      font-size: 13px;
+      font-weight: 800;
+      transition: background 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+    }
+
+    .guide-anchor-btn:hover {
+      background: var(--brand-green);
+      border-color: var(--brand-green);
+      color: var(--charcoal);
+    }
+
+    .guide-anchor-idx {
+      font-family: var(--font-tech);
+      font-size: 10px;
+      color: var(--brand-green);
+    }
+
+    .guide-anchor-btn:hover .guide-anchor-idx {
+      color: var(--charcoal);
+    }
+
+    /* Main Content */
+    .guide-main {
+      padding: 36px 0 72px;
+    }
+
+    .guide-section {
+      scroll-margin-top: calc(var(--nav-h) + 20px);
+      margin-bottom: 44px;
+    }
+
+    .guide-section:last-child {
+      margin-bottom: 0;
+    }
+
+    .section-lead {
+      font-size: 14px;
+      color: rgba(215, 208, 202, 0.8);
+      margin-bottom: 18px;
+      max-width: 720px;
+      line-height: 1.65;
+    }
+
+    /* Section 01: Welcome cards */
+    .welcome-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    @media (min-width: 768px) {
+      .welcome-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .info-card {
       position: relative;
-      background: rgba(21, 39, 32, 0.45);
-      border: 1.5px dashed rgba(4, 255, 138, 0.36);
-      padding: 64px 24px;
-      text-align: center;
-      margin-bottom: 24px;
+      background: var(--panel-card);
+      border: 1px solid rgba(4, 255, 138, 0.24);
+      border-top: 3px solid var(--brand-green);
+      padding: 20px 18px 22px;
+      overflow: hidden;
     }
 
-    .guide-ph-corner {
+    .info-card::after {
+      content: "";
       position: absolute;
-      width: 14px;
-      height: 14px;
+      right: 7px;
+      bottom: 7px;
+      width: 9px;
+      height: 9px;
+      border-right: 2px solid rgba(4, 255, 138, 0.42);
+      border-bottom: 2px solid rgba(4, 255, 138, 0.42);
       pointer-events: none;
     }
-    .guide-ph-corner.tl { top: -1px; left: -1px; border-top: 2px solid var(--brand-green); border-left: 2px solid var(--brand-green); }
-    .guide-ph-corner.tr { top: -1px; right: -1px; border-top: 2px solid var(--brand-green); border-right: 2px solid var(--brand-green); }
-    .guide-ph-corner.bl { bottom: -1px; left: -1px; border-bottom: 2px solid var(--brand-green); border-left: 2px solid var(--brand-green); }
-    .guide-ph-corner.br { bottom: -1px; right: -1px; border-bottom: 2px solid var(--brand-green); border-right: 2px solid var(--brand-green); }
 
-    .guide-ph-en {
-      font-family: var(--font-tech);
-      font-size: 13px;
-      letter-spacing: 1.4px;
+    .card-wm {
+      position: absolute;
+      right: 12px;
+      top: 4px;
+      font-family: var(--font-display-italic);
+      font-size: 46px;
+      line-height: 1;
+      color: rgba(4, 255, 138, 0.08);
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .card-en {
+      font-family: var(--font-tech-med);
+      font-size: 10px;
+      letter-spacing: 1.1px;
       color: var(--brand-green);
+      margin-bottom: 6px;
+    }
+
+    .card-title {
+      font-size: 18px;
+      font-weight: 900;
+      color: var(--white);
       margin-bottom: 8px;
     }
 
-    .guide-ph-cn {
-      font-size: 15px;
-      color: rgba(215, 208, 202, 0.78);
+    .card-desc {
+      font-size: 13.5px;
+      color: rgba(215, 208, 202, 0.84);
+      line-height: 1.65;
     }
 
-    .guide-back {
+    /* Section 02: Rules */
+    .rules-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 768px) {
+      .rules-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .rule-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      background: var(--dark-green-box);
+      border: 1px solid rgba(251, 151, 1, 0.28);
+      border-left: 4px solid var(--alert-orange);
+      padding: 16px 18px;
+    }
+
+    .rule-item.is-good {
+      border-color: rgba(4, 255, 138, 0.28);
+      border-left-color: var(--brand-green);
+    }
+
+    .rule-num {
+      font-family: var(--font-tech);
+      font-size: 13px;
+      color: var(--alert-orange);
+      padding-top: 2px;
+      flex-shrink: 0;
+    }
+
+    .rule-item.is-good .rule-num {
+      color: var(--brand-green);
+    }
+
+    .rule-body-title {
+      font-size: 15px;
+      font-weight: 900;
+      color: var(--white);
+      margin-bottom: 4px;
+    }
+
+    .rule-body-desc {
+      font-size: 13px;
+      color: rgba(215, 208, 202, 0.82);
+      line-height: 1.6;
+    }
+
+    /* Section 03: Events & Verify */
+    .dual-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    @media (min-width: 768px) {
+      .dual-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .dual-card {
+      background: var(--panel-card);
+      border: 1px solid rgba(4, 255, 138, 0.26);
+      padding: 22px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .dual-card.is-accent {
+      border-color: rgba(41, 43, 249, 0.55);
+      border-left: 4px solid var(--electric-blue);
+    }
+
+    .dual-tag {
+      display: inline-block;
+      font-family: var(--font-tech);
+      font-size: 10px;
+      letter-spacing: 0.9px;
+      color: var(--charcoal);
+      background: var(--brand-green);
+      padding: 3px 8px;
+      margin-bottom: 10px;
+    }
+
+    .dual-card.is-accent .dual-tag {
+      background: var(--electric-blue);
+      color: var(--white);
+    }
+
+    .dual-title {
+      font-size: 18px;
+      font-weight: 900;
+      color: var(--white);
+      margin-bottom: 8px;
+    }
+
+    .dual-desc {
+      font-size: 13.5px;
+      color: rgba(215, 208, 202, 0.84);
+      line-height: 1.68;
+    }
+
+    .btn-events {
+      align-self: flex-start;
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      border: 1.5px solid rgba(4, 255, 138, 0.45);
-      color: var(--brand-green);
+      background: var(--brand-green);
+      color: var(--charcoal);
+      font-size: 13.5px;
+      font-weight: 900;
       padding: 10px 18px;
+      transition: transform 0.14s ease, filter 0.14s ease;
+    }
+
+    .btn-events:hover {
+      filter: brightness(1.06);
+      transform: translateY(-1px);
+    }
+
+    /* Section 04: NFC Card Setup */
+    .nfc-panel {
+      background: var(--panel-card);
+      border: 1px solid rgba(4, 255, 138, 0.3);
+      overflow: hidden;
+    }
+
+    .nfc-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-bottom: 1px solid rgba(4, 255, 138, 0.24);
+      background: rgba(14, 19, 16, 0.72);
+    }
+
+    .nfc-tab {
+      background: transparent;
+      border: none;
+      border-right: 1px solid rgba(4, 255, 138, 0.16);
+      color: rgba(215, 208, 202, 0.76);
+      padding: 13px 8px;
       font-size: 13.5px;
       font-weight: 800;
+      cursor: pointer;
       transition: background 0.14s ease, color 0.14s ease;
     }
 
-    .guide-back:hover {
+    .nfc-tab:last-child {
+      border-right: none;
+    }
+
+    .nfc-tab:hover {
+      color: var(--white);
+      background: rgba(4, 255, 138, 0.06);
+    }
+
+    .nfc-tab.is-active {
       background: var(--brand-green);
       color: var(--charcoal);
+    }
+
+    .nfc-content {
+      padding: 22px 20px;
+    }
+
+    .nfc-pane {
+      display: none;
+    }
+
+    .nfc-pane.is-active {
+      display: block;
+    }
+
+    .nfc-pane-title {
+      font-size: 16px;
+      font-weight: 900;
+      color: var(--white);
+      margin-bottom: 6px;
+    }
+
+    .nfc-pane-note {
+      font-size: 13px;
+      color: rgba(215, 208, 202, 0.76);
+      margin-bottom: 16px;
+      line-height: 1.6;
+    }
+
+    .step-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .step-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      background: rgba(14, 19, 16, 0.56);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 12px 14px;
+      font-size: 13.5px;
+      color: rgba(255, 255, 255, 0.9);
+      line-height: 1.6;
+    }
+
+    .step-badge {
+      font-family: var(--font-tech);
+      font-size: 10.5px;
+      color: var(--charcoal);
+      background: var(--brand-green);
+      min-width: 24px;
+      height: 22px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .pkg-row {
+      margin-top: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: rgba(14, 19, 16, 0.85);
+      border: 1px dashed rgba(4, 255, 138, 0.42);
+      padding: 12px 14px;
+    }
+
+    .pkg-left {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .pkg-label {
+      font-size: 11px;
+      color: rgba(215, 208, 202, 0.68);
+    }
+
+    .pkg-code {
+      font-family: var(--font-tech-med);
+      font-size: 13.5px;
+      color: var(--brand-green);
+      letter-spacing: 0.4px;
+      word-break: break-all;
+    }
+
+    .copy-pkg-btn {
+      background: var(--brand-green);
+      color: var(--charcoal);
+      border: none;
+      padding: 8px 14px;
+      font-size: 12.5px;
+      font-weight: 900;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: filter 0.14s ease;
+    }
+
+    .copy-pkg-btn:hover {
+      filter: brightness(1.06);
+    }
+
+    .nfc-tip-bar {
+      border-top: 1px solid rgba(4, 255, 138, 0.2);
+      background: rgba(251, 151, 1, 0.08);
+      padding: 12px 20px;
+      font-size: 12.5px;
+      color: rgba(255, 255, 255, 0.86);
+      line-height: 1.6;
+    }
+
+    .nfc-tip-bar strong {
+      color: var(--alert-orange);
     }
   </style>
 </head>
 <body data-base="../" data-page="guide">
   <div id="site-nav-mount"></div>
 
+  <header class="guide-hero">
+    <div class="guide-hero-wm" aria-hidden="true">GUIDE</div>
+    <div class="container">
+      <div class="guide-kicker">
+        <span class="guide-kicker-sq" aria-hidden="true"></span>
+        <span>GUIDE // 新人指南</span>
+      </div>
+      <h1 class="guide-title">社员指南</h1>
+      <p class="guide-sub">
+        欢迎来到香港大学打洲社。这里是一个轻松聊天的《三角洲行动》同好群，没有强制改名、打卡或繁琐规矩——进群随便聊、随时找人开黑就好。
+      </p>
+      <div class="guide-anchors" aria-label="页内跳转">
+        <a class="guide-anchor-btn" href="#welcome"><span class="guide-anchor-idx">01</span>怎么玩</a>
+        <a class="guide-anchor-btn" href="#rules"><span class="guide-anchor-idx">02</span>群内底线</a>
+        <a class="guide-anchor-btn" href="#events-verify"><span class="guide-anchor-idx">03</span>活动与认证</a>
+        <a class="guide-anchor-btn" href="#nfc"><span class="guide-anchor-idx">04</span>NFC 社员卡</a>
+      </div>
+    </div>
+  </header>
+
   <main class="guide-main tactical-grid-bg">
     <div class="container">
-      <div class="guide-wrap">
-        <div class="guide-kicker">
-          <span class="guide-kicker-sq" aria-hidden="true"></span>
-          <span>GUIDE // 社员指南</span>
-        </div>
-        <h1 class="guide-title">社员指南</h1>
 
-        <div class="guide-placeholder">
-          <span class="guide-ph-corner tl" aria-hidden="true"></span>
-          <span class="guide-ph-corner tr" aria-hidden="true"></span>
-          <span class="guide-ph-corner bl" aria-hidden="true"></span>
-          <span class="guide-ph-corner br" aria-hidden="true"></span>
-          <div class="guide-ph-en">CONTENT RESERVED</div>
-          <div class="guide-ph-cn">社员指南建设中，内容将于后续更新。</div>
+      <!-- 01 欢迎入群 -->
+      <section class="guide-section" id="welcome">
+        <div class="section-head">
+          <span class="sl-box">欢迎来到打洲社</span>
+          <span class="sl-en">// WELCOME</span>
+          <span class="sl-line"></span>
+          <span class="sl-sq"></span>
         </div>
+        <div class="welcome-grid">
+          <article class="info-card">
+            <span class="card-wm" aria-hidden="true">01</span>
+            <div class="card-en">OPEN TO ALL</div>
+            <h2 class="card-title">无门槛同好群</h2>
+            <p class="card-desc">
+              不管你玩 PC 还是手游，主玩烽火地带还是全面战场，是刚入坑的萌新还是天天猛攻的大佬，都欢迎进来一起玩。
+            </p>
+          </article>
+          <article class="info-card">
+            <span class="card-wm" aria-hidden="true">02</span>
+            <div class="card-en">JUST CHAT</div>
+            <h2 class="card-title">聊天就能组上队</h2>
+            <p class="card-desc">
+              没有统一群昵称格式，也不用套什么喊车模板。平时群里晒得吃、聊版本、吐槽，想打了随口问一句“有没有人来”就行。
+            </p>
+          </article>
+          <article class="info-card">
+            <span class="card-wm" aria-hidden="true">03</span>
+            <div class="card-en">ZERO PRESSURE</div>
+            <h2 class="card-title">轻松不拘谨</h2>
+            <p class="card-desc">
+              没有签到、没有强制出勤，平时潜水看消息也完全没关系。赶 paper 忙完随时回来，群里大家都在。
+            </p>
+          </article>
+        </div>
+      </section>
 
-        <a class="guide-back" href="../">← 返回社团主页</a>
-      </div>
+      <!-- 02 群内底线 -->
+      <section class="guide-section" id="rules">
+        <div class="section-head">
+          <span class="sl-box">几条简单的底线</span>
+          <span class="sl-en">// GROUND RULES</span>
+          <span class="sl-line"></span>
+          <span class="sl-sq"></span>
+        </div>
+        <p class="section-lead">
+          平时大家自由聊，只有这几条底线一起守住，群里的氛围才能一直舒服。
+        </p>
+        <div class="rules-grid">
+          <div class="rule-item is-good">
+            <span class="rule-num">01</span>
+            <div>
+              <h3 class="rule-body-title">友善交流，不压力队友</h3>
+              <p class="rule-body-desc">打游戏图个开心，失误撤离失败很正常，多点鼓励和复盘，少点埋怨和甩锅。</p>
+            </div>
+          </div>
+          <div class="rule-item">
+            <span class="rule-num">02</span>
+            <div>
+              <h3 class="rule-body-title">严禁外挂与鼠标宏</h3>
+              <p class="rule-body-desc">对任何作弊、外挂、脚本、改包行为零容忍，一经核实直接移出群聊。</p>
+            </div>
+          </div>
+          <div class="rule-item">
+            <span class="rule-num">03</span>
+            <div>
+              <h3 class="rule-body-title">拒绝商业护航与代练广告</h3>
+              <p class="rule-body-desc">群内禁止发布陪玩护航、代练、买卖账号及其他无关商业推广信息。</p>
+            </div>
+          </div>
+          <div class="rule-item">
+            <span class="rule-num">04</span>
+            <div>
+              <h3 class="rule-body-title">不引战、不人身攻击</h3>
+              <p class="rule-body-desc">理性讨论玩法与观点，遇到矛盾可随时联系群主或管理员协助处理。</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 03 活动与认证 -->
+      <section class="guide-section" id="events-verify">
+        <div class="section-head">
+          <span class="sl-box">活动与身份认证</span>
+          <span class="sl-en">// EVENTS &amp; VERIFY</span>
+          <span class="sl-line"></span>
+          <span class="sl-sq"></span>
+        </div>
+        <div class="dual-grid">
+          <div class="dual-card">
+            <div>
+              <span class="dual-tag">CLUB EVENTS</span>
+              <h3 class="dual-title">如何参与社团活动</h3>
+              <p class="dual-desc">
+                社内比赛和福利活动都会同步发布在群公告和官网「活动中心」。看到感兴趣的活动，点进对应页面就能查看规则和报名入口。
+              </p>
+            </div>
+            <a class="btn-events" href="../events/">前往活动中心 →</a>
+          </div>
+          <div class="dual-card is-accent">
+            <div>
+              <span class="dual-tag">HKU VERIFICATION</span>
+              <h3 class="dual-title">什么时候需要认证</h3>
+              <p class="dual-desc">
+                平时水群、找人开黑<strong>不需要认证</strong>。只有报名校内赛事或领取社团福利时，才会简单核对一下 HKU 学生证（可自行遮挡非关键隐私，仅作校内身份核验，不对外公开）。
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 04 实体社员卡 NFC 使用 -->
+      <section class="guide-section" id="nfc">
+        <div class="section-head">
+          <span class="sl-box">实体社员卡 NFC 设置</span>
+          <span class="sl-en">// QUICK LAUNCH</span>
+          <span class="sl-line"></span>
+          <span class="sl-sq"></span>
+        </div>
+        <p class="section-lead">
+          如果你拿到了社团实体社员卡，除了碰卡直达本页面，还可以花 30 秒把它设成「一碰启动《三角洲行动》」。
+        </p>
+        <div class="nfc-panel">
+          <div class="nfc-tabs" role="tablist" aria-label="手机系统选择">
+            <button class="nfc-tab is-active" type="button" role="tab" aria-selected="true" data-nfc-tab="ios">iPhone (iOS)</button>
+            <button class="nfc-tab" type="button" role="tab" aria-selected="false" data-nfc-tab="android">安卓 / 鸿蒙 4</button>
+            <button class="nfc-tab" type="button" role="tab" aria-selected="false" data-nfc-tab="harmony">纯血鸿蒙</button>
+          </div>
+          <div class="nfc-content">
+            <div class="nfc-pane is-active" data-nfc-pane="ios">
+              <div class="nfc-pane-title">iPhone：用自带「快捷指令」绑定一碰开游戏</div>
+              <p class="nfc-pane-note">
+                苹果系统限制 NFC 卡片无法直接写入 App 启动指令，通过快捷指令绑定卡片本身即可，不会覆盖卡内网址。
+              </p>
+              <ol class="step-list">
+                <li class="step-item"><span class="step-badge">1</span><span>打开 iPhone 自带的<strong>「快捷指令」</strong>，切到底部<strong>「自动化」</strong>，点右上角<strong>「+」</strong>。</span></li>
+                <li class="step-item"><span class="step-badge">2</span><span>向下滑选择<strong>「NFC」</strong>，点<strong>「扫描」</strong>，用手机顶部（摄像头附近）贴一下社员卡并任意命名。</span></li>
+                <li class="step-item"><span class="step-badge">3</span><span>勾选<strong>「立即运行」</strong>（可关闭“运行时通知”），下一步添加操作<strong>「打开 App」</strong>，选择<strong>《三角洲行动》</strong>并完成。</span></li>
+              </ol>
+            </div>
+
+            <div class="nfc-pane" data-nfc-pane="android">
+              <div class="nfc-pane-title">安卓 / 鸿蒙 4：碰卡即开《三角洲行动》</div>
+              <p class="nfc-pane-note">
+                如果发卡时已帮你写入启动指令，亮屏贴一下即可直接打开游戏；若卡内目前为网址，也可以自行用 <strong>NFC Tools</strong> 写入国服应用包名，或用手机自带场景/日常程序绑定。
+              </p>
+              <ol class="step-list">
+                <li class="step-item"><span class="step-badge">1</span><span>打开 <strong>NFC Tools</strong> → <strong>「写」</strong> → <strong>「添加记录」</strong> → <strong>「应用程序（Application）」</strong>。</span></li>
+                <li class="step-item"><span class="step-badge">2</span><span>粘贴下方《三角洲行动》国服安卓包名，点<strong>「确认」</strong>。</span></li>
+                <li class="step-item"><span class="step-badge">3</span><span>点<strong>「写」</strong>并将卡片贴近手机背部 NFC 感应区，提示成功即可一碰启动。</span></li>
+              </ol>
+              <div class="pkg-row">
+                <div class="pkg-left">
+                  <span class="pkg-label">《三角洲行动》国服安卓包名</span>
+                  <code class="pkg-code" id="pkgName">com.tencent.tmgp.dfm</code>
+                </div>
+                <button class="copy-pkg-btn" type="button" id="copyPkgBtn">复制包名</button>
+              </div>
+            </div>
+
+            <div class="nfc-pane" data-nfc-pane="harmony">
+              <div class="nfc-pane-title">纯血鸿蒙（HarmonyOS NEXT）：通过本机场景绑定</div>
+              <p class="nfc-pane-note">
+                HarmonyOS NEXT 不识别传统安卓包名，建议保持卡内网址不变，直接通过系统自带自动化绑定这张卡片来启动游戏。
+              </p>
+              <ol class="step-list">
+                <li class="step-item"><span class="step-badge">1</span><span>打开手机自带的<strong>「智慧生活 / 场景」</strong>（或系统自动化功能），新建一条场景。</span></li>
+                <li class="step-item"><span class="step-badge">2</span><span>触发条件选择<strong>「碰一碰 / NFC」</strong>并扫描社员卡，执行动作选择打开<strong>《三角洲行动》</strong>保存即可。</span></li>
+              </ol>
+            </div>
+          </div>
+          <div class="nfc-tip-bar">
+            <strong>小贴士：</strong>卡片背面浅色哑光条（CALLSIGN）可用细头油性笔手写自己的游戏 ID。芯片出厂未锁定可重复读写，使用 NFC 工具时请<strong>切勿点击「锁定标签（Lock Tag）」</strong>。
+          </div>
+        </div>
+      </section>
+
     </div>
   </main>
 
   <div id="site-footer-mount"></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script src="../assets/nav.js?v=20261224c"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      var tabs = document.querySelectorAll('[data-nfc-tab]');
+      var panes = document.querySelectorAll('[data-nfc-pane]');
+
+      tabs.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var target = btn.getAttribute('data-nfc-tab');
+          tabs.forEach(function (t) {
+            var active = t === btn;
+            t.classList.toggle('is-active', active);
+            t.setAttribute('aria-selected', active ? 'true' : 'false');
+          });
+          panes.forEach(function (p) {
+            p.classList.toggle('is-active', p.getAttribute('data-nfc-pane') === target);
+          });
+        });
+      });
+
+      var toastTimer = null;
+      function showToast(msg) {
+        var el = document.getElementById('toast');
+        if (!el) return;
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          el.classList.remove('show');
+        }, 2200);
+      }
+
+      var copyBtn = document.getElementById('copyPkgBtn');
+      if (copyBtn) {
+        copyBtn.addEventListener('click', function () {
+          var text = document.getElementById('pkgName').textContent.trim();
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(function () {
+              showToast('已复制包名：' + text);
+            }).catch(function () {
+              prompt('请手动复制包名：', text);
+            });
+          } else {
+            prompt('请手动复制包名：', text);
+          }
+        });
+      }
+    })();
+  </script>
 </body>
 </html>
