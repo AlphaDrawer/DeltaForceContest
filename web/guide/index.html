@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>社员指南 · 香港大学打洲社 | Delta Force Society, HKU</title>
+  <link rel="stylesheet" href="../assets/common.css" />
+  <style>
+    .guide-main {
+      min-height: calc(100vh - var(--nav-h) - 52px);
+      display: flex;
+      align-items: center;
+      padding: 48px 0;
+    }
+
+    .guide-wrap {
+      width: 100%;
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .guide-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-tech-med);
+      font-size: 11px;
+      letter-spacing: 1.4px;
+      color: var(--brand-green);
+      margin-bottom: 14px;
+    }
+
+    .guide-kicker-sq {
+      width: 8px;
+      height: 8px;
+      background: var(--brand-green);
+    }
+
+    .guide-title {
+      font-size: clamp(30px, 5vw, 44px);
+      font-weight: 900;
+      color: var(--white);
+      line-height: 1.1;
+      margin-bottom: 24px;
+    }
+
+    .guide-placeholder {
+      position: relative;
+      background: rgba(21, 39, 32, 0.45);
+      border: 1.5px dashed rgba(4, 255, 138, 0.36);
+      padding: 64px 24px;
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .guide-ph-corner {
+      position: absolute;
+      width: 14px;
+      height: 14px;
+      pointer-events: none;
+    }
+    .guide-ph-corner.tl { top: -1px; left: -1px; border-top: 2px solid var(--brand-green); border-left: 2px solid var(--brand-green); }
+    .guide-ph-corner.tr { top: -1px; right: -1px; border-top: 2px solid var(--brand-green); border-right: 2px solid var(--brand-green); }
+    .guide-ph-corner.bl { bottom: -1px; left: -1px; border-bottom: 2px solid var(--brand-green); border-left: 2px solid var(--brand-green); }
+    .guide-ph-corner.br { bottom: -1px; right: -1px; border-bottom: 2px solid var(--brand-green); border-right: 2px solid var(--brand-green); }
+
+    .guide-ph-en {
+      font-family: var(--font-tech);
+      font-size: 13px;
+      letter-spacing: 1.4px;
+      color: var(--brand-green);
+      margin-bottom: 8px;
+    }
+
+    .guide-ph-cn {
+      font-size: 15px;
+      color: rgba(215, 208, 202, 0.78);
+    }
+
+    .guide-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: 1.5px solid rgba(4, 255, 138, 0.45);
+      color: var(--brand-green);
+      padding: 10px 18px;
+      font-size: 13.5px;
+      font-weight: 800;
+      transition: background 0.14s ease, color 0.14s ease;
+    }
+
+    .guide-back:hover {
+      background: var(--brand-green);
+      color: var(--charcoal);
+    }
+  </style>
+</head>
+<body data-base="../" data-page="guide">
+  <div id="site-nav-mount"></div>
+
+  <main class="guide-main tactical-grid-bg">
+    <div class="container">
+      <div class="guide-wrap">
+        <div class="guide-kicker">
+          <span class="guide-kicker-sq" aria-hidden="true"></span>
+          <span>GUIDE // 社员指南</span>
+        </div>
+        <h1 class="guide-title">社员指南</h1>
+
+        <div class="guide-placeholder">
+          <span class="guide-ph-corner tl" aria-hidden="true"></span>
+          <span class="guide-ph-corner tr" aria-hidden="true"></span>
+          <span class="guide-ph-corner bl" aria-hidden="true"></span>
+          <span class="guide-ph-corner br" aria-hidden="true"></span>
+          <div class="guide-ph-en">CONTENT RESERVED</div>
+          <div class="guide-ph-cn">社员指南建设中，内容将于后续更新。</div>
+        </div>
+
+        <a class="guide-back" href="../">← 返回社团主页</a>
+      </div>
+    </div>
+  </main>
+
+  <div id="site-footer-mount"></div>
+
+  <script src="../assets/nav.js"></script>
+</body>
+</html>

@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>活动中心 · 香港大学打洲社 | Delta Force Society, HKU</title>
+  <link rel="stylesheet" href="../assets/common.css" />
+  <style>
+    .events-hero {
+      position: relative;
+      background: linear-gradient(160deg, #101714 0%, var(--dark-green) 100%);
+      border-bottom: 1px solid rgba(4, 255, 138, 0.24);
+      padding: 44px 0 36px;
+      overflow: hidden;
+    }
+
+    .events-hero-wm {
+      position: absolute;
+      right: -12px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-family: var(--font-display-italic);
+      font-size: clamp(120px, 20vw, 240px);
+      line-height: 0.85;
+      color: rgba(4, 255, 138, 0.045);
+      pointer-events: none;
+      user-select: none;
+      white-space: nowrap;
+    }
+
+    .events-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-tech-med);
+      font-size: 11px;
+      letter-spacing: 1.4px;
+      color: var(--brand-green);
+      margin-bottom: 12px;
+    }
+
+    .events-kicker-sq {
+      width: 8px;
+      height: 8px;
+      background: var(--brand-green);
+    }
+
+    .events-title {
+      font-size: clamp(32px, 5vw, 48px);
+      font-weight: 900;
+      line-height: 1.08;
+      color: var(--white);
+      margin-bottom: 10px;
+    }
+
+    .events-sub {
+      font-size: 14.5px;
+      color: rgba(215, 208, 202, 0.8);
+      max-width: 600px;
+    }
+
+    .events-main {
+      padding: 32px 0 64px;
+      min-height: calc(100vh - var(--nav-h) - 240px);
+    }
+
+    /* Filter Bar */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .filter-tabs {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .filter-tab {
+      background: var(--panel-card);
+      color: var(--warm-gray);
+      border: 1px solid rgba(4, 255, 138, 0.24);
+      padding: 8px 16px;
+      font-size: 13.5px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: background 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+    }
+
+    .filter-tab:hover {
+      border-color: var(--brand-green);
+      color: var(--white);
+    }
+
+    .filter-tab.is-active {
+      background: var(--brand-green);
+      border-color: var(--brand-green);
+      color: var(--charcoal);
+    }
+
+    .filter-count {
+      font-family: var(--font-tech);
+      font-size: 10.5px;
+      padding: 1px 6px;
+      background: rgba(24, 24, 24, 0.28);
+    }
+
+    .filter-tab.is-active .filter-count {
+      background: var(--charcoal);
+      color: var(--brand-green);
+    }
+
+    .events-meta-note {
+      font-family: var(--font-tech-med);
+      font-size: 10.5px;
+      letter-spacing: 0.6px;
+      color: rgba(215, 208, 202, 0.6);
+    }
+
+    /* Event Cards Grid */
+    .events-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+
+    .event-card {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1fr;
+      background: var(--panel-card);
+      border: 1px solid rgba(4, 255, 138, 0.3);
+      overflow: hidden;
+      transition: border-color 0.16s ease, transform 0.16s ease;
+    }
+
+    .event-card:hover {
+      border-color: var(--brand-green);
+      transform: translateY(-2px);
+    }
+
+    @media (min-width: 820px) {
+      .event-card {
+        grid-template-columns: 320px 1fr;
+      }
+    }
+
+    .ec-media {
+      position: relative;
+      min-height: 200px;
+      background: linear-gradient(148deg, var(--brand-green) 0%, var(--brand-green-mid) 100%);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 16px;
+      color: var(--charcoal);
+    }
+
+    .ec-media-wm {
+      position: absolute;
+      left: -6px;
+      bottom: -14px;
+      font-family: var(--font-display);
+      font-size: 120px;
+      line-height: 0.8;
+      color: rgba(17, 45, 31, 0.14);
+      pointer-events: none;
+      white-space: nowrap;
+    }
+
+    .ec-media-op {
+      position: absolute;
+      right: -24px;
+      bottom: -18px;
+      height: 215px;
+      width: auto;
+      max-width: none;
+      pointer-events: none;
+      filter: drop-shadow(-6px 6px 0 rgba(24, 24, 24, 0.22));
+    }
+
+    .ec-media-top {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .ec-season-tag {
+      background: var(--charcoal);
+      color: var(--brand-green);
+      font-family: var(--font-tech);
+      font-size: 10px;
+      letter-spacing: 1px;
+      padding: 4px 9px;
+    }
+
+    .ec-phase-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(24, 24, 24, 0.9);
+      color: var(--brand-green);
+      font-family: var(--font-tech);
+      font-size: 10px;
+      letter-spacing: 0.8px;
+      padding: 4px 9px;
+    }
+
+    .ec-phase-pill.is-ended {
+      color: var(--warm-gray);
+    }
+
+    .ec-phase-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--brand-green);
+      box-shadow: 0 0 6px var(--brand-green);
+    }
+
+    .ec-phase-pill.is-ended .ec-phase-dot {
+      background: var(--warm-gray);
+      box-shadow: none;
+    }
+
+    .ec-body {
+      padding: 22px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .ec-window {
+      font-family: var(--font-tech-med);
+      font-size: 11px;
+      letter-spacing: 0.6px;
+      color: var(--brand-green);
+      margin-bottom: 6px;
+    }
+
+    .ec-title {
+      font-size: clamp(22px, 3vw, 28px);
+      font-weight: 900;
+      color: var(--white);
+      margin-bottom: 8px;
+    }
+
+    .ec-desc {
+      font-size: 14px;
+      color: rgba(215, 208, 202, 0.84);
+      line-height: 1.65;
+      margin-bottom: 14px;
+    }
+
+    .ec-stats {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    @media (min-width: 600px) {
+      .ec-stats {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .ec-stat {
+      background: rgba(14, 19, 16, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 9px 11px;
+    }
+
+    .ec-stat-k {
+      font-size: 11px;
+      color: rgba(215, 208, 202, 0.65);
+    }
+
+    .ec-stat-v {
+      font-family: var(--font-tech);
+      font-size: 15px;
+      color: var(--white);
+      margin-top: 2px;
+      word-break: break-word;
+    }
+
+    .ec-stat-v.is-green {
+      color: var(--brand-green);
+    }
+
+    .ec-leaders {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding-top: 12px;
+      border-top: 1px dashed rgba(215, 208, 202, 0.18);
+      font-size: 12.5px;
+      color: rgba(215, 208, 202, 0.86);
+    }
+
+    .ec-leader-line {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .ec-leader-tag {
+      font-family: var(--font-tech);
+      font-size: 10px;
+      color: var(--charcoal);
+      background: var(--gold);
+      padding: 2px 6px;
+    }
+
+    .ec-leader-tag.is-mob {
+      background: var(--brand-green);
+    }
+
+    .ec-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .ec-countdown {
+      font-family: var(--font-tech);
+      font-size: 13px;
+      color: var(--alert-orange);
+    }
+
+    .ec-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--brand-green);
+      color: var(--charcoal);
+      padding: 11px 20px;
+      font-size: 14px;
+      font-weight: 900;
+      transition: filter 0.14s ease, transform 0.14s ease;
+    }
+
+    .ec-cta:hover {
+      filter: brightness(1.06);
+      transform: translateX(2px);
+    }
+
+    .events-empty {
+      background: var(--panel-card);
+      border: 1px dashed rgba(4, 255, 138, 0.34);
+      padding: 44px 20px;
+      text-align: center;
+    }
+
+    .events-empty-en {
+      font-family: var(--font-tech);
+      font-size: 13px;
+      letter-spacing: 1px;
+      color: var(--brand-green);
+      margin-bottom: 6px;
+    }
+
+    .events-empty-cn {
+      font-size: 14px;
+      color: var(--warm-gray);
+    }
+  </style>
+</head>
+<body data-base="../" data-page="events">
+  <div id="site-nav-mount"></div>
+
+  <section class="events-hero">
+    <div class="events-hero-wm" aria-hidden="true">EVENTS</div>
+    <div class="container">
+      <div class="events-kicker">
+        <span class="events-kicker-sq" aria-hidden="true"></span>
+        <span>EVENTS // 活动中心</span>
+      </div>
+      <h1 class="events-title">社团活动档案</h1>
+      <p class="events-sub">集中收录香港大学打洲社已正式上线与往期归档的赛事及社群活动。</p>
+    </div>
+  </section>
+
+  <main class="events-main tactical-grid-bg">
+    <div class="container">
+      <div class="filter-bar">
+        <div class="filter-tabs" role="tablist" aria-label="活动状态筛选">
+          <button class="filter-tab is-active" type="button" data-filter="all">全部活动 <span class="filter-count" id="cntAll">1</span></button>
+          <button class="filter-tab" type="button" data-filter="live">进行中 <span class="filter-count" id="cntLive">1</span></button>
+          <button class="filter-tab" type="button" data-filter="archived">往期归档 <span class="filter-count" id="cntArchived">0</span></button>
+        </div>
+        <span class="events-meta-note">ONLY APPROVED &amp; LIVE EVENTS LISTED</span>
+      </div>
+
+      <div class="events-grid" id="eventsGrid"></div>
+    </div>
+  </main>
+
+  <div id="site-footer-mount"></div>
+
+  <script src="../assets/nav.js"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      const site = window.DFS_SITE;
+
+      // Extensible catalog — only formally approved and published events belong here.
+      const EVENTS_CATALOG = [
+        {
+          id: 'apex-s12',
+          season: 'S12 // 2026.12',
+          title: 'S12 纵横巅峰赛',
+          windowLabel: '12.18 12:00 – 12.29 02:00 · 跨双周末自由冲榜',
+          desc: '香港大学打洲社校内冲榜赛。PC 端与移动端独立分榜，单/双/三排均可跨队多次提交，取个人最高单局队伍积分参与排名。',
+          href: 'apex-s12/',
+          dataSource: '../data/scores.json',
+          defaultStatus: 'live'
+        }
+      ];
+
+      let currentFilter = 'all';
+      let apexConfig = site.FALLBACK_CONFIG;
+      let apexMatches = [];
+
+      function getEventStatus(ev) {
+        if (ev.id === 'apex-s12') {
+          const cd = site.computeCountdownState(apexConfig.startTime, apexConfig.endTime);
+          return cd.phase === 'ended' ? 'archived' : 'live';
+        }
+        return ev.defaultStatus;
+      }
+
+      function formatLeaderLine(label, cls, board) {
+        if (!board.length) {
+          return '<div class="ec-leader-line"><span class="ec-leader-tag ' + cls + '">' + label + '</span><span>暂无人上榜</span></div>';
+        }
+        const groups = site.groupByRank(board);
+        const top = groups[0];
+        return (
+          '<div class="ec-leader-line">' +
+            '<span class="ec-leader-tag ' + cls + '">' + label + '</span>' +
+            '<strong>' + site.escapeHtml(top.players.join(' / ')) + '</strong>' +
+            '<span>· ' + site.fmtScore(top.score) + '（' + site.escapeHtml(top.tiers.join(' / ')) + '）</span>' +
+          '</div>'
+        );
+      }
+
+      function renderEvents() {
+        const statuses = EVENTS_CATALOG.map(function (ev) { return { ev: ev, status: getEventStatus(ev) }; });
+        const cntAll = statuses.length;
+        const cntLive = statuses.filter(function (x) { return x.status === 'live'; }).length;
+        const cntArchived = statuses.filter(function (x) { return x.status === 'archived'; }).length;
+
+        document.getElementById('cntAll').textContent = String(cntAll);
+        document.getElementById('cntLive').textContent = String(cntLive);
+        document.getElementById('cntArchived').textContent = String(cntArchived);
+
+        const visible = statuses.filter(function (x) {
+          if (currentFilter === 'all') return true;
+          return x.status === currentFilter;
+        });
+
+        const grid = document.getElementById('eventsGrid');
+        if (!visible.length) {
+          grid.innerHTML =
+            '<div class="events-empty">' +
+              '<div class="events-empty-en">NO ARCHIVED EVENTS // 暂无记录</div>' +
+              '<div class="events-empty-cn">' + (currentFilter === 'archived' ? '暂无往期归档活动' : '当前筛选条件下暂无活动') + '</div>' +
+            '</div>';
+          return;
+        }
+
+        const cd = site.computeCountdownState(apexConfig.startTime, apexConfig.endTime);
+        const pcBoard = site.computeLeaderboard(apexMatches, 'PC');
+        const mobBoard = site.computeLeaderboard(apexMatches, 'MOBILE');
+        const playerSet = new Set();
+        apexMatches.forEach(function (m) { (m.players || []).forEach(function (p) { playerSet.add(p); }); });
+
+        grid.innerHTML = visible.map(function (item) {
+          const ev = item.ev;
+          const isEnded = item.status === 'archived';
+          return (
+            '<article class="event-card">' +
+              '<div class="ec-media">' +
+                '<div class="ec-media-wm" aria-hidden="true">APEX</div>' +
+                '<img class="ec-media-op" src="../assets/hero_operator.webp" alt="" aria-hidden="true" />' +
+                '<div class="ec-media-top">' +
+                  '<span class="ec-season-tag">' + site.escapeHtml(ev.season) + '</span>' +
+                  '<span class="ec-phase-pill ' + (isEnded ? 'is-ended' : '') + '">' +
+                    '<span class="ec-phase-dot"></span>' +
+                    '<span>' + cd.badge + '</span>' +
+                  '</span>' +
+                '</div>' +
+              '</div>' +
+              '<div class="ec-body">' +
+                '<div>' +
+                  '<div class="ec-window">' + site.escapeHtml(ev.windowLabel) + '</div>' +
+                  '<h2 class="ec-title">' + site.escapeHtml(ev.title) + '</h2>' +
+                  '<p class="ec-desc">' + site.escapeHtml(ev.desc) + '</p>' +
+                  '<div class="ec-stats">' +
+                    '<div class="ec-stat"><div class="ec-stat-k">有效对局</div><div class="ec-stat-v">' + apexMatches.length + '</div></div>' +
+                    '<div class="ec-stat"><div class="ec-stat-k">上榜选手</div><div class="ec-stat-v">' + playerSet.size + '</div></div>' +
+                    '<div class="ec-stat"><div class="ec-stat-k">赛道</div><div class="ec-stat-v is-green">PC / 移动</div></div>' +
+                    '<div class="ec-stat"><div class="ec-stat-k">最近更新</div><div class="ec-stat-v is-green">' + site.escapeHtml(apexConfig.updatedAt || '待开榜') + '</div></div>' +
+                  '</div>' +
+                  '<div class="ec-leaders">' +
+                    formatLeaderLine('PC 榜首', '', pcBoard) +
+                    formatLeaderLine('移动榜首', 'is-mob', mobBoard) +
+                  '</div>' +
+                '</div>' +
+                '<div class="ec-actions">' +
+                  '<span class="ec-countdown" id="evCdText">' + site.escapeHtml(cd.label + ' · ' + cd.timerText) + '</span>' +
+                  '<a class="ec-cta" href="' + ev.href + '"><span>进入赛事专题页</span><span aria-hidden="true">→</span></a>' +
+                '</div>' +
+              '</div>' +
+            '</article>'
+          );
+        }).join('');
+      }
+
+      document.querySelectorAll('.filter-tab').forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          currentFilter = tab.dataset.filter;
+          document.querySelectorAll('.filter-tab').forEach(function (t) {
+            t.classList.toggle('is-active', t === tab);
+          });
+          renderEvents();
+        });
+      });
+
+      function tickCountdown() {
+        const el = document.getElementById('evCdText');
+        if (!el) return;
+        const cd = site.computeCountdownState(apexConfig.startTime, apexConfig.endTime);
+        el.textContent = cd.label + ' · ' + cd.timerText;
+      }
+
+      async function init() {
+        try {
+          const res = await fetch('../data/scores.json', { cache: 'no-store' });
+          if (res.ok) {
+            const json = await res.json();
+            if (json.config) apexConfig = Object.assign({}, site.FALLBACK_CONFIG, json.config);
+            if (Array.isArray(json.matches)) apexMatches = json.matches;
+          }
+        } catch (e) {
+          // Offline file:// fallback
+        }
+        renderEvents();
+        setInterval(tickCountdown, 1000);
+      }
+
+      init();
+    })();
+  </script>
+</body>
+</html>
