@@ -97,6 +97,7 @@
     }
 
     .hero-operator {
+      --op-final: 0.34;
       position: absolute;
       right: -54px;
       bottom: 4px;
@@ -107,7 +108,7 @@
       user-select: none;
       z-index: 3;
       filter: drop-shadow(-8px 8px 0 rgba(24, 24, 24, 0.22));
-      opacity: 0.34;
+      opacity: var(--op-final);
     }
 
     .hero-content {
@@ -752,7 +753,7 @@
       .hero { padding: 34px 0 56px; }
       .hero-bg-type { font-size: 260px; top: 8px; left: 10px; }
       .hero-dither { right: -20px; top: -40px; width: 680px; }
-      .hero-operator { right: 0; bottom: -14px; height: 550px; opacity: 1; }
+      .hero-operator { --op-final: 1; right: 0; bottom: -14px; height: 550px; opacity: var(--op-final); }
       .hero-content > * { max-width: 640px; }
       .hero-h1 { font-size: 60px; padding: 10px 24px; }
       .hero-sub { font-size: 22px; padding: 8px 20px; }
@@ -764,6 +765,89 @@
       .ach-card:last-child { grid-column: span 1; }
       .entry-grid { grid-template-columns: repeat(3, 1fr); }
       .stat-val { font-size: 19px; }
+    }
+
+    /* ================= 错峰入场动画（对齐首页节奏） ================= */
+    @keyframes apexBgSettle {
+      from { opacity: 0; transform: translate3d(-24px, 0, 0); }
+      to { opacity: 1; transform: translate3d(0, 0, 0); }
+    }
+    @keyframes apexFadeUp {
+      from { opacity: 0; transform: translate3d(0, 20px, 0); }
+      to { opacity: 1; transform: translate3d(0, 0, 0); }
+    }
+    @keyframes apexFadeLeft {
+      from { opacity: 0; transform: translate3d(-22px, 0, 0); }
+      to { opacity: 1; transform: translate3d(0, 0, 0); }
+    }
+    @keyframes apexWipeRight {
+      from { opacity: 0; clip-path: inset(0 100% 0 0); transform: translate3d(-12px, 0, 0); }
+      to { opacity: 1; clip-path: inset(0 0 0 0); transform: translate3d(0, 0, 0); }
+    }
+    @keyframes apexPopIn {
+      from { opacity: 0; transform: scale(0.9) translate3d(0, 12px, 0); }
+      to { opacity: 1; transform: scale(1) translate3d(0, 0, 0); }
+    }
+    @keyframes apexBracketLock {
+      from { opacity: 0; transform: scale(1.65); }
+      to { opacity: 1; transform: scale(1); }
+    }
+    @keyframes apexOpRise {
+      from { opacity: 0; transform: translate3d(38px, 44px, 0) scale(0.96); }
+      to { opacity: var(--op-final, 1); transform: translate3d(0, 0, 0) scale(1); }
+    }
+    @keyframes apexCardIn {
+      from { opacity: 0; transform: translate3d(0, 16px, 0); }
+      to { opacity: 1; transform: translate3d(0, 0, 0); }
+    }
+
+    body.hero-ready .rv-bg,
+    body.hero-ready .rv-badge,
+    body.hero-ready .rv-tag,
+    body.hero-ready .rv-bracket,
+    body.hero-ready .rv-h1,
+    body.hero-ready .rv-sub,
+    body.hero-ready .rv-op,
+    body.hero-ready .rv-cd,
+    body.hero-ready .rv-cta1,
+    body.hero-ready .rv-cta2,
+    body.hero-ready .rv-stats,
+    body.hero-ready .rv-tabs {
+      animation-fill-mode: both;
+      animation-timing-function: var(--ease-tactical);
+    }
+
+    body.hero-ready .rv-bg      { animation-name: apexBgSettle;    animation-duration: 0.65s; animation-delay: 0.06s; }
+    body.hero-ready .rv-badge   { animation-name: apexFadeUp;      animation-duration: 0.50s; animation-delay: 0.10s; }
+    body.hero-ready .rv-tag     { animation-name: apexPopIn;       animation-duration: 0.48s; animation-delay: 0.20s; }
+    body.hero-ready .rv-bracket { animation-name: apexBracketLock; animation-duration: 0.44s; animation-delay: 0.28s; transform-origin: top left; }
+    body.hero-ready .rv-h1      { animation-name: apexWipeRight;   animation-duration: 0.60s; animation-delay: 0.30s; }
+    body.hero-ready .rv-sub     { animation-name: apexFadeLeft;    animation-duration: 0.52s; animation-delay: 0.42s; }
+    body.hero-ready .rv-op      { animation-name: apexOpRise;      animation-duration: 0.78s; animation-delay: 0.44s; }
+    body.hero-ready .rv-cd      { animation-name: apexFadeUp;      animation-duration: 0.52s; animation-delay: 0.54s; }
+    body.hero-ready .rv-cta1    { animation-name: apexPopIn;       animation-duration: 0.46s; animation-delay: 0.64s; }
+    body.hero-ready .rv-cta2    { animation-name: apexPopIn;       animation-duration: 0.46s; animation-delay: 0.71s; }
+    body.hero-ready .rv-stats   { animation-name: apexFadeUp;      animation-duration: 0.50s; animation-delay: 0.78s; }
+    body.hero-ready .rv-tabs    { animation-name: apexFadeUp;      animation-duration: 0.48s; animation-delay: 0.84s; }
+
+    body.hero-ready .top-card,
+    body.hero-ready .ach-card {
+      animation: apexCardIn 0.38s var(--ease-tactical) both;
+      animation-delay: calc(var(--stagger-i, 0) * 60ms);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .rv-bg, .rv-badge, .rv-tag, .rv-bracket, .rv-h1, .rv-sub,
+      .rv-op, .rv-cd, .rv-cta1, .rv-cta2, .rv-stats, .rv-tabs,
+      .top-card, .ach-card {
+        animation: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+        clip-path: none !important;
+      }
+      .hero-operator {
+        opacity: var(--op-final) !important;
+      }
     }
   </style>
 </head>
@@ -783,27 +867,27 @@
 
   <!-- 模块 1：赛事首屏 HERO -->
   <section class="hero">
-    <div class="hero-bg-type" aria-hidden="true">DELTA<br />FORCE</div>
+    <div class="hero-bg-type rv-bg" aria-hidden="true">DELTA<br />FORCE</div>
     <img class="hero-dither" src="../../assets/hero_dither.png" alt="" aria-hidden="true" />
-    <img class="hero-operator" src="../../assets/hero_operator.webp" alt="麦晓雯" aria-hidden="true" />
+    <img class="hero-operator rv-op" src="../../assets/hero_operator.webp" alt="麦晓雯" aria-hidden="true" />
 
     <div class="apex-container hero-content">
-      <div class="hero-badge-row">
+      <div class="hero-badge-row rv-badge">
         <a class="back-events-link" href="../">← 活动中心</a>
         <span class="date-pill">▸▸ 12.18 12:00 – 12.29 02:00 · 跨双周末自由冲榜</span>
         <span class="demo-pill">DEMO PREVIEW</span>
       </div>
 
       <div class="hero-title-wrap">
-        <span class="pixel-bracket" aria-hidden="true"></span>
+        <span class="pixel-bracket rv-bracket" aria-hidden="true"></span>
         <div class="hero-title-block">
-          <span class="title-blue-tag">HKU // 2026 · S12</span>
-          <h1 class="hero-h1">纵横巅峰赛</h1>
-          <div class="hero-sub">争夺香港大学纵横王权之巅</div>
+          <span class="title-blue-tag rv-tag">HKU // 2026 · S12</span>
+          <h1 class="hero-h1 rv-h1">纵横巅峰赛</h1>
+          <div class="hero-sub rv-sub">争夺香港大学纵横王权之巅</div>
         </div>
       </div>
 
-      <div class="countdown-card">
+      <div class="countdown-card rv-cd">
         <div class="cd-status">
           <span class="cd-dot" id="cdDot"></span>
           <span id="cdLabel">正在计算赛事时间...</span>
@@ -812,11 +896,11 @@
       </div>
 
       <div class="hero-cta-row">
-        <button class="btn btn-primary" type="button" onclick="openConfigLink('scoreSubmit', '成绩提交表将在开赛后群内公布，暂可前往活动群查看')">提交战绩</button>
-        <a class="btn btn-blue" href="#entries">报名参赛 / 查看赛规</a>
+        <button class="btn btn-primary rv-cta1" type="button" onclick="openConfigLink('scoreSubmit', '成绩提交表将在开赛后群内公布，暂可前往活动群查看')">提交战绩</button>
+        <a class="btn btn-blue rv-cta2" href="#entries">报名参赛 / 查看赛规</a>
       </div>
 
-      <div class="stats-strip">
+      <div class="stats-strip rv-stats">
         <div class="stat-item">
           <span class="stat-label">最近更新</span>
           <span class="stat-val" id="statUpdated">待开榜</span>
@@ -843,7 +927,7 @@
     <div class="apex-container">
 
       <!-- 赛道 Tab 切换 -->
-      <div class="track-tabs">
+      <div class="track-tabs rv-tabs">
         <button class="track-tab active" type="button" id="tabPC" onclick="switchTrack('PC')">
           PC 端榜单 <span class="track-count" id="countPC">0</span>
         </button>
@@ -938,6 +1022,11 @@
 
     if (state.isAdmin) document.body.classList.add('is-admin');
 
+    const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!reducedMotion) {
+      requestAnimationFrame(() => document.body.classList.add('hero-ready'));
+    }
+
     function showToast(msg) {
       const el = document.getElementById('toast');
       el.textContent = msg;
@@ -994,11 +1083,11 @@
         const top3 = groups.slice(0, 3);
         const rest = groups.slice(3);
         let html = '<div class="top3-grid">';
-        top3.forEach(g => {
+        top3.forEach((g, idx) => {
           const rClass = g.rank <= 3 ? `rank-${g.rank}` : 'rank-3';
           const rPad = String(g.rank).padStart(2, '0');
           html += `
-            <div class="top-card ${rClass}">
+            <div class="top-card ${rClass}" style="--stagger-i:${idx}">
               <span class="tc-wm" aria-hidden="true">${rPad}</span>
               <div class="tc-head">
                 <div class="tc-left">
@@ -1051,7 +1140,7 @@
           ? players.map((p, i) => `<span class="ach-holder-name">${site.escapeHtml(p)}${i < players.length - 1 ? ' /' : ''}</span>`).join('')
           : '虚位以待';
         return `
-          <div class="ach-card">
+          <div class="ach-card" style="--stagger-i:${idx}">
             <span class="ach-idx" aria-hidden="true">${String(idx + 1).padStart(2, '0')}</span>
             <div>
               <div class="ach-name">${a.name}</div>
