@@ -339,7 +339,6 @@
   const sideBadge = document.getElementById('cardSideBadge');
   const btnFront = document.getElementById('btnCardFront');
   const btnBack = document.getElementById('btnCardBack');
-  const btnReset = document.getElementById('btnCardReset');
   const btnSweep = document.getElementById('btnCardSweep');
   const ch03El = document.getElementById('ch-03');
   const ch04El = document.getElementById('ch-04');
@@ -367,7 +366,7 @@
   function ensureThreeCardLoaded() {
     if (threeLoadStarted || !cardStage || !cardCanvas) return;
     threeLoadStarted = true;
-    import('./card3d.js?v=20261224a')
+    import('./card3d.js?v=20261224b')
       .then(function (mod) {
         return mod.mountEmbossCard3D({
           stage: cardStage,
@@ -541,15 +540,6 @@
         cardState.velY = 0;
         cardState.targetX = 8;
         cardState.targetY = baseTurn + 166;
-      });
-    }
-
-    if (btnReset) {
-      btnReset.addEventListener('click', function () {
-        cardState.velX = 0;
-        cardState.velY = 0;
-        cardState.targetX = 9;
-        cardState.targetY = -19;
       });
     }
 
