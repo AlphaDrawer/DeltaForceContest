@@ -262,29 +262,13 @@ export async function mountEmbossCard3D(options) {
   if (resizeObserver) resizeObserver.observe(stage);
   else window.addEventListener('resize', resize);
 
-  // Light sweep & hover tracking state
+  // Continuous smooth light sweep state (independent of cursor position)
   let autoSweep = !reducedMotion;
   let sweepPhase = 0.65;
   let manualLight = null; // { x, y } in [-1..1] for deterministic testing
-  let hoverActive = false;
-  let hoverX = 0;
-  let hoverY = 0;
   let inViewport = true;
   let rafId = 0;
   let lastTs = performance.now();
-
-  stage.addEventListener('pointermove', function (e) {
-    if (cardState.dragging) return;
-    const rect = stage.getBoundingClientRect();
-    if (rect.width <= 0 || rect.height <= 0) return;
-    hoverActive = true;
-    hoverX = Math.max(-1, Math.min(1, ((e.clientX - rect.left) / rect.width) * 2 - 1));
-    hoverY = Math.max(-1, Math.min(1, -(((e.clientY - rect.top) / rect.height) * 2 - 1)));
-  });
-
-  stage.addEventListener('pointerleave', function () {
-    hoverActive = false;
-  });
 
   function renderFrame(ts) {
     const dt = Math.min(0.05, Math.max(0.001, (ts - lastTs) / 1000));
@@ -297,14 +281,11 @@ export async function mountEmbossCard3D(options) {
     cardGroup.rotation.x = rx;
     cardGroup.rotation.y = ry;
 
-    // Move grazing specular light to catch spot-UV bevel edges
+    // Smooth grazing specular light across spot-UV bevel edges
     let lx, ly;
     if (manualLight) {
       lx = manualLight.x;
       ly = manualLight.y;
-    } else if (hoverActive) {
-      lx = hoverX * 1.15;
-      ly = hoverY * 0.9;
     } else if (autoSweep) {
       sweepPhase += dt * 0.85;
       lx = Math.sin(sweepPhase) * 0.98;

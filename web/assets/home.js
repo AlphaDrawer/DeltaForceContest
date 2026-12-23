@@ -366,7 +366,7 @@
   function ensureThreeCardLoaded() {
     if (threeLoadStarted || !cardStage || !cardCanvas) return;
     threeLoadStarted = true;
-    import('./card3d.js?v=20261224b')
+    import('./card3d.js?v=20261224c')
       .then(function (mod) {
         return mod.mountEmbossCard3D({
           stage: cardStage,
