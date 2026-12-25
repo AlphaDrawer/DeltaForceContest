@@ -366,7 +366,7 @@
   function ensureThreeCardLoaded() {
     if (threeLoadStarted || !cardStage || !cardCanvas) return;
     threeLoadStarted = true;
-    import('./card3d.js?v=20261224c')
+    import('./card3d.js?v=20261226a')
       .then(function (mod) {
         return mod.mountEmbossCard3D({
           stage: cardStage,
@@ -572,6 +572,47 @@
     applyCardTransform();
     requestAnimationFrame(animateCard);
   }
+
+  function copyText(text) {
+    if (navigator.clipboard && window.isSecureContext) {
+      return navigator.clipboard.writeText(text).catch(function () {
+        return legacyCopy(text);
+      });
+    }
+    return legacyCopy(text);
+  }
+
+  function legacyCopy(text) {
+    return new Promise(function (resolve) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '-9999px';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); } catch (_) {}
+      document.body.removeChild(ta);
+      resolve();
+    });
+  }
+
+  document.querySelectorAll('.h04-copy-btn[data-copy]').forEach(function (btn) {
+    let resetTimer = 0;
+    btn.addEventListener('click', function () {
+      const val = btn.getAttribute('data-copy');
+      if (!val) return;
+      copyText(val).then(function () {
+        btn.textContent = '已复制';
+        btn.classList.add('is-copied');
+        clearTimeout(resetTimer);
+        resetTimer = window.setTimeout(function () {
+          btn.textContent = '复制';
+          btn.classList.remove('is-copied');
+        }, 1800);
+      });
+    });
+  });
 
   updateScrollState();
   loadScores();
