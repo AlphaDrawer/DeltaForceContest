@@ -1,7 +1,7 @@
 {
   "config": {
     "showLogo": true,
-    "updatedAt": "12-23 14:25",
+    "updatedAt": "12-25 11:10",
     "startTime": "2026-12-18T12:00:00+08:00",
     "endTime": "2026-12-29T02:00:00+08:00",
     "links": {
@@ -72,6 +72,118 @@
         "绝活约瑟夫",
         "夯人行",
         "跑刀有点破产"
+      ]
+    },
+    {
+      "platform": "MOBILE",
+      "time": "12-24 20:41",
+      "score": 3874192,
+      "rank": 3,
+      "tier": "骑士III",
+      "kills": 2,
+      "loot": 2874192,
+      "solo": false,
+      "classified": false,
+      "players": [
+        "X八一一",
+        "v我50带你送哈",
+        "菜绪昆粉丝"
+      ]
+    },
+    {
+      "platform": "MOBILE",
+      "time": "12-24 21:04",
+      "score": 16000000,
+      "rank": 1,
+      "tier": "骑士III",
+      "kills": 2,
+      "loot": 15168996,
+      "solo": false,
+      "classified": false,
+      "players": [
+        "X八一一",
+        "v我50带你送哈",
+        "菜绪昆粉丝"
+      ]
+    },
+    {
+      "platform": "MOBILE",
+      "time": "12-24 21:25",
+      "score": 5762882,
+      "rank": 2,
+      "tier": "骑士II",
+      "kills": 5,
+      "loot": 2262882,
+      "solo": false,
+      "classified": false,
+      "players": [
+        "v我50带你送哈",
+        "菜绪昆粉丝",
+        "X八一一"
+      ]
+    },
+    {
+      "platform": "MOBILE",
+      "time": "12-24 22:02",
+      "score": 10877011,
+      "rank": 1,
+      "tier": "骑士I",
+      "kills": 5,
+      "loot": 7377011,
+      "solo": false,
+      "classified": false,
+      "players": [
+        "菜绪昆粉丝",
+        "v我50带你送哈",
+        "X八一一"
+      ]
+    },
+    {
+      "platform": "MOBILE",
+      "time": "12-24 22:54",
+      "score": 14870958,
+      "rank": 1,
+      "tier": "骑士I",
+      "kills": 1,
+      "loot": 14370958,
+      "solo": false,
+      "classified": false,
+      "players": [
+        "X八一一",
+        "菜绪昆粉丝",
+        "v我50带你送哈"
+      ]
+    },
+    {
+      "platform": "MOBILE",
+      "time": "12-24 23:19",
+      "score": 1920783,
+      "rank": 3,
+      "tier": "骑士I",
+      "kills": 0,
+      "loot": 1920783,
+      "solo": false,
+      "classified": false,
+      "players": [
+        "v我50带你送哈",
+        "菜绪昆粉丝",
+        "X八一一"
+      ]
+    },
+    {
+      "platform": "MOBILE",
+      "time": "12-24 23:46",
+      "score": 17275922,
+      "rank": 1,
+      "tier": "主教V",
+      "kills": 10,
+      "loot": 4775922,
+      "solo": false,
+      "classified": true,
+      "players": [
+        "X八一一",
+        "v我50带你送哈",
+        "菜绪昆粉丝"
       ]
     }
   ]
