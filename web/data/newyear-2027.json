@@ -1,0 +1,21 @@
+{
+  "slug": "newyear-2027",
+  "title": "过三爆四，劲过新春",
+  "subtitle": "2027 跨年福利挑战 · 官方审批通过",
+  "startTime": "2026-12-29T12:00:00+08:00",
+  "endTime": "2027-01-02T20:00:00+08:00",
+  "updatedAt": "",
+  "scoreSubmitUrl": "",
+  "tracks": {
+    "hazard": {
+      "label": "烽火地带",
+      "target": 342027,
+      "entries": []
+    },
+    "warfare": {
+      "label": "全面战场",
+      "target": 4.3,
+      "entries": []
+    }
+  }
+}

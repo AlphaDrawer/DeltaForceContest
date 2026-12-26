@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>社员账号与认证中心 · 香港大学打洲社 | Delta Force Society, HKU</title>
+  <link rel="stylesheet" href="../assets/common.css?v=20261226b" />
+  <style>
+    .acct-hero {
+      position: relative;
+      background: linear-gradient(160deg, #101714 0%, var(--dark-green) 100%);
+      border-bottom: 1px solid rgba(4, 255, 138, 0.24);
+      padding: 36px 0 28px;
+      overflow: hidden;
+    }
+    .acct-hero-wm {
+      position: absolute;
+      right: -12px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-family: var(--font-display-italic);
+      font-size: clamp(110px, 18vw, 220px);
+      line-height: 0.85;
+      color: rgba(4, 255, 138, 0.045);
+      pointer-events: none;
+      user-select: none;
+      white-space: nowrap;
+    }
+    .acct-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-tech-med);
+      font-size: 11px;
+      letter-spacing: 1.4px;
+      color: var(--brand-green);
+      margin-bottom: 10px;
+    }
+    .acct-kicker-sq { width: 8px; height: 8px; background: var(--brand-green); }
+    .acct-title { font-size: clamp(28px, 4.5vw, 42px); font-weight: 900; line-height: 1.1; margin-bottom: 8px; }
+    .acct-sub { font-size: 14px; color: rgba(215, 208, 202, 0.8); max-width: 640px; }
+
+    .acct-main {
+      padding: 28px 0 64px;
+      min-height: calc(100vh - var(--nav-h) - 210px);
+    }
+
+    /* Login Card */
+    .auth-wrap {
+      max-width: 520px;
+      margin: 12px auto 0;
+    }
+    .auth-step-title {
+      font-size: 20px;
+      font-weight: 900;
+      margin-bottom: 8px;
+      color: var(--white);
+    }
+    .auth-desc {
+      font-size: 13.5px;
+      color: rgba(215, 208, 202, 0.8);
+      line-height: 1.65;
+      margin-bottom: 18px;
+    }
+    .auth-tip {
+      margin-top: 16px;
+      padding: 12px 14px;
+      background: rgba(14, 19, 16, 0.78);
+      border: 1px solid rgba(4, 255, 138, 0.2);
+      border-left: 3px solid var(--coyote-fde);
+      font-size: 12.5px;
+      line-height: 1.6;
+      color: rgba(215, 208, 202, 0.82);
+    }
+    .auth-tip strong { color: var(--brand-green); }
+    .auth-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .auth-msg {
+      margin-top: 12px;
+      padding: 10px 12px;
+      font-size: 13px;
+      line-height: 1.5;
+      display: none;
+    }
+    .auth-msg.is-show { display: block; }
+    .auth-msg.is-ok {
+      background: rgba(4, 255, 138, 0.12);
+      border: 1px solid rgba(4, 255, 138, 0.45);
+      color: var(--brand-green-light);
+    }
+    .auth-msg.is-err {
+      background: rgba(251, 151, 1, 0.14);
+      border: 1px solid rgba(251, 151, 1, 0.55);
+      color: #ffd38a;
+    }
+    .otp-input {
+      font-family: var(--font-tech), monospace;
+      font-size: 24px;
+      letter-spacing: 8px;
+      text-align: center;
+    }
+
+    /* Dashboard Grid */
+    .dash-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+    @media (min-width: 860px) {
+      .dash-grid {
+        grid-template-columns: 1.05fr 0.95fr;
+      }
+    }
+
+    /* Founding Member Number Card (Access Key Tribute) */
+    .member-pass {
+      position: relative;
+      background:
+        radial-gradient(circle at 86% 18%, rgba(4, 255, 138, 0.18), transparent 45%),
+        linear-gradient(145deg, #16211B 0%, #0E1310 100%);
+      border: 1px solid rgba(4, 255, 138, 0.4);
+      padding: 22px;
+      overflow: hidden;
+    }
+    .member-pass::before {
+      content: "";
+      position: absolute;
+      left: 0; top: 0; right: 0;
+      height: 4px;
+      background: var(--brand-green);
+    }
+    .member-pass.is-external::before { background: var(--coyote-fde); }
+    .mp-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+    .mp-tag {
+      font-family: var(--font-tech-med);
+      font-size: 10.5px;
+      letter-spacing: 1px;
+      color: var(--brand-green);
+    }
+    .mp-no {
+      font-family: var(--font-tech), var(--font-body);
+      font-size: clamp(28px, 5vw, 38px);
+      line-height: 1.05;
+      color: var(--white);
+      letter-spacing: 1px;
+      margin-bottom: 8px;
+      word-break: break-word;
+    }
+    .mp-email {
+      font-size: 13.5px;
+      color: rgba(215, 208, 202, 0.85);
+      word-break: break-all;
+      margin-bottom: 14px;
+    }
+    .mp-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 16px;
+      padding-top: 12px;
+      border-top: 1px dashed rgba(215, 208, 202, 0.2);
+      font-size: 12px;
+      color: rgba(215, 208, 202, 0.72);
+    }
+    .mp-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    /* Verification Guide */
+    .verify-box {
+      border-left: 4px solid var(--alert-orange);
+    }
+    .verify-box.is-strong {
+      border-left-color: var(--brand-green);
+    }
+    .card-h {
+      font-size: 17px;
+      font-weight: 900;
+      color: var(--white);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .card-p {
+      font-size: 13px;
+      color: rgba(215, 208, 202, 0.82);
+      line-height: 1.65;
+      margin-bottom: 12px;
+    }
+    .step-mini {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .step-mini li {
+      display: grid;
+      grid-template-columns: 24px 1fr;
+      gap: 10px;
+      align-items: start;
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.9);
+      line-height: 1.55;
+    }
+    .step-mini-idx {
+      width: 24px; height: 24px;
+      background: rgba(4, 255, 138, 0.14);
+      border: 1px solid rgba(4, 255, 138, 0.48);
+      color: var(--brand-green);
+      font-family: var(--font-tech);
+      font-size: 11px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .contact-inline {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 12px;
+      background: rgba(14, 19, 16, 0.86);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      font-size: 13px;
+    }
+
+    /* UID Guide Diagram */
+    .uid-guide {
+      margin-top: 14px;
+      padding: 12px 14px;
+      background: rgba(14, 19, 16, 0.84);
+      border: 1px dashed rgba(4, 255, 138, 0.3);
+      font-size: 12px;
+      color: rgba(215, 208, 202, 0.82);
+      line-height: 1.6;
+    }
+    .uid-guide code {
+      display: inline-block;
+      background: #1C2621;
+      color: var(--brand-green);
+      padding: 1px 6px;
+      font-family: var(--font-tech-med), monospace;
+      font-size: 11.5px;
+    }
+
+    /* Registrations List */
+    .reg-item {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 14px;
+      background: rgba(14, 19, 16, 0.78);
+      border: 1px solid rgba(4, 255, 138, 0.18);
+      margin-top: 10px;
+    }
+    .reg-title { font-size: 14px; font-weight: 800; color: var(--white); }
+    .reg-meta { font-size: 12px; color: rgba(215, 208, 202, 0.7); }
+
+    .loading-state {
+      text-align: center;
+      padding: 48px 16px;
+      font-size: 14px;
+      color: var(--warm-gray);
+    }
+    .form-group { margin-bottom: 14px; }
+    .field-hint { font-size: 11.5px; color: rgba(215, 208, 202, 0.65); margin-top: 5px; line-height: 1.5; }
+    .is-hidden { display: none !important; }
+  </style>
+</head>
+<body data-base="../" data-page="account">
+  <div id="site-nav-mount"></div>
+
+  <section class="acct-hero">
+    <div class="acct-hero-wm" aria-hidden="true">ACCESS</div>
+    <div class="container">
+      <div class="acct-kicker">
+        <span class="acct-kicker-sq" aria-hidden="true"></span>
+        <span>ACCOUNT // ZERO-PII MEMBER SYSTEM</span>
+      </div>
+      <h1 class="acct-title">社员账号与认证中心</h1>
+      <p class="acct-sub">仅保存邮箱、社团编号与游戏数字 UID——零真名、零 QQ、零证件照上云。一次认证，全站活动一键报名。</p>
+    </div>
+  </section>
+
+  <main class="acct-main tactical-grid-bg">
+    <div class="container">
+      <div class="loading-state" id="loadingView">正在安全同步账号状态…</div>
+
+      <!-- Unauthenticated: 6-digit Email OTP Login -->
+      <section class="auth-wrap tactical-card is-hidden" id="loginView">
+        <div class="auth-step-title">邮箱验证码登录 / 注册</div>
+        <p class="auth-desc">
+          香港大学同学请使用 <strong>@connect.hku.hk</strong> 或 <strong>@hku.hk</strong> 校邮，验证后自动获得 <code>001–100</code> 创始编号与「弱认证」。非 HKU 校外队友同样支持任意常用邮箱注册（独立 <code>EXT-xxx</code> 编号）。
+        </p>
+
+        <div id="otpStepEmail">
+          <div class="form-group">
+            <label class="tactical-label" for="emailInput">邮箱地址</label>
+            <input class="tactical-input" id="emailInput" type="email" autocomplete="email" placeholder="例如：u3681234@connect.hku.hk 或常用邮箱" />
+          </div>
+          <div class="auth-row">
+            <button class="tactical-btn-primary" id="btnSendOtp" type="button">发送 6 位验证码</button>
+          </div>
+        </div>
+
+        <div id="otpStepCode" class="is-hidden">
+          <div class="form-group">
+            <label class="tactical-label" for="otpInput">6 位数字验证码（已发送至 <span id="otpTargetEmail"></span>）</label>
+            <input class="tactical-input otp-input" id="otpInput" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="000000" />
+          </div>
+          <div class="auth-row">
+            <button class="tactical-btn-primary" id="btnVerifyOtp" type="button">验证并登录</button>
+            <button class="tactical-btn-ghost" id="btnResendOtp" type="button">重新发送</button>
+            <button class="tactical-btn-ghost" id="btnChangeEmail" type="button">更换邮箱</button>
+          </div>
+        </div>
+
+        <div class="auth-msg" id="authMsg" role="status" aria-live="polite"></div>
+
+        <div class="auth-tip">
+          <strong>防失效说明：</strong>本系统采用 <strong>6 位数字验证码</strong>（非跳转链接），避免港大 Microsoft 365 Safe Links 提前点废一次性链接。若收件箱未见邮件，请检查垃圾邮件箱。
+        </div>
+      </section>
+
+      <!-- Authenticated Dashboard -->
+      <section class="is-hidden" id="dashboardView">
+        <div class="dash-grid">
+          <!-- Left: Member Card + Game Binding -->
+          <div style="display:flex;flex-direction:column;gap:18px;">
+            <div class="member-pass" id="memberPassCard">
+              <div class="mp-top">
+                <span class="mp-tag" id="mpTag">HKU MEMBER // ACCESS KEY</span>
+                <span class="verify-badge is-weak" id="mpBadge">—</span>
+              </div>
+              <div class="mp-no" id="mpNo">NO. —</div>
+              <div class="mp-email" id="mpEmail">—</div>
+              <div class="mp-meta">
+                <span id="mpTypeLabel">账号类型：—</span>
+                <span id="mpMethodLabel">认证方式：—</span>
+              </div>
+              <div class="mp-actions">
+                <a class="tactical-btn-primary" href="../events/newyear-2027/">去报名「过三爆四」 →</a>
+                <a class="tactical-btn-ghost is-hidden" id="btnGoAdmin" href="../admin/">管理后台 →</a>
+                <button class="tactical-btn-danger" id="btnSignOut" type="button">退出登录</button>
+              </div>
+            </div>
+
+            <!-- Game ID & UID Binding -->
+            <div class="tactical-card">
+              <div class="card-h">
+                <span>游戏账号绑定</span>
+                <span class="verify-badge is-unverified" id="uidLockBadge">未绑定 UID</span>
+              </div>
+              <p class="card-p">
+                请绑定《三角洲行动》国服游戏昵称与<strong>唯一纯数字 UID</strong>。UID 首次绑定后自动锁定，防止多开小号与借号代打；确需修改请联系管理员在后台解锁。
+              </p>
+
+              <div class="form-group">
+                <label class="tactical-label" for="gameIdInput">游戏昵称（公开榜单展示）</label>
+                <input class="tactical-input" id="gameIdInput" type="text" maxlength="40" placeholder="请输入游戏内完整昵称" />
+              </div>
+
+              <div class="form-group">
+                <label class="tactical-label" for="gameUidInput">官方唯一数字 UID（仅本人与管理员可见）</label>
+                <input class="tactical-input" id="gameUidInput" type="text" inputmode="numeric" maxlength="25" placeholder="8–25 位纯数字，例如 36531617644675755269" />
+                <div class="field-hint" id="uidHint">绑定后立即锁定，请仔细核对每一位数字。</div>
+              </div>
+
+              <button class="tactical-btn-primary" id="btnSaveGame" type="button">保存绑定信息</button>
+              <div class="auth-msg" id="gameMsg" role="status" aria-live="polite"></div>
+
+              <div class="uid-guide">
+                <strong>如何找到你的游戏数字 UID？</strong><br />
+                打开《三角洲行动》→ 点击左上角头像进入<strong>个人名片页</strong> → 昵称下方或战绩详情页底部的纯数字编码（如 <code>CN UID: 3653...</code>）即为唯一编号，不是微信号或 QQ 号。
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Strong Verification Guidance + My Registrations -->
+          <div style="display:flex;flex-direction:column;gap:18px;">
+            <div class="tactical-card verify-box" id="verifyGuideCard">
+              <div class="card-h">
+                <span id="verifyGuideTitle">升级为「强认证」以解锁官方活动领奖</span>
+                <span class="verify-badge is-weak" id="verifyGuideBadge">—</span>
+              </div>
+              <div id="verifyGuideBody"></div>
+            </div>
+
+            <div class="tactical-card">
+              <div class="card-h">
+                <span>我的活动报名</span>
+                <a href="../events/" style="font-size:12px;color:var(--brand-green);font-weight:700;">浏览全部活动 →</a>
+              </div>
+              <div id="myRegsList">
+                <p class="card-p" style="margin-bottom:0;">正在读取报名记录…</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div id="site-footer-mount"></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="../assets/nav.js?v=20261226b"></script>
+  <script defer src="../assets/supabase-client.js?v=20261226b"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      var site = window.DFS_SITE;
+      var toastEl = document.getElementById('toast');
+      var toastTimer = 0;
+      var resendTimer = 0;
+      var resendLeft = 0;
+      var currentEmail = '';
+      var siteCfg = { onboardingFormUrl: '', adminWechat: 'ThesniperX', adminQq: '3278724958' };
+
+      var EVENT_LABELS = {
+        'newyear-2027': { title: '过三爆四，劲过新春（2027 跨年福利挑战）', href: '../events/newyear-2027/' },
+        'apex-s12': { title: 'S12 纵横巅峰赛', href: '../events/apex-s12/' }
+      };
+
+      function showToast(msg) {
+        if (!toastEl) return;
+        toastEl.textContent = msg;
+        toastEl.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = window.setTimeout(function () { toastEl.classList.remove('show'); }, 2600);
+      }
+
+      function setMsg(el, text, kind) {
+        if (!el) return;
+        if (!text) {
+          el.className = 'auth-msg';
+          el.textContent = '';
+          return;
+        }
+        el.textContent = text;
+        el.className = 'auth-msg is-show ' + (kind === 'ok' ? 'is-ok' : 'is-err');
+      }
+
+      function getSafeNext() {
+        var params = new URLSearchParams(window.location.search);
+        var raw = (params.get('next') || '').trim();
+        if (!raw) return '';
+        if (/^(https?:|javascript:|data:|\/|\\)/i.test(raw) || raw.indexOf('..') !== -1) return '';
+        if (!/^[a-z0-9/_-]+\/?$/i.test(raw)) return '';
+        return '../' + raw.replace(/^\.?\//, '');
+      }
+
+      function copyText(text, btn) {
+        function done() {
+          showToast('已复制：' + text);
+          if (btn) {
+            var old = btn.textContent;
+            btn.textContent = '已复制';
+            btn.classList.add('is-copied');
+            window.setTimeout(function () {
+              btn.textContent = old;
+              btn.classList.remove('is-copied');
+            }, 1600);
+          }
+        }
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(text).then(done).catch(fallback);
+        } else {
+          fallback();
+        }
+        function fallback() {
+          var ta = document.createElement('textarea');
+          ta.value = text;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.top = '-9999px';
+          document.body.appendChild(ta);
+          ta.select();
+          try { document.execCommand('copy'); } catch (_) {}
+          document.body.removeChild(ta);
+          done();
+        }
+      }
+
+      function startResendCooldown(sec) {
+        var btn = document.getElementById('btnResendOtp');
+        clearInterval(resendTimer);
+        resendLeft = sec;
+        btn.disabled = true;
+        btn.textContent = '重新发送 (' + resendLeft + 's)';
+        resendTimer = window.setInterval(function () {
+          resendLeft -= 1;
+          if (resendLeft <= 0) {
+            clearInterval(resendTimer);
+            btn.disabled = false;
+            btn.textContent = '重新发送';
+          } else {
+            btn.textContent = '重新发送 (' + resendLeft + 's)';
+          }
+        }, 1000);
+      }
+
+      function renderVerifyGuide(profile) {
+        var auth = window.DFS_AUTH;
+        var card = document.getElementById('verifyGuideCard');
+        var title = document.getElementById('verifyGuideTitle');
+        var badge = document.getElementById('verifyGuideBadge');
+        var body = document.getElementById('verifyGuideBody');
+        var bInfo = auth.getVerifyBadge(profile);
+
+        badge.className = 'verify-badge ' + bInfo.cls;
+        badge.textContent = bInfo.label;
+
+        if (profile.verify_level === 'strong_verified') {
+          card.classList.add('is-strong');
+          title.textContent = '已完成「强认证」· 永久生效';
+          body.innerHTML =
+            '<p class="card-p" style="margin-bottom:0;">你的 HKU 身份已由管理员人工核验通过，<strong>后续所有官方认证活动均可免重复核验直接参与领奖</strong>。如需修改已锁定的游戏 UID，请联系管理员微信 <strong>' +
+            site.escapeHtml(siteCfg.adminWechat) + '</strong>。</p>';
+          return;
+        }
+
+        card.classList.remove('is-strong');
+        title.textContent = profile.account_type === 'external'
+          ? '校外队友说明与核验指引'
+          : '升级为「强认证」以解锁官方活动领奖';
+
+        var formHtml = siteCfg.onboardingFormUrl
+          ? '<a class="tactical-btn-primary" href="' + site.escapeHtml(siteCfg.onboardingFormUrl) + '" target="_blank" rel="noopener">填写一次性建档表（腾讯问卷） →</a>'
+          : '<button class="tactical-btn-ghost" type="button" disabled>一次性建档表（待管理员填入问卷链接）</button>';
+
+        if (profile.account_type === 'external') {
+          body.innerHTML =
+            '<p class="card-p">你当前以<strong>校外队友</strong>身份登录（独立 <code>EXT-xxx</code> 编号，不占用 HKU 001–100 创始卡号池）。可正常参与社团日常组队与开放给外校固排的赛事。</p>' +
+            '<p class="card-p">如果你其实是 HKU 在读同学，请退出后改用 <strong>@connect.hku.hk</strong> 或 <strong>@hku.hk</strong> 校邮登录，即可自动获取校内创始编号与「弱认证」。</p>' +
+            '<div class="contact-inline">' +
+              '<span>管理员微信：<strong>' + site.escapeHtml(siteCfg.adminWechat) + '</strong></span>' +
+              '<button type="button" class="tactical-copy-chip" data-copy="' + site.escapeHtml(siteCfg.adminWechat) + '">复制</button>' +
+            '</div>';
+        } else {
+          body.innerHTML =
+            '<p class="card-p">为严格保护隐私，<strong>本网站不接收也不存储任何学生证照片、真实姓名或 QQ</strong>。官方支持活动（如「过三爆四，劲过新春」）领奖前仅需完成一次人工核验：</p>' +
+            '<ol class="step-mini">' +
+              '<li><span class="step-mini-idx">1</span><span>填写<strong>一次性建档表</strong>（仅填 1 次，收集邮箱/社团编号、学校全称、真名与 QQ，托管在腾讯问卷，不进自建云）。</span></li>' +
+              '<li><span class="step-mini-idx">2</span><span>添加管理员微信，备注 <strong>「强认证 + 你的社团编号」</strong> 一次性出示 HKU 学生证（照片不留存在网站或云端）。</span></li>' +
+              '<li><span class="step-mini-idx">3</span><span>核验通过后，管理员在后台点亮 <strong>「强认证 ✓」</strong>，<strong>一次核验永久生效</strong>。</span></li>' +
+            '</ol>' +
+            '<div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px;">' + formHtml + '</div>' +
+            '<div class="contact-inline">' +
+              '<span>管理员微信：<strong>' + site.escapeHtml(siteCfg.adminWechat) + '</strong></span>' +
+              '<button type="button" class="tactical-copy-chip" data-copy="' + site.escapeHtml(siteCfg.adminWechat) + '">复制微信</button>' +
+            '</div>';
+        }
+
+        body.querySelectorAll('[data-copy]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            copyText(btn.getAttribute('data-copy'), btn);
+          });
+        });
+      }
+
+      function renderMyRegs() {
+        var box = document.getElementById('myRegsList');
+        window.DFS_AUTH.getAllMyRegistrations().then(function (rows) {
+          if (!rows.length) {
+            box.innerHTML = '<p class="card-p" style="margin-bottom:0;">暂无报名记录。可前往「活动中心」选择活动一键报名。</p>';
+            return;
+          }
+          box.innerHTML = rows.map(function (r) {
+            var meta = EVENT_LABELS[r.event_slug] || { title: r.event_slug, href: '../events/' };
+            var isReg = r.status === 'registered';
+            var dt = r.created_at ? new Date(r.created_at).toLocaleString('zh-CN', { hour12: false }) : '--';
+            return (
+              '<div class="reg-item">' +
+                '<div>' +
+                  '<div class="reg-title">' + site.escapeHtml(meta.title) + '</div>' +
+                  '<div class="reg-meta">' + (isReg ? '已报名' : '已取消') + ' · ' + site.escapeHtml(dt) + '</div>' +
+                '</div>' +
+                '<a class="tactical-btn-ghost" style="padding:6px 12px;font-size:12px;" href="' + site.escapeHtml(meta.href) + '">查看活动 →</a>' +
+              '</div>'
+            );
+          }).join('');
+        }).catch(function () {
+          box.innerHTML = '<p class="card-p" style="margin-bottom:0;">暂时无法读取报名记录，请稍后刷新。</p>';
+        });
+      }
+
+      function renderDashboard(profile) {
+        var auth = window.DFS_AUTH;
+        var bInfo = auth.getVerifyBadge(profile);
+        var passCard = document.getElementById('memberPassCard');
+        passCard.classList.toggle('is-external', profile.account_type !== 'hku');
+
+        document.getElementById('mpTag').textContent = profile.account_type === 'hku'
+          ? 'HKU MEMBER // ACCESS KEY'
+          : 'EXTERNAL SQUADMATE // ID';
+        var mpBadge = document.getElementById('mpBadge');
+        mpBadge.className = 'verify-badge ' + bInfo.cls;
+        mpBadge.textContent = bInfo.label;
+
+        document.getElementById('mpNo').textContent = auth.formatMemberNo(profile);
+        document.getElementById('mpEmail').textContent = profile.email;
+        document.getElementById('mpTypeLabel').textContent = '账号类型：' + (profile.account_type === 'hku' ? 'HKU 成员' : '校外队友');
+        var methodMap = { hku_email_otp: '校邮 OTP', manual_wechat_id: '微信人工核验学生证', none: '未核验' };
+        document.getElementById('mpMethodLabel').textContent = '认证方式：' + (methodMap[profile.verify_method] || profile.verify_method);
+
+        document.getElementById('btnGoAdmin').classList.toggle('is-hidden', !profile.is_admin);
+
+        var idInput = document.getElementById('gameIdInput');
+        var uidInput = document.getElementById('gameUidInput');
+        var lockBadge = document.getElementById('uidLockBadge');
+        var uidHint = document.getElementById('uidHint');
+
+        idInput.value = profile.game_id || '';
+        uidInput.value = profile.game_uid || '';
+        if (profile.uid_locked) {
+          uidInput.disabled = true;
+          lockBadge.className = 'verify-badge is-strong';
+          lockBadge.textContent = 'UID 已锁定';
+          uidHint.textContent = '你的数字 UID 已锁定防篡改。游戏昵称可随时更新；如确需更换 UID 请联系管理员后台解锁。';
+        } else {
+          uidInput.disabled = false;
+          lockBadge.className = 'verify-badge is-unverified';
+          lockBadge.textContent = '待绑定 UID';
+          uidHint.textContent = '首次填入并保存后将自动锁定，请仔细核对每一位数字。';
+        }
+
+        renderVerifyGuide(profile);
+        renderMyRegs();
+      }
+
+      function syncView(detail) {
+        var loading = document.getElementById('loadingView');
+        var login = document.getElementById('loginView');
+        var dash = document.getElementById('dashboardView');
+
+        if (!detail || !detail.ready) {
+          loading.classList.remove('is-hidden');
+          login.classList.add('is-hidden');
+          dash.classList.add('is-hidden');
+          return;
+        }
+        loading.classList.add('is-hidden');
+
+        if (!detail.user || !detail.profile) {
+          login.classList.remove('is-hidden');
+          dash.classList.add('is-hidden');
+          return;
+        }
+        login.classList.add('is-hidden');
+        dash.classList.remove('is-hidden');
+        renderDashboard(detail.profile);
+      }
+
+      function translateAuthError(err) {
+        var msg = (err && err.message) ? String(err.message) : '操作失败，请稍后重试';
+        if (/rate limit|too many/i.test(msg)) return '发送过于频繁，请稍后再试（测试期内置发信限 2 封/小时）。';
+        if (/token has expired|invalid|otp/i.test(msg)) return '验证码无效或已过期，请确认输入的 6 位数字或重新发送。';
+        if (/duplicate key|unique/i.test(msg)) return '该游戏 UID 已被其他账号绑定，请勿重复绑定；如有疑问请联系管理员。';
+        if (/locked/i.test(msg)) return '游戏 UID 已锁定，如需修改请联系管理员在后台解锁。';
+        return msg;
+      }
+
+      function boot() {
+        var auth = window.DFS_AUTH;
+        if (!auth) {
+          document.getElementById('loadingView').textContent = '认证模块加载失败，请刷新页面重试。';
+          return;
+        }
+
+        auth.getSiteConfig().then(function (cfg) {
+          siteCfg = cfg;
+          var st = auth.getState();
+          if (st && st.profile) renderVerifyGuide(st.profile);
+        });
+
+        auth.onAuthChange(syncView);
+
+        var btnSend = document.getElementById('btnSendOtp');
+        var btnVerify = document.getElementById('btnVerifyOtp');
+        var btnResend = document.getElementById('btnResendOtp');
+        var btnChange = document.getElementById('btnChangeEmail');
+        var emailInput = document.getElementById('emailInput');
+        var otpInput = document.getElementById('otpInput');
+        var authMsg = document.getElementById('authMsg');
+
+        function handleSend() {
+          var email = emailInput.value.trim().toLowerCase();
+          if (!email) {
+            setMsg(authMsg, '请输入邮箱地址', 'err');
+            return;
+          }
+          btnSend.disabled = true;
+          btnResend.disabled = true;
+          setMsg(authMsg, '', 'ok');
+          auth.sendOtp(email).then(function () {
+            currentEmail = email;
+            document.getElementById('otpTargetEmail').textContent = email;
+            document.getElementById('otpStepEmail').classList.add('is-hidden');
+            document.getElementById('otpStepCode').classList.remove('is-hidden');
+            otpInput.value = '';
+            otpInput.focus();
+            setMsg(authMsg, '验证码已发送，请查收邮箱（含垃圾箱）并输入 6 位数字。', 'ok');
+            startResendCooldown(60);
+          }).catch(function (err) {
+            setMsg(authMsg, translateAuthError(err), 'err');
+            btnResend.disabled = false;
+          }).then(function () {
+            btnSend.disabled = false;
+          });
+        }
+
+        btnSend.addEventListener('click', handleSend);
+        emailInput.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter') handleSend();
+        });
+        btnResend.addEventListener('click', handleSend);
+
+        btnChange.addEventListener('click', function () {
+          clearInterval(resendTimer);
+          document.getElementById('otpStepCode').classList.add('is-hidden');
+          document.getElementById('otpStepEmail').classList.remove('is-hidden');
+          setMsg(authMsg, '', 'ok');
+        });
+
+        function handleVerify() {
+          var code = otpInput.value.replace(/\D/g, '');
+          otpInput.value = code;
+          if (code.length !== 6) {
+            setMsg(authMsg, '请输入完整的 6 位数字验证码', 'err');
+            return;
+          }
+          btnVerify.disabled = true;
+          setMsg(authMsg, '', 'ok');
+          auth.verifyOtp(currentEmail, code).then(function () {
+            var nextUrl = getSafeNext();
+            if (nextUrl) {
+              showToast('登录成功，正在返回活动页面…');
+              window.setTimeout(function () { window.location.href = nextUrl; }, 500);
+            } else {
+              showToast('登录成功');
+            }
+          }).catch(function (err) {
+            setMsg(authMsg, translateAuthError(err), 'err');
+          }).then(function () {
+            btnVerify.disabled = false;
+          });
+        }
+
+        btnVerify.addEventListener('click', handleVerify);
+        otpInput.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter') handleVerify();
+        });
+
+        document.getElementById('btnSaveGame').addEventListener('click', function () {
+          var btn = document.getElementById('btnSaveGame');
+          var msgEl = document.getElementById('gameMsg');
+          var gid = document.getElementById('gameIdInput').value.trim();
+          var guid = document.getElementById('gameUidInput').value.trim();
+          btn.disabled = true;
+          setMsg(msgEl, '', 'ok');
+          auth.updateMyGameInfo(gid, guid).then(function (updated) {
+            renderDashboard(updated);
+            setMsg(msgEl, updated.uid_locked ? '已保存！游戏 UID 已自动锁定。' : '游戏昵称已保存。', 'ok');
+            showToast('绑定信息已更新');
+          }).catch(function (err) {
+            setMsg(msgEl, translateAuthError(err), 'err');
+          }).then(function () {
+            btn.disabled = false;
+          });
+        });
+
+        document.getElementById('btnSignOut').addEventListener('click', function () {
+          auth.signOut().then(function () {
+            showToast('已退出登录');
+          });
+        });
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', boot);
+      } else {
+        boot();
+      }
+    })();
+  </script>
+</body>
+</html>

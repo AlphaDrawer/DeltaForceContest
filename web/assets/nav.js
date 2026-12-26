@@ -13,6 +13,8 @@
   const apexHref = base + 'events/apex-s12/';
   const eventsHref = base + 'events/';
   const guideHref = base + 'guide/';
+  const accountHref = base + 'account/';
+  const adminHref = base + 'admin/';
 
   function resolvePath(p) {
     if (!p) return '';
@@ -197,7 +199,9 @@
       home: homeHref,
       apex: apexHref,
       events: eventsHref,
-      guide: guideHref
+      guide: guideHref,
+      account: accountHref,
+      admin: adminHref
     },
     FALLBACK_CONFIG: FALLBACK_CONFIG,
     resolvePath: resolvePath,
@@ -246,14 +250,25 @@
             '<span class="nav-brand-sep" aria-hidden="true"></span>' +
             '<span class="nav-brand-en">DELTA FORCE SOCIETY</span>' +
           '</a>' +
-          '<nav class="nav-links" aria-label="主导航">' + desktopLinks + '</nav>' +
-          '<button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="navDrawer" aria-label="展开导航菜单">' +
-            '<span class="nav-toggle-bars" aria-hidden="true"><span></span><span></span></span>' +
-            '<span>MENU</span>' +
-          '</button>' +
+          '<div class="nav-right">' +
+            '<nav class="nav-links" aria-label="主导航">' + desktopLinks + '</nav>' +
+            '<div class="nav-auth-slot" id="navAuthSlot">' +
+              '<a class="nav-login-btn' + (activePage === 'account' ? ' is-active' : '') + '" href="' + accountHref + '">登录</a>' +
+            '</div>' +
+            '<button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="navDrawer" aria-label="展开导航菜单">' +
+              '<span class="nav-toggle-bars" aria-hidden="true"><span></span><span></span></span>' +
+              '<span>MENU</span>' +
+            '</button>' +
+          '</div>' +
         '</div>' +
         '<nav class="nav-drawer" id="navDrawer" aria-label="移动端主导航">' +
           '<div class="nav-drawer-list">' + drawerLinks + '</div>' +
+          '<div class="nav-drawer-auth" id="navDrawerAuth">' +
+            '<a class="nav-drawer-link' + (activePage === 'account' ? ' is-active' : '') + '" href="' + accountHref + '">' +
+              '<span class="nav-drawer-link-left"><span>登录 / 社员账号</span></span>' +
+              '<span class="nav-drawer-link-en">ACCOUNT</span>' +
+            '</a>' +
+          '</div>' +
         '</nav>' +
       '</header>'
     );
@@ -325,6 +340,59 @@
       }
     });
   }
+
+  function renderNavAuth(detail) {
+    const slot = document.getElementById('navAuthSlot');
+    const drawerAuth = document.getElementById('navDrawerAuth');
+    const user = detail && detail.user;
+    const profile = detail && detail.profile;
+    const auth = window.DFS_AUTH;
+
+    if (!user || !auth) {
+      if (slot) {
+        slot.innerHTML = '<a class="nav-login-btn' + (activePage === 'account' ? ' is-active' : '') + '" href="' + accountHref + '">登录</a>';
+      }
+      if (drawerAuth) {
+        drawerAuth.innerHTML =
+          '<a class="nav-drawer-link' + (activePage === 'account' ? ' is-active' : '') + '" href="' + accountHref + '">' +
+            '<span class="nav-drawer-link-left"><span>登录 / 社员账号</span></span>' +
+            '<span class="nav-drawer-link-en">ACCOUNT</span>' +
+          '</a>';
+      }
+      return;
+    }
+
+    const shortNo = profile ? auth.formatShortNo(profile) : '账号';
+    const badge = profile ? auth.getVerifyBadge(profile) : { label: '加载中', cls: 'is-weak' };
+    const isAdmin = Boolean(profile && profile.is_admin);
+
+    if (slot) {
+      slot.innerHTML =
+        '<a class="nav-account-pill' + (activePage === 'account' ? ' is-active' : '') + '" href="' + accountHref + '" title="进入社员账号中心">' +
+          '<span class="nav-account-no">' + escapeHtml(shortNo) + '</span>' +
+          '<span class="verify-badge ' + escapeHtml(badge.cls) + '">' + escapeHtml(badge.shortLabel || badge.label) + '</span>' +
+        '</a>' +
+        (isAdmin ? '<a class="nav-admin-link' + (activePage === 'admin' ? ' is-active' : '') + '" href="' + adminHref + '">管理</a>' : '');
+    }
+
+    if (drawerAuth) {
+      drawerAuth.innerHTML =
+        '<a class="nav-drawer-link' + (activePage === 'account' ? ' is-active' : '') + '" href="' + accountHref + '">' +
+          '<span class="nav-drawer-link-left"><span>' + escapeHtml(shortNo) + '</span><span class="verify-badge ' + escapeHtml(badge.cls) + '">' + escapeHtml(badge.label) + '</span></span>' +
+          '<span class="nav-drawer-link-en">ACCOUNT</span>' +
+        '</a>' +
+        (isAdmin
+          ? '<a class="nav-drawer-link' + (activePage === 'admin' ? ' is-active' : '') + '" href="' + adminHref + '">' +
+              '<span class="nav-drawer-link-left"><span>管理后台</span></span>' +
+              '<span class="nav-drawer-link-en" style="color:var(--alert-orange);">ADMIN</span>' +
+            '</a>'
+          : '');
+    }
+  }
+
+  window.addEventListener('dfs:auth-updated', function (e) {
+    renderNavAuth(e && e.detail ? e.detail : null);
+  });
 
   mountShell();
 })();

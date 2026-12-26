@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>活动中心 · 香港大学打洲社 | Delta Force Society, HKU</title>
-  <link rel="stylesheet" href="../assets/common.css?v=20261226a" />
+  <link rel="stylesheet" href="../assets/common.css?v=20261226b" />
   <style>
     .events-hero {
       position: relative;
@@ -360,6 +360,52 @@
       transform: translateX(2px);
     }
 
+    .ec-media.is-ny {
+      background:
+        radial-gradient(circle at 80% 25%, rgba(251, 151, 1, 0.36), transparent 52%),
+        linear-gradient(148deg, #16241D 0%, #0E1511 100%);
+      color: var(--white);
+    }
+
+    .ec-media.is-ny .ec-media-wm {
+      color: rgba(4, 255, 138, 0.085);
+      font-size: 132px;
+      bottom: -8px;
+    }
+
+    .ec-ny-hero-stat {
+      position: relative;
+      z-index: 2;
+      margin-top: auto;
+      padding: 12px 14px;
+      background: rgba(13, 15, 14, 0.72);
+      border: 1px solid rgba(251, 151, 1, 0.48);
+      border-left: 4px solid var(--alert-orange);
+    }
+
+    .ec-ny-hero-k {
+      font-family: var(--font-tech-med);
+      font-size: 10px;
+      letter-spacing: 1px;
+      color: var(--alert-orange);
+    }
+
+    .ec-ny-hero-v {
+      font-family: var(--font-tech);
+      font-size: 20px;
+      color: var(--white);
+      margin-top: 2px;
+    }
+
+    .ec-auth-pill {
+      background: rgba(251, 151, 1, 0.18);
+      border: 1px solid rgba(251, 151, 1, 0.7);
+      color: #ffd38a;
+      font-size: 10.5px;
+      font-weight: 900;
+      padding: 3px 8px;
+    }
+
     .events-empty {
       background: var(--panel-card);
       border: 1px dashed rgba(4, 255, 138, 0.34);
@@ -400,8 +446,8 @@
     <div class="container">
       <div class="filter-bar">
         <div class="filter-tabs" role="tablist" aria-label="活动状态筛选">
-          <button class="filter-tab is-active" type="button" data-filter="all">全部活动 <span class="filter-count" id="cntAll">1</span></button>
-          <button class="filter-tab" type="button" data-filter="live">进行中 <span class="filter-count" id="cntLive">1</span></button>
+          <button class="filter-tab is-active" type="button" data-filter="all">全部活动 <span class="filter-count" id="cntAll">2</span></button>
+          <button class="filter-tab" type="button" data-filter="live">开放与进行中 <span class="filter-count" id="cntLive">2</span></button>
           <button class="filter-tab" type="button" data-filter="archived">往期归档 <span class="filter-count" id="cntArchived">0</span></button>
         </div>
         <span class="events-meta-note">ONLY APPROVED &amp; LIVE EVENTS LISTED</span>
@@ -413,7 +459,8 @@
 
   <div id="site-footer-mount"></div>
 
-  <script src="../assets/nav.js?v=20261226a"></script>
+  <script src="../assets/nav.js?v=20261226b"></script>
+  <script defer src="../assets/supabase-client.js?v=20261226b"></script>
   <script>
     (function () {
       'use strict';
@@ -422,6 +469,17 @@
 
       // Extensible catalog — only formally approved and published events belong here.
       const EVENTS_CATALOG = [
+        {
+          id: 'newyear-2027',
+          season: 'NEW YEAR // 2027',
+          title: '过三爆四，劲过新春',
+          windowLabel: '12.29 12:00 – 01.02 20:00 · 跨年元旦福利挑战（需强认证）',
+          desc: '官方审批通过跨年挑战！烽火地带最接近 342,027、全面战场 K/D 最接近 4.30、全员 UID 去重抽奖，共送出 3 张通行证（已有通行证可改领下赛季）。',
+          href: 'newyear-2027/',
+          startTime: '2026-12-29T12:00:00+08:00',
+          endTime: '2027-01-02T20:00:00+08:00',
+          defaultStatus: 'live'
+        },
         {
           id: 'apex-s12',
           season: 'S12 // 2026.12',
@@ -437,10 +495,15 @@
       let currentFilter = 'all';
       let apexConfig = site.FALLBACK_CONFIG;
       let apexMatches = [];
+      let nyRegCount = null;
 
       function getEventStatus(ev) {
         if (ev.id === 'apex-s12') {
           const cd = site.computeCountdownState(apexConfig.startTime, apexConfig.endTime);
+          return cd.phase === 'ended' ? 'archived' : 'live';
+        }
+        if (ev.id === 'newyear-2027') {
+          const cd = site.computeCountdownState(ev.startTime, ev.endTime);
           return cd.phase === 'ended' ? 'archived' : 'live';
         }
         return ev.defaultStatus;
@@ -495,6 +558,42 @@
         grid.innerHTML = visible.map(function (item) {
           const ev = item.ev;
           const isEnded = item.status === 'archived';
+          if (ev.id === 'newyear-2027') {
+            const nyCd = site.computeCountdownState(ev.startTime, ev.endTime);
+            return (
+              '<article class="event-card">' +
+                '<div class="ec-media is-ny">' +
+                  '<div class="ec-media-wm" aria-hidden="true">2027</div>' +
+                  '<div class="ec-media-top">' +
+                    '<span class="ec-season-tag">' + site.escapeHtml(ev.season) + '</span>' +
+                    '<span class="ec-auth-pill">需强认证</span>' +
+                  '</div>' +
+                  '<div class="ec-ny-hero-stat">' +
+                    '<div class="ec-ny-hero-k">OFFICIAL APPROVED // 3 PASSES</div>' +
+                    '<div class="ec-ny-hero-v">342,027 · K/D 4.30</div>' +
+                  '</div>' +
+                '</div>' +
+                '<div class="ec-body">' +
+                  '<div>' +
+                    '<div class="ec-window">' + site.escapeHtml(ev.windowLabel) + '</div>' +
+                    '<h2 class="ec-title">' + site.escapeHtml(ev.title) + '</h2>' +
+                    '<p class="ec-desc">' + site.escapeHtml(ev.desc) + '</p>' +
+                    '<div class="ec-stats">' +
+                      '<div class="ec-stat"><div class="ec-stat-k">奖池总计</div><div class="ec-stat-v is-green">3 张通行证</div></div>' +
+                      '<div class="ec-stat"><div class="ec-stat-k">已报名人数</div><div class="ec-stat-v" id="nyEvRegStat">' + (nyRegCount === null ? '--' : (nyRegCount + ' 人')) + '</div></div>' +
+                      '<div class="ec-stat"><div class="ec-stat-k">准入条件</div><div class="ec-stat-v">强认证</div></div>' +
+                      '<div class="ec-stat"><div class="ec-stat-k">参与方式</div><div class="ec-stat-v">一键报名+问卷</div></div>' +
+                    '</div>' +
+                  '</div>' +
+                  '<div class="ec-actions">' +
+                    '<span class="ec-countdown" id="nyEvCdText">' + site.escapeHtml(nyCd.label + ' · ' + nyCd.timerText) + '</span>' +
+                    '<a class="ec-cta" href="' + ev.href + '"><span>进入活动报名页</span><span aria-hidden="true">→</span></a>' +
+                  '</div>' +
+                '</div>' +
+              '</article>'
+            );
+          }
+
           return (
             '<article class="event-card">' +
               '<div class="ec-media">' +
@@ -546,9 +645,15 @@
 
       function tickCountdown() {
         const el = document.getElementById('evCdText');
-        if (!el) return;
-        const cd = site.computeCountdownState(apexConfig.startTime, apexConfig.endTime);
-        el.textContent = cd.label + ' · ' + cd.timerText;
+        if (el) {
+          const cd = site.computeCountdownState(apexConfig.startTime, apexConfig.endTime);
+          el.textContent = cd.label + ' · ' + cd.timerText;
+        }
+        const nyEl = document.getElementById('nyEvCdText');
+        if (nyEl) {
+          const nyCd = site.computeCountdownState('2026-12-29T12:00:00+08:00', '2027-01-02T20:00:00+08:00');
+          nyEl.textContent = nyCd.label + ' · ' + nyCd.timerText;
+        }
       }
 
       async function init() {
@@ -563,10 +668,21 @@
           // Offline file:// fallback
         }
         renderEvents();
+        if (window.DFS_AUTH) {
+          window.DFS_AUTH.getEventStats('newyear-2027').then(function (st) {
+            nyRegCount = st.registered_count;
+            const statEl = document.getElementById('nyEvRegStat');
+            if (statEl) statEl.textContent = nyRegCount + ' 人';
+          }).catch(function () {});
+        }
         setInterval(tickCountdown, 1000);
       }
 
-      init();
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+      } else {
+        init();
+      }
     })();
   </script>
 </body>

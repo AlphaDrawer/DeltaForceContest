@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>过三爆四，劲过新春 · 香港大学打洲社 | Delta Force Society, HKU</title>
+  <link rel="stylesheet" href="../../assets/common.css?v=20261226b" />
+  <style>
+    .ny-hero {
+      position: relative;
+      background:
+        radial-gradient(circle at 82% 24%, rgba(251, 151, 1, 0.24), transparent 44%),
+        linear-gradient(150deg, #101714 0%, #15261E 62%, #0E1310 100%);
+      border-bottom: 2px solid var(--brand-green);
+      padding: 40px 0 36px;
+      overflow: hidden;
+    }
+    .ny-hero-wm {
+      position: absolute;
+      right: -12px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-family: var(--font-display-italic);
+      font-size: clamp(120px, 22vw, 270px);
+      line-height: 0.84;
+      color: rgba(4, 255, 138, 0.055);
+      pointer-events: none;
+      user-select: none;
+      white-space: nowrap;
+    }
+    .ny-hero-inner {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+      align-items: center;
+    }
+    @media (min-width: 900px) {
+      .ny-hero-inner {
+        grid-template-columns: 1.15fr 0.85fr;
+        gap: 36px;
+      }
+    }
+    .ny-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .ny-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      font-size: 11.5px;
+      font-weight: 900;
+      letter-spacing: 0.4px;
+    }
+    .ny-pill.is-approved { background: var(--brand-green); color: var(--charcoal); }
+    .ny-pill.is-strong-req {
+      background: rgba(251, 151, 1, 0.16);
+      border: 1px solid rgba(251, 151, 1, 0.72);
+      color: #ffd38a;
+    }
+    .ny-pill.is-window {
+      background: rgba(24, 24, 24, 0.85);
+      border: 1px solid rgba(4, 255, 138, 0.36);
+      color: var(--brand-green);
+      font-family: var(--font-tech-med), var(--font-body);
+    }
+    .ny-title {
+      font-size: clamp(32px, 5.4vw, 52px);
+      font-weight: 900;
+      line-height: 1.08;
+      color: var(--white);
+      margin-bottom: 10px;
+    }
+    .ny-sub {
+      font-size: 15px;
+      color: rgba(215, 208, 202, 0.86);
+      line-height: 1.65;
+      max-width: 600px;
+    }
+
+    .ny-cd-box {
+      background: rgba(13, 15, 14, 0.9);
+      border: 1px solid rgba(4, 255, 138, 0.34);
+      border-left: 5px solid var(--alert-orange);
+      padding: 18px 20px;
+    }
+    .ny-cd-label { font-size: 12px; color: var(--warm-gray); font-weight: 700; margin-bottom: 4px; }
+    .ny-cd-timer {
+      font-family: var(--font-tech), monospace;
+      font-size: clamp(24px, 4vw, 34px);
+      color: var(--brand-green);
+      line-height: 1.1;
+      letter-spacing: 1px;
+      margin-bottom: 12px;
+    }
+    .ny-stat-row {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      padding-top: 12px;
+      border-top: 1px dashed rgba(215, 208, 202, 0.2);
+    }
+    .ny-stat-k { font-size: 11px; color: rgba(215, 208, 202, 0.7); }
+    .ny-stat-v { font-family: var(--font-tech); font-size: 20px; color: var(--white); }
+    .ny-stat-v.is-green { color: var(--brand-green); }
+
+    .ny-main { padding: 32px 0 68px; }
+    .ny-section { margin-bottom: 36px; }
+
+    /* Dual Entry Action Panel */
+    .entry-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+    @media (min-width: 820px) {
+      .entry-grid { grid-template-columns: 1fr 1fr; }
+    }
+    .dual-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      background: rgba(23, 30, 26, 0.96);
+      border: 1px solid rgba(4, 255, 138, 0.34);
+      padding: 22px;
+    }
+    .dual-card.is-step2 {
+      border-color: rgba(251, 151, 1, 0.48);
+    }
+    .dual-kicker {
+      font-family: var(--font-tech-med);
+      font-size: 10.5px;
+      letter-spacing: 1.2px;
+      color: var(--brand-green);
+      margin-bottom: 6px;
+    }
+    .dual-card.is-step2 .dual-kicker { color: var(--alert-orange); }
+    .dual-title { font-size: 21px; font-weight: 900; color: var(--white); margin-bottom: 8px; }
+    .dual-desc { font-size: 13.5px; color: rgba(215, 208, 202, 0.84); line-height: 1.65; }
+    .dual-callout {
+      padding: 10px 12px;
+      background: rgba(14, 19, 16, 0.84);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-left: 3px solid var(--alert-orange);
+      font-size: 12.5px;
+      line-height: 1.6;
+      color: rgba(255, 232, 194, 0.92);
+    }
+    .dual-callout.is-ok {
+      border-left-color: var(--brand-green);
+      color: var(--brand-green-light);
+    }
+    .dual-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    /* Prize Pool */
+    .prize-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+    @media (min-width: 780px) {
+      .prize-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+    .prize-card {
+      background: var(--panel-card);
+      border: 1px solid rgba(4, 255, 138, 0.24);
+      border-top: 3px solid var(--brand-green);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .prize-card:nth-child(2) { border-top-color: var(--electric-blue); }
+    .prize-card:nth-child(3) { border-top-color: var(--alert-orange); }
+    .prize-tag {
+      font-family: var(--font-tech-med);
+      font-size: 10.5px;
+      letter-spacing: 0.8px;
+      color: var(--brand-green);
+    }
+    .prize-card:nth-child(2) .prize-tag { color: #8c90ff; }
+    .prize-card:nth-child(3) .prize-tag { color: var(--alert-orange); }
+    .prize-target {
+      font-family: var(--font-tech), var(--font-body);
+      font-size: 30px;
+      line-height: 1.05;
+      color: var(--white);
+    }
+    .prize-name { font-size: 15px; font-weight: 900; color: var(--gold); }
+    .prize-desc { font-size: 13px; color: rgba(215, 208, 202, 0.82); line-height: 1.6; }
+    .prize-note {
+      margin-top: 12px;
+      padding: 11px 14px;
+      background: rgba(251, 151, 1, 0.1);
+      border: 1px solid rgba(251, 151, 1, 0.42);
+      font-size: 13px;
+      color: #ffe3b0;
+      line-height: 1.55;
+    }
+
+    /* Desensitized Leaderboard */
+    .board-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+    @media (min-width: 820px) {
+      .board-grid { grid-template-columns: 1fr 1fr; }
+    }
+    .board-card {
+      background: rgba(15, 21, 18, 0.92);
+      border: 1px solid rgba(4, 255, 138, 0.24);
+      padding: 18px;
+    }
+    .board-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 10px;
+      margin-bottom: 10px;
+      border-bottom: 1px solid rgba(4, 255, 138, 0.2);
+    }
+    .board-title { font-size: 16px; font-weight: 900; }
+    .board-target { font-family: var(--font-tech-med); font-size: 11px; color: var(--brand-green); }
+    .board-row {
+      display: grid;
+      grid-template-columns: 36px 1fr auto;
+      gap: 10px;
+      align-items: center;
+      padding: 10px 8px;
+      border-bottom: 1px dashed rgba(255, 255, 255, 0.08);
+      font-size: 13px;
+    }
+    .board-row:last-child { border-bottom: none; }
+    .board-rank { font-family: var(--font-display-italic); font-size: 24px; color: var(--gold); }
+    .board-val { font-family: var(--font-tech); font-size: 14px; color: var(--brand-green); text-align: right; }
+    .board-empty { padding: 24px 8px; text-align: center; font-size: 13px; color: rgba(215, 208, 202, 0.65); }
+
+    /* Rules Grid */
+    .rules-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+    @media (min-width: 820px) {
+      .rules-grid { grid-template-columns: 1fr 1fr; }
+    }
+    .rule-card {
+      background: var(--panel-card);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-left: 3px solid var(--brand-green);
+      padding: 18px;
+    }
+    .rule-card.is-warn { border-left-color: var(--alert-orange); }
+    .rule-card h3 { font-size: 15.5px; font-weight: 900; color: var(--white); margin-bottom: 8px; }
+    .rule-card ul {
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 13px;
+      color: rgba(215, 208, 202, 0.84);
+      line-height: 1.6;
+    }
+    .is-hidden { display: none !important; }
+  </style>
+</head>
+<body data-base="../../" data-page="events">
+  <div id="site-nav-mount"></div>
+
+  <section class="ny-hero">
+    <div class="ny-hero-wm" aria-hidden="true">2027</div>
+    <div class="container ny-hero-inner">
+      <div>
+        <div class="ny-badges">
+          <span class="ny-pill is-approved">官方审批通过</span>
+          <span class="ny-pill is-strong-req">领奖需强认证</span>
+          <span class="ny-pill is-window">12.29 12:00 – 01.02 20:00</span>
+        </div>
+        <h1 class="ny-title">过三爆四，劲过新春</h1>
+        <p class="ny-sub">
+          2027 跨年元旦福利挑战——不拼纯肝、不拼战备，拼一手精准控分与新年欧气！共送出 <strong>3 张《三角洲行动》通行证</strong>，完成官网一键报名后即可独立提交战绩截图。
+        </p>
+      </div>
+
+      <div class="ny-cd-box">
+        <div class="ny-cd-label" id="nyCdLabel">距离活动开始还有</div>
+        <div class="ny-cd-timer" id="nyCdTimer">--天 --:--:--</div>
+        <div class="ny-stat-row">
+          <div>
+            <div class="ny-stat-k">官网已报名人数（脱敏统计）</div>
+            <div class="ny-stat-v is-green" id="nyRegCount">--</div>
+          </div>
+          <div>
+            <div class="ny-stat-k">奖池总计</div>
+            <div class="ny-stat-v">3 张通行证</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main class="ny-main tactical-grid-bg">
+    <div class="container">
+
+      <!-- Section 1: Decoupled Dual-Entry Action Panel -->
+      <section class="ny-section">
+        <div class="section-head">
+          <span class="sl-box">参与入口</span>
+          <span class="sl-en">TWO-STEP FLOW</span>
+          <span class="sl-line"></span>
+          <span class="sl-sq"></span>
+        </div>
+
+        <div class="entry-grid">
+          <!-- Step 1: One-click Registration (Supabase) -->
+          <div class="dual-card">
+            <div>
+              <div class="dual-kicker">STEP 01 // ONE-CLICK REGISTER</div>
+              <h2 class="dual-title">一键报名</h2>
+              <p class="dual-desc">
+                登录社团账号并绑定游戏数字 UID 后，点击下方按钮即可写入报名名单（Zero-PII，官网仅记录账号标识与报名状态）。
+              </p>
+            </div>
+
+            <div class="dual-callout" id="regStatusCallout">
+              正在检查登录状态与强认证资格…
+            </div>
+
+            <div class="dual-actions">
+              <button class="tactical-btn-primary" id="btnRegister" type="button" disabled>一键报名</button>
+              <button class="tactical-btn-danger is-hidden" id="btnCancelReg" type="button">取消报名</button>
+              <a class="tactical-btn-ghost is-hidden" id="btnGoLogin" href="../../account/?next=events/newyear-2027/">登录 / 绑定账号 →</a>
+              <button class="tactical-copy-chip is-hidden" id="btnCopyWechat" type="button">复制管理员微信：ThesniperX</button>
+            </div>
+          </div>
+
+          <!-- Step 2: Independent Score Submission (Tencent Questionnaire) -->
+          <div class="dual-card is-step2">
+            <div>
+              <div class="dual-kicker">STEP 02 // SUBMIT PROOF (EXTERNAL)</div>
+              <h2 class="dual-title">提交成绩（腾讯问卷）</h2>
+              <p class="dual-desc">
+                战绩截图独立托管在腾讯问卷，不占用自建云空间。支持活动期内多次提交刷新个人最优成绩，但幸运抽奖按 UID 严格去重一人一签。
+              </p>
+            </div>
+
+            <div class="dual-callout">
+              <strong>防伪硬性要求：</strong>截图必须完整未裁切，<strong>清晰露出游戏昵称（与底部 <code>CN UID</code>）且与官网绑定账号一致</strong>；问卷已开启微信登录并限制填写次数防灌水。
+            </div>
+
+            <div class="dual-actions">
+              <a class="tactical-btn-primary is-hidden" id="btnScoreSubmit" href="#" target="_blank" rel="noopener">前往腾讯问卷提交成绩 →</a>
+              <button class="tactical-btn-ghost" id="btnScorePending" type="button" disabled>提交成绩问卷即将开启（12.29 12:00）</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 2: 3-Pass Prize Pool -->
+      <section class="ny-section">
+        <div class="section-head">
+          <span class="sl-box">奖池设置</span>
+          <span class="sl-en">PRIZE POOL // 156 RMB</span>
+          <span class="sl-line"></span>
+          <span class="sl-sq"></span>
+        </div>
+
+        <div class="prize-grid">
+          <article class="prize-card">
+            <span class="prize-tag">TRACK 01 // 烽火地带</span>
+            <div class="prize-target">342,027</div>
+            <div class="prize-name">烽火地带通行证 ×1</div>
+            <p class="prize-desc">活动期内正常<strong>成功撤离</strong>，个人单局结算页「带出物资总价值」最接近 <strong>342,027</strong> 哈夫币（「过三爆四 2027」）者胜出。</p>
+          </article>
+          <article class="prize-card">
+            <span class="prize-tag">TRACK 02 // 全面战场</span>
+            <div class="prize-target">K/D 4.30</div>
+            <div class="prize-name">全面战场通行证 ×1</div>
+            <p class="prize-desc">活动期内单局<strong>正常完赛</strong>，结算页或官方小程序 K/D 最接近 <strong>4.30</strong>（港大满绩）者胜出；同差值取单局击杀数最高者。</p>
+          </article>
+          <article class="prize-card">
+            <span class="prize-tag">TRACK 03 // 幸运抽奖</span>
+            <div class="prize-target">UID 去重</div>
+            <div class="prize-name">通行证 ×1</div>
+            <p class="prize-desc">任一赛道成功提交 <strong>≥1 份有效截图</strong>的社员自动入池（按 UID 一人一签），赛后使用微信抽奖小程序公开抽取 1 位幸运儿。</p>
+          </article>
+        </div>
+
+        <div class="prize-note">
+          <strong>已有通行证说明：</strong>若获奖社员本赛季已拥有对应模式通行证，可选择调整为<strong>领取下赛季奖励</strong>。默认执行单人奖项上限（每人最多领 1 张通行证；若总有效参与人数 ≤3 人则取消限制）。
+        </div>
+      </section>
+
+      <!-- Section 3: Desensitized Live Leaderboard -->
+      <section class="ny-section">
+        <div class="section-head">
+          <span class="sl-box">实时擂主榜</span>
+          <span class="sl-en">DESENSITIZED BOARD</span>
+          <span class="sl-line"></span>
+          <span class="sl-sq"></span>
+        </div>
+
+        <div class="board-grid">
+          <div class="board-card">
+            <div class="board-head">
+              <span class="board-title">烽火地带 · 精准撤离</span>
+              <span class="board-target">TARGET 342,027</span>
+            </div>
+            <div id="boardHazard"><div class="board-empty">暂未开榜（仅展示核验后的游戏昵称、带出数值与时间）</div></div>
+          </div>
+
+          <div class="board-card">
+            <div class="board-head">
+              <span class="board-title">全面战场 · 满绩挑战</span>
+              <span class="board-target">TARGET K/D 4.30</span>
+            </div>
+            <div id="boardWarfare"><div class="board-empty">暂未开榜（仅展示核验后的游戏昵称、K/D 与时间）</div></div>
+          </div>
+        </div>
+        <p style="font-size:12px;color:rgba(215,208,202,0.62);margin-top:10px;" id="boardUpdatedNote">榜单由管理员核验后同步更新 · 不公开邮箱、真名、QQ 或完整数字 UID。</p>
+      </section>
+
+      <!-- Section 4: Rules & Anti-Bypass -->
+      <section class="ny-section" style="margin-bottom:0;">
+        <div class="section-head">
+          <span class="sl-box">细则与防绕过</span>
+          <span class="sl-en">RULES &amp; FAIR PLAY</span>
+          <span class="sl-line"></span>
+          <span class="sl-sq"></span>
+        </div>
+
+        <div class="rules-grid">
+          <article class="rule-card">
+            <h3>资格与强认证要求</h3>
+            <ul>
+              <li>须完成官网账号注册并绑定唯一游戏数字 UID（绑定后锁定不可自行更换）。</li>
+              <li>因本活动为官方支持活动，领奖须具备<strong>「强认证 ✓」</strong>：加管理员微信 <strong>ThesniperX</strong> 一次性人工核验 HKU 学生证（照片不上传网页云端，一次通过永久生效）。</li>
+              <li>首次参加官方有奖活动前填写 1 次「一次性建档表（腾讯问卷）」，用于官方结案核验。</li>
+            </ul>
+          </article>
+          <article class="rule-card">
+            <h3>双赛道同分裁定与窗口</h3>
+            <ul>
+              <li>对局结束时间与提交时间均须落在 <strong>2026-12-29 12:00 — 2027-01-02 20:00</strong>。</li>
+              <li>烽火地带：同差值优先取<strong>带出物资价值较高者</strong>，仍相同取首次有效提交较早者。</li>
+              <li>全面战场：保留两位小数比较 <code>|K/D - 4.30|</code>；同差值取<strong>单局击杀数最高者</strong>，仍相同取提交较早者。0 阵亡局若页面无数值则按 <code>K / 1</code> 计算。</li>
+            </ul>
+          </article>
+          <article class="rule-card is-warn">
+            <h3>禁止操纵与防作弊红线</h3>
+            <ul>
+              <li>严禁卡秒匹配撞车、跨队互丢物资凑数、自杀直撤刷数值；严禁使用生涯/赛季累计 K/D、中途秒退或极短挂机局。</li>
+              <li>严禁 P 图修图、盗用他人截图、拿窗口外旧图充数、借号代打或一人多号刷抽奖池。</li>
+            </ul>
+          </article>
+          <article class="rule-card is-warn">
+            <h3>争议 3 秒录屏复核与公开抽奖</h3>
+            <ul>
+              <li>若管理员对截图真实性或归属存疑，须在 <strong>24 小时内</strong> 提供 ≥3 秒手机录屏（从游戏/小程序主页点进该条历史战绩并露出 UID），拒不配合判无效。</li>
+              <li>抽奖池严格按 UID 去重导出，微信抽奖小程序公开截图留存奖励内容、人数、时间与名单。</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <div id="site-footer-mount"></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="../../assets/nav.js?v=20261226b"></script>
+  <script defer src="../../assets/supabase-client.js?v=20261226b"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      var EVENT_SLUG = 'newyear-2027';
+      var site = window.DFS_SITE;
+      var toastEl = document.getElementById('toast');
+      var toastTimer = 0;
+
+      var evData = {
+        startTime: '2026-12-29T12:00:00+08:00',
+        endTime: '2027-01-02T20:00:00+08:00',
+        updatedAt: '',
+        scoreSubmitUrl: '',
+        tracks: { hazard: { entries: [] }, warfare: { entries: [] } }
+      };
+
+      var authDetail = null;
+      var myReg = null;
+      var adminWechat = 'ThesniperX';
+
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = window.setTimeout(function () { toastEl.classList.remove('show'); }, 2600);
+      }
+
+      function updateCountdown() {
+        var cd = site.computeCountdownState(evData.startTime, evData.endTime);
+        document.getElementById('nyCdLabel').textContent = cd.label;
+        document.getElementById('nyCdTimer').textContent = cd.phase === 'ended' ? 'ENDED // 01.02' : cd.timerText;
+      }
+
+      function loadRegCount() {
+        if (!window.DFS_AUTH) return;
+        window.DFS_AUTH.getEventStats(EVENT_SLUG).then(function (st) {
+          document.getElementById('nyRegCount').textContent = String(st.registered_count) + ' 人';
+        }).catch(function () {
+          document.getElementById('nyRegCount').textContent = '0 人';
+        });
+      }
+
+      function renderTrack(elId, entries, unit) {
+        var el = document.getElementById(elId);
+        if (!entries || !entries.length) return;
+        el.innerHTML = entries.map(function (e, i) {
+          var valStr = unit === 'loot'
+            ? Number(e.value).toLocaleString('en-US') + ' (Δ' + Number(e.diff).toLocaleString('en-US') + ')'
+            : Number(e.value).toFixed(2) + ' (Δ' + Number(e.diff).toFixed(2) + ')';
+          return (
+            '<div class="board-row">' +
+              '<span class="board-rank">0' + (i + 1) + '</span>' +
+              '<div><div style="font-weight:800;">' + site.escapeHtml(e.game_id || '--') + '</div><div style="font-size:11px;color:rgba(215,208,202,0.62);">' + site.escapeHtml(e.time || '--') + '</div></div>' +
+              '<span class="board-val">' + site.escapeHtml(valStr) + '</span>' +
+            '</div>'
+          );
+        }).join('');
+      }
+
+      function loadEventData() {
+        fetch('../../data/newyear-2027.json?v=20261226b', { cache: 'no-store' })
+          .then(function (r) { return r.ok ? r.json() : null; })
+          .then(function (data) {
+            if (!data) return;
+            evData = Object.assign({}, evData, data);
+            if (evData.scoreSubmitUrl) {
+              var a = document.getElementById('btnScoreSubmit');
+              a.href = evData.scoreSubmitUrl;
+              a.classList.remove('is-hidden');
+              document.getElementById('btnScorePending').classList.add('is-hidden');
+            }
+            if (evData.updatedAt) {
+              document.getElementById('boardUpdatedNote').textContent = '最近核验更新：' + evData.updatedAt + ' · 仅公开游戏昵称、数值与对局时间。';
+            }
+            renderTrack('boardHazard', evData.tracks && evData.tracks.hazard && evData.tracks.hazard.entries, 'loot');
+            renderTrack('boardWarfare', evData.tracks && evData.tracks.warfare && evData.tracks.warfare.entries, 'kd');
+            updateCountdown();
+          })
+          .catch(function () {});
+      }
+
+      function renderActionState() {
+        var callout = document.getElementById('regStatusCallout');
+        var btnReg = document.getElementById('btnRegister');
+        var btnCancel = document.getElementById('btnCancelReg');
+        var btnLogin = document.getElementById('btnGoLogin');
+        var btnCopyWx = document.getElementById('btnCopyWechat');
+
+        btnCancel.classList.add('is-hidden');
+        btnLogin.classList.add('is-hidden');
+        btnCopyWx.classList.add('is-hidden');
+        callout.classList.remove('is-ok');
+
+        if (!authDetail || !authDetail.ready) {
+          btnReg.disabled = true;
+          callout.textContent = '正在检查登录状态与强认证资格…';
+          return;
+        }
+
+        if (!authDetail.user) {
+          btnReg.disabled = true;
+          btnReg.textContent = '一键报名（需先登录）';
+          btnLogin.classList.remove('is-hidden');
+          callout.textContent = '请先登录社团账号并绑定游戏数字 UID，然后返回本页一键报名。';
+          return;
+        }
+
+        var profile = authDetail.profile || {};
+        var isStrong = profile.verify_level === 'strong_verified';
+        var hasUid = Boolean(profile.game_uid && profile.uid_locked);
+        var isReg = Boolean(myReg && myReg.status === 'registered');
+
+        if (!isStrong) {
+          btnCopyWx.classList.remove('is-hidden');
+          btnCopyWx.textContent = '复制管理员微信：' + adminWechat;
+        }
+
+        if (isReg) {
+          btnReg.disabled = true;
+          btnReg.textContent = '已完成报名 ✓';
+          btnCancel.classList.remove('is-hidden');
+          if (isStrong) {
+            callout.classList.add('is-ok');
+            callout.textContent = '你已完成报名且具备「强认证 ✓」资格！直接去右侧点击「提交成绩」即可参与排名与抽奖。';
+          } else {
+            callout.innerHTML = '你已完成官网报名！<strong>领奖提示：</strong>当前认证等级尚非「强认证」，请加管理员微信 <strong>' + site.escapeHtml(adminWechat) + '</strong> 一次性人工核验 HKU 学生证，点亮强认证后方可领奖。';
+          }
+          return;
+        }
+
+        if (!hasUid) {
+          btnReg.disabled = true;
+          btnReg.textContent = '请先绑定游戏 UID';
+          btnLogin.textContent = '前往绑定游戏 UID →';
+          btnLogin.href = '../../account/';
+          btnLogin.classList.remove('is-hidden');
+          callout.innerHTML = '你已登录（' + site.escapeHtml(window.DFS_AUTH.formatMemberNo(profile)) + '），报名请先前往账号中心绑定<strong>唯一游戏数字 UID</strong>。';
+          return;
+        }
+
+        btnReg.disabled = false;
+        btnReg.textContent = '一键报名';
+        if (isStrong) {
+          callout.classList.add('is-ok');
+          callout.innerHTML = '已就绪：<strong>' + site.escapeHtml(window.DFS_AUTH.formatMemberNo(profile)) + '</strong> · 强认证 ✓ · 游戏昵称 <strong>' + site.escapeHtml(profile.game_id || '--') + '</strong>';
+        } else {
+          callout.innerHTML = '已就绪可先报名（<strong>' + site.escapeHtml(window.DFS_AUTH.formatMemberNo(profile)) + '</strong>），但<strong>领奖须升级为强认证</strong>：加管理员微信 <strong>' + site.escapeHtml(adminWechat) + '</strong> 一次性核验学生证。';
+        }
+      }
+
+      function refreshMyReg() {
+        if (!authDetail || !authDetail.user || !window.DFS_AUTH) {
+          myReg = null;
+          renderActionState();
+          return;
+        }
+        window.DFS_AUTH.getMyRegistration(EVENT_SLUG).then(function (r) {
+          myReg = r;
+          renderActionState();
+        }).catch(function () {
+          renderActionState();
+        });
+      }
+
+      function boot() {
+        loadEventData();
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
+
+        if (window.DFS_AUTH) {
+          window.DFS_AUTH.getSiteConfig().then(function (cfg) {
+            if (cfg && cfg.adminWechat) adminWechat = cfg.adminWechat;
+            renderActionState();
+          });
+          loadRegCount();
+          window.DFS_AUTH.onAuthChange(function (detail) {
+            authDetail = detail;
+            refreshMyReg();
+          });
+        }
+
+        document.getElementById('btnRegister').addEventListener('click', function () {
+          var btn = document.getElementById('btnRegister');
+          btn.disabled = true;
+          btn.textContent = '报名中…';
+          window.DFS_AUTH.registerEvent(EVENT_SLUG).then(function (r) {
+            myReg = r;
+            showToast('一键报名成功！');
+            loadRegCount();
+            renderActionState();
+          }).catch(function (err) {
+            showToast('报名失败：' + (err.message || err));
+            renderActionState();
+          });
+        });
+
+        document.getElementById('btnCancelReg').addEventListener('click', function () {
+          var btn = document.getElementById('btnCancelReg');
+          btn.disabled = true;
+          window.DFS_AUTH.cancelRegistration(EVENT_SLUG).then(function (r) {
+            myReg = r;
+            showToast('已取消报名');
+            loadRegCount();
+            renderActionState();
+          }).catch(function (err) {
+            showToast('操作失败：' + (err.message || err));
+          }).then(function () {
+            btn.disabled = false;
+          });
+        });
+
+        document.getElementById('btnCopyWechat').addEventListener('click', function () {
+          var btn = document.getElementById('btnCopyWechat');
+          function done() {
+            btn.classList.add('is-copied');
+            btn.textContent = '已复制：' + adminWechat;
+            showToast('已复制管理员微信号：' + adminWechat);
+            window.setTimeout(function () {
+              btn.classList.remove('is-copied');
+              btn.textContent = '复制管理员微信：' + adminWechat;
+            }, 1800);
+          }
+          if (navigator.clipboard && window.isSecureContext) {
+            navigator.clipboard.writeText(adminWechat).then(done).catch(fallback);
+          } else {
+            fallback();
+          }
+          function fallback() {
+            var ta = document.createElement('textarea');
+            ta.value = adminWechat;
+            ta.style.position = 'fixed';
+            ta.style.top = '-9999px';
+            document.body.appendChild(ta);
+            ta.select();
+            try { document.execCommand('copy'); } catch (_) {}
+            document.body.removeChild(ta);
+            done();
+          }
+        });
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', boot);
+      } else {
+        boot();
+      }
+    })();
+  </script>
+</body>
+</html>
