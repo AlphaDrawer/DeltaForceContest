@@ -58,17 +58,17 @@
         ? Number(e.value).toLocaleString('en-US') + ' (Δ' + Number(e.diff).toLocaleString('en-US') + ')'
         : Number(e.value).toFixed(2) + ' (Δ' + Number(e.diff).toFixed(2) + ')';
       return (
-        '<div class="board-row">' +
-          '<span class="board-rank">0' + (i + 1) + '</span>' +
+        '<div class="ny-board-row">' +
+          '<span class="ny-board-rank">0' + (i + 1) + '</span>' +
           '<div><div style="font-weight:800;">' + site.escapeHtml(e.game_id || '--') + '</div><div style="font-size:11px;color:rgba(215,208,202,0.62);">' + site.escapeHtml(e.time || '--') + '</div></div>' +
-          '<span class="board-val">' + site.escapeHtml(valStr) + '</span>' +
+          '<span class="ny-board-val">' + site.escapeHtml(valStr) + '</span>' +
         '</div>'
       );
     }).join('');
   }
 
   function loadEventData() {
-    fetch('../../data/newyear-2027.json?v=20261229c', { cache: 'no-store' })
+    fetch('../../data/newyear-2027.json?v=20261229d', { cache: 'no-store' })
       .then(function (r) { return r.ok ? r.json() : null; })
       .then(function (data) {
         if (!data) return;
@@ -81,7 +81,7 @@
           document.getElementById('btnScorePending').classList.add('is-hidden');
         }
         if (evData.updatedAt) {
-          document.getElementById('boardUpdatedNote').textContent = '最近核验更新：' + evData.updatedAt + ' · 仅公开游戏昵称、数值与对局时间。';
+          document.getElementById('boardUpdatedNote').textContent = '最近核验更新：' + evData.updatedAt + '，仅展示游戏昵称、成绩与对局时间。';
         }
         renderTrack('boardHazard', evData.tracks && evData.tracks.hazard && evData.tracks.hazard.entries, 'loot');
         renderTrack('boardWarfare', evData.tracks && evData.tracks.warfare && evData.tracks.warfare.entries, 'kd');
@@ -100,11 +100,11 @@
     btnCancel.classList.add('is-hidden');
     btnLogin.classList.add('is-hidden');
     btnCopyWx.classList.add('is-hidden');
-    callout.classList.remove('is-ok');
+    callout.classList.remove('is-ok', 'is-warn');
 
     if (!authDetail || !authDetail.ready) {
       btnReg.disabled = true;
-      callout.textContent = '正在检查登录状态与强认证资格…';
+      callout.textContent = '正在检查登录状态…';
       return;
     }
 
@@ -132,9 +132,10 @@
       btnCancel.classList.remove('is-hidden');
       if (isStrong) {
         callout.classList.add('is-ok');
-        callout.textContent = '你已完成报名且具备「强认证 ✓」资格！直接去右侧点击「提交成绩」即可参与排名与抽奖。';
+        callout.textContent = '你已完成报名且具备强认证资格，直接前往右侧提交成绩即可参与排名与抽奖。';
       } else {
-        callout.innerHTML = '你已完成官网报名！<strong>领奖提示：</strong>当前认证等级尚非「强认证」，请加管理员微信 <strong>' + site.escapeHtml(adminWechat) + '</strong> 一次性人工核验 HKU 学生证，点亮强认证后方可领奖。';
+        callout.classList.add('is-warn');
+        callout.innerHTML = '已完成报名。<strong>领奖提示：</strong>请加管理员微信 <strong>' + site.escapeHtml(adminWechat) + '</strong> 完成一次学生证核验，升级为强认证后即可领奖。';
       }
       return;
     }
@@ -145,7 +146,8 @@
       btnLogin.textContent = '前往绑定游戏 UID →';
       btnLogin.href = '../../account/';
       btnLogin.classList.remove('is-hidden');
-      callout.innerHTML = '你已登录（' + site.escapeHtml(window.DFS_AUTH.formatMemberNo(profile)) + '），报名请先前往账号中心绑定<strong>唯一游戏数字 UID</strong>。';
+      callout.classList.add('is-warn');
+      callout.innerHTML = '你已登录（' + site.escapeHtml(window.DFS_AUTH.formatMemberNo(profile)) + '），报名前请先在账号中心绑定游戏数字 UID。';
       return;
     }
 
@@ -155,7 +157,8 @@
       callout.classList.add('is-ok');
       callout.innerHTML = '已就绪：<strong>' + site.escapeHtml(window.DFS_AUTH.formatMemberNo(profile)) + '</strong> · 强认证 ✓ · 游戏昵称 <strong>' + site.escapeHtml(profile.game_id || '--') + '</strong>';
     } else {
-      callout.innerHTML = '已就绪可先报名（<strong>' + site.escapeHtml(window.DFS_AUTH.formatMemberNo(profile)) + '</strong>），但<strong>领奖须升级为强认证</strong>：加管理员微信 <strong>' + site.escapeHtml(adminWechat) + '</strong> 一次性核验学生证。';
+      callout.classList.add('is-warn');
+      callout.innerHTML = '已就绪可先报名（<strong>' + site.escapeHtml(window.DFS_AUTH.formatMemberNo(profile)) + '</strong>）；领奖前加管理员微信 <strong>' + site.escapeHtml(adminWechat) + '</strong> 完成一次学生证核验即可。';
     }
   }
 
@@ -196,7 +199,7 @@
       btn.textContent = '报名中…';
       window.DFS_AUTH.registerEvent(EVENT_SLUG).then(function (r) {
         myReg = r;
-        showToast('一键报名成功！');
+        showToast('报名成功！');
         loadRegCount();
         renderActionState();
       }).catch(function (err) {

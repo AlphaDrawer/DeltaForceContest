@@ -7,76 +7,14 @@
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <meta name="robots" content="noindex, nofollow" />
   <title>管理后台 · 香港大学打洲社 | Delta Force Society, HKU</title>
-  <link rel="stylesheet" href="../assets/common.css?v=20261229c" />
+  <link rel="stylesheet" href="../assets/common.css?v=20261229d" />
   <style>
-    .adm-hero {
-      background: linear-gradient(160deg, #101714 0%, #1B1914 100%);
-      border-bottom: 1px solid rgba(251, 151, 1, 0.4);
-      padding: 30px 0 24px;
-    }
-    .adm-kicker {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-family: var(--font-tech-med);
-      font-size: 11px;
-      letter-spacing: 1.4px;
-      color: var(--alert-orange);
-      margin-bottom: 8px;
-    }
-    .adm-kicker-sq { width: 8px; height: 8px; background: var(--alert-orange); }
-    .adm-title { font-size: clamp(26px, 4vw, 38px); font-weight: 900; margin-bottom: 6px; }
-    .adm-sub { font-size: 13.5px; color: rgba(215, 208, 202, 0.8); }
-
-    .adm-main { padding: 24px 0 64px; min-height: calc(100vh - var(--nav-h) - 210px); }
-
     .adm-guard {
       max-width: 520px;
       margin: 24px auto;
       text-align: center;
-      border-left: 4px solid var(--alert-orange);
+      border-left: 3px solid var(--alert-orange);
     }
-
-    .adm-kpis {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-      margin-bottom: 20px;
-    }
-    @media (min-width: 768px) {
-      .adm-kpis { grid-template-columns: repeat(5, 1fr); }
-    }
-    .adm-kpi {
-      background: rgba(23, 30, 26, 0.92);
-      border: 1px solid rgba(4, 255, 138, 0.22);
-      padding: 12px 14px;
-    }
-    .adm-kpi-k { font-size: 11.5px; color: rgba(215, 208, 202, 0.72); }
-    .adm-kpi-v { font-family: var(--font-tech); font-size: 24px; color: var(--white); margin-top: 2px; }
-    .adm-kpi-v.is-green { color: var(--brand-green); }
-    .adm-kpi-v.is-orange { color: var(--alert-orange); }
-
-    .adm-tabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 16px;
-    }
-    .adm-tab {
-      background: var(--panel-card);
-      color: var(--warm-gray);
-      border: 1px solid rgba(4, 255, 138, 0.26);
-      padding: 9px 18px;
-      font-size: 13.5px;
-      font-weight: 800;
-      cursor: pointer;
-    }
-    .adm-tab.is-active {
-      background: var(--brand-green);
-      border-color: var(--brand-green);
-      color: var(--charcoal);
-    }
-
     .adm-toolbar {
       display: flex;
       flex-wrap: wrap;
@@ -84,35 +22,10 @@
       align-items: center;
       margin-bottom: 14px;
     }
-    .adm-toolbar .tactical-input { max-width: 300px; }
-    .adm-toolbar .tactical-select { max-width: 190px; }
-
-    .adm-table-wrap {
-      width: 100%;
-      overflow-x: auto;
-      background: rgba(15, 21, 18, 0.92);
-      border: 1px solid rgba(4, 255, 138, 0.22);
-    }
-    .adm-table {
-      width: 100%;
-      border-collapse: collapse;
-      min-width: 920px;
-      font-size: 12.5px;
-    }
-    .adm-table th,
-    .adm-table td {
-      padding: 10px 10px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-      text-align: left;
-      vertical-align: middle;
-    }
-    .adm-table th {
-      background: rgba(23, 30, 26, 0.98);
-      color: var(--brand-green);
-      font-size: 11.5px;
-      letter-spacing: 0.4px;
-      white-space: nowrap;
-    }
+    .adm-toolbar .ui-input { max-width: 300px; }
+    .adm-toolbar .ui-select { max-width: 210px; }
+    .adm-table { min-width: 900px; font-size: 12.5px; }
+    .adm-table td { vertical-align: middle; }
     .adm-cell-input {
       background: #0B100D;
       border: 1px solid rgba(4, 255, 138, 0.26);
@@ -123,17 +36,6 @@
     }
     .adm-no-input { width: 68px; }
     .adm-note-input { min-width: 160px; }
-    .adm-save-btn {
-      background: var(--brand-green);
-      color: var(--charcoal);
-      border: none;
-      padding: 6px 12px;
-      font-size: 12px;
-      font-weight: 900;
-      cursor: pointer;
-      white-space: nowrap;
-    }
-    .adm-save-btn:disabled { opacity: 0.5; cursor: not-allowed; }
     .adm-unlock-label {
       display: inline-flex;
       align-items: center;
@@ -143,56 +45,48 @@
       white-space: nowrap;
       margin-top: 4px;
     }
-    .adm-empty {
-      padding: 36px 16px;
-      text-align: center;
-      color: rgba(215, 208, 202, 0.7);
-      font-size: 13.5px;
-    }
-    .is-hidden { display: none !important; }
   </style>
 </head>
 <body data-base="../" data-page="admin">
   <div id="site-nav-mount"></div>
 
-  <section class="adm-hero">
-    <div class="container">
-      <div class="adm-kicker">
-        <span class="adm-kicker-sq" aria-hidden="true"></span>
-        <span>ADMIN CONSOLE // PRIVILEGED ACCESS</span>
+  <header class="page-hero is-admin">
+    <div class="container page-hero-inner">
+      <div class="page-hero-top">
+        <span class="page-kicker"><span class="page-kicker-sq" aria-hidden="true"></span>ADMIN</span>
       </div>
-      <h1 class="adm-title">社团管理后台</h1>
-      <p class="adm-sub">Zero-PII 数据管理：仅可切换认证强度、调整社团编号、解锁误填 UID 与导出脱敏活动报名 CSV（不含真名 / QQ / 证件照）。</p>
+      <h1 class="page-hero-title">社团管理后台</h1>
+      <p class="page-hero-sub">会员认证、社团编号管理与活动报名导出。</p>
     </div>
-  </section>
+  </header>
 
-  <main class="adm-main tactical-grid-bg">
+  <main class="page-main tactical-grid-bg">
     <div class="container">
-      <div class="tactical-card adm-guard" id="guardView">
-        <p id="guardText" style="margin-bottom:14px;color:var(--warm-gray);">正在验证管理员权限…</p>
-        <a class="tactical-btn-primary is-hidden" id="guardLoginBtn" href="../account/?next=admin/">前往登录</a>
-        <a class="tactical-btn-ghost is-hidden" id="guardHomeBtn" href="../">返回首页</a>
+      <div class="ui-card adm-guard" id="guardView">
+        <p id="guardText" class="ui-card-desc" style="margin-bottom:14px;">正在验证管理员权限…</p>
+        <a class="ui-btn ui-btn-primary is-hidden" id="guardLoginBtn" href="../account/?next=admin/">前往登录</a>
+        <a class="ui-btn ui-btn-ghost is-hidden" id="guardHomeBtn" href="../">返回首页</a>
       </div>
 
       <section class="is-hidden" id="adminPanel">
-        <div class="adm-kpis">
-          <div class="adm-kpi"><div class="adm-kpi-k">总注册账号</div><div class="adm-kpi-v" id="kpiTotal">--</div></div>
-          <div class="adm-kpi"><div class="adm-kpi-k">强认证 (HKU)</div><div class="adm-kpi-v is-green" id="kpiStrong">--</div></div>
-          <div class="adm-kpi"><div class="adm-kpi-k">弱认证 (校邮)</div><div class="adm-kpi-v" id="kpiWeak">--</div></div>
-          <div class="adm-kpi"><div class="adm-kpi-k">校外队友</div><div class="adm-kpi-v" id="kpiExt">--</div></div>
-          <div class="adm-kpi"><div class="adm-kpi-k">当前活动报名</div><div class="adm-kpi-v is-orange" id="kpiReg">--</div></div>
+        <div class="ui-kpis cols-5" style="margin-bottom:20px;">
+          <div class="ui-kpi"><div class="ui-kpi-k">总注册账号</div><div class="ui-kpi-v is-lg" id="kpiTotal">--</div></div>
+          <div class="ui-kpi"><div class="ui-kpi-k">强认证 (HKU)</div><div class="ui-kpi-v is-lg is-green" id="kpiStrong">--</div></div>
+          <div class="ui-kpi"><div class="ui-kpi-k">弱认证 (校邮)</div><div class="ui-kpi-v is-lg" id="kpiWeak">--</div></div>
+          <div class="ui-kpi"><div class="ui-kpi-k">校外队友</div><div class="ui-kpi-v is-lg" id="kpiExt">--</div></div>
+          <div class="ui-kpi"><div class="ui-kpi-k">当前活动报名</div><div class="ui-kpi-v is-lg is-amber" id="kpiReg">--</div></div>
         </div>
 
-        <div class="adm-tabs" role="tablist">
-          <button class="adm-tab is-active" type="button" data-tab="members">会员管理</button>
-          <button class="adm-tab" type="button" data-tab="regs">活动报名与脱敏导出</button>
+        <div class="ui-tabs" role="tablist" style="margin-bottom:16px;">
+          <button class="ui-tab is-active" type="button" data-tab="members">会员管理</button>
+          <button class="ui-tab" type="button" data-tab="regs">报名记录</button>
         </div>
 
         <!-- Tab 1: Members -->
         <div id="paneMembers">
           <div class="adm-toolbar">
-            <input class="tactical-input" id="memberSearch" type="search" placeholder="搜邮箱 / 编号 / 游戏昵称 / UID…" />
-            <select class="tactical-select" id="memberFilter">
+            <input class="ui-input" id="memberSearch" type="search" placeholder="搜邮箱 / 编号 / 游戏昵称 / UID…" />
+            <select class="ui-select" id="memberFilter">
               <option value="all">全部账号</option>
               <option value="strong_verified">强认证</option>
               <option value="weak_verified">弱认证</option>
@@ -200,10 +94,10 @@
               <option value="hku">仅 HKU 成员</option>
               <option value="external">仅校外队友</option>
             </select>
-            <button class="tactical-btn-ghost" type="button" id="btnReloadMembers">刷新列表</button>
+            <button class="ui-btn ui-btn-ghost ui-btn-sm" type="button" id="btnReloadMembers">刷新列表</button>
           </div>
-          <div class="adm-table-wrap">
-            <table class="adm-table">
+          <div class="ui-table-wrap">
+            <table class="ui-table adm-table">
               <thead>
                 <tr>
                   <th>编号 / 调整</th>
@@ -215,25 +109,25 @@
                 </tr>
               </thead>
               <tbody id="membersTbody">
-                <tr><td colspan="6" class="adm-empty">加载中…</td></tr>
+                <tr><td colspan="6" class="ui-table-empty">加载中…</td></tr>
               </tbody>
             </table>
           </div>
         </div>
 
-        <!-- Tab 2: Registrations & Desensitized CSV Export -->
+        <!-- Tab 2: Registrations -->
         <div id="paneRegs" class="is-hidden">
           <div class="adm-toolbar">
-            <select class="tactical-select" id="regEventSelect">
+            <select class="ui-select" id="regEventSelect">
               <option value="newyear-2027">过三爆四 (newyear-2027)</option>
               <option value="apex-s12">纵横巅峰赛 (apex-s12)</option>
             </select>
-            <button class="tactical-btn-ghost" type="button" id="btnReloadRegs">刷新报名</button>
-            <button class="tactical-btn-primary" type="button" id="btnExportCsv">导出脱敏 CSV（UTF-8 BOM）</button>
+            <button class="ui-btn ui-btn-ghost ui-btn-sm" type="button" id="btnReloadRegs">刷新报名</button>
+            <button class="ui-btn ui-btn-primary ui-btn-sm" type="button" id="btnExportCsv">导出报名 CSV</button>
             <span style="font-size:12.5px;color:var(--warm-gray);" id="regSummaryText">共 0 条</span>
           </div>
-          <div class="adm-table-wrap">
-            <table class="adm-table">
+          <div class="ui-table-wrap">
+            <table class="ui-table adm-table">
               <thead>
                 <tr>
                   <th>社团编号</th>
@@ -246,7 +140,7 @@
                 </tr>
               </thead>
               <tbody id="regsTbody">
-                <tr><td colspan="7" class="adm-empty">加载中…</td></tr>
+                <tr><td colspan="7" class="ui-table-empty">加载中…</td></tr>
               </tbody>
             </table>
           </div>
@@ -258,8 +152,8 @@
   <div id="site-footer-mount"></div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="../assets/nav.js?v=20261229c"></script>
-  <script defer src="../assets/supabase-client.js?v=20261229c"></script>
-  <script defer src="../assets/page-admin.js?v=20261229c"></script>
+  <script src="../assets/nav.js?v=20261229d"></script>
+  <script defer src="../assets/supabase-client.js?v=20261229d"></script>
+  <script defer src="../assets/page-admin.js?v=20261229d"></script>
 </body>
 </html>

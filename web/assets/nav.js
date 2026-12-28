@@ -229,28 +229,30 @@
     computeCountdownState: computeCountdownState
   };
 
+  const hasActiveEvent = Date.now() <= new Date('2027-01-02T20:00:00+08:00').getTime();
+  const normalizedNavPage = activePage === 'apex-s12' ? 'events' : activePage;
+
   const NAV_ITEMS = [
     { id: 'home', label: '主页', en: 'HOME', href: homeHref, featured: false },
-    { id: 'apex-s12', label: '纵横巅峰赛', en: 'S12 APEX', href: apexHref, featured: true },
-    { id: 'events', label: '活动中心', en: 'EVENTS', href: eventsHref, featured: false },
+    { id: 'events', label: '活动中心', en: 'EVENTS', href: eventsHref, featured: hasActiveEvent },
     { id: 'guide', label: '社员指南', en: 'GUIDE', href: guideHref, featured: false }
   ];
 
   function buildNavHtml() {
     const desktopLinks = NAV_ITEMS.map(function (item) {
       const cls = ['nav-link'];
-      if (item.id === activePage) cls.push('is-active');
+      if (item.id === normalizedNavPage) cls.push('is-active');
       if (item.featured) cls.push('is-featured');
       const dot = item.featured ? '<span class="nav-live-dot" aria-hidden="true"></span>' : '';
-      const aria = item.id === activePage ? ' aria-current="page"' : '';
+      const aria = item.id === normalizedNavPage ? ' aria-current="page"' : '';
       return '<a class="' + cls.join(' ') + '" href="' + item.href + '"' + aria + '>' + dot + '<span>' + item.label + '</span></a>';
     }).join('');
 
     const drawerLinks = NAV_ITEMS.map(function (item) {
       const cls = ['nav-drawer-link'];
-      if (item.id === activePage) cls.push('is-active');
+      if (item.id === normalizedNavPage) cls.push('is-active');
       const dot = item.featured ? '<span class="nav-live-dot" aria-hidden="true"></span>' : '';
-      const aria = item.id === activePage ? ' aria-current="page"' : '';
+      const aria = item.id === normalizedNavPage ? ' aria-current="page"' : '';
       return '<a class="' + cls.join(' ') + '" href="' + item.href + '"' + aria + '>' +
         '<span class="nav-drawer-link-left">' + dot + '<span>' + item.label + '</span></span>' +
         '<span class="nav-drawer-link-en">' + item.en + '</span>' +

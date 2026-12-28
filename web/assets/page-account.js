@@ -21,7 +21,7 @@
   };
 
   var EVENT_LABELS = {
-    'newyear-2027': { title: '过三爆四，劲过新春（2027 跨年福利挑战）', href: '../events/newyear-2027/' },
+    'newyear-2027': { title: '过三爆四，劲过新春', href: '../events/newyear-2027/' },
     'apex-s12': { title: 'S12 纵横巅峰赛', href: '../events/apex-s12/' }
   };
 
@@ -36,12 +36,12 @@
   function setMsg(el, text, kind) {
     if (!el) return;
     if (!text) {
-      el.className = 'auth-msg';
+      el.className = 'ui-msg';
       el.textContent = '';
       return;
     }
     el.textContent = text;
-    el.className = 'auth-msg is-show ' + (kind === 'ok' ? 'is-ok' : 'is-err');
+    el.className = 'ui-msg is-show ' + (kind === 'ok' ? 'is-ok' : 'is-err');
   }
 
   function getSafeNext() {
@@ -115,43 +115,43 @@
 
     if (profile.verify_level === 'strong_verified') {
       card.classList.add('is-strong');
-      title.textContent = '已完成「强认证」· 永久生效';
+      title.textContent = '已完成强认证';
       body.innerHTML =
-        '<p class="card-p" style="margin-bottom:0;">你的 HKU 身份已由管理员人工核验通过，<strong>后续所有官方认证活动均可免重复核验直接参与领奖</strong>。如需修改已锁定的游戏 UID，请联系管理员微信 <strong>' +
+        '<p class="ui-card-desc">你的 HKU 身份已核验通过，后续参与官方支持活动无需重复核验。如需更正已锁定的游戏 UID，请联系管理员微信 <strong>' +
         site.escapeHtml(siteCfg.adminWechat) + '</strong>。</p>';
       return;
     }
 
     card.classList.remove('is-strong');
     title.textContent = profile.account_type === 'external'
-      ? '校外队友说明与核验指引'
-      : '升级为「强认证」以解锁官方活动领奖';
+      ? '校外队友说明'
+      : '学生身份核验（强认证）';
 
     var safeFormUrl = site.isSafeExternalUrl(siteCfg.onboardingFormUrl) ? siteCfg.onboardingFormUrl.trim() : '';
     var formHtml = safeFormUrl
-      ? '<a class="tactical-btn-primary" href="' + site.escapeHtml(safeFormUrl) + '" target="_blank" rel="noopener noreferrer">填写一次性建档表（腾讯问卷） →</a>'
-      : '<button class="tactical-btn-ghost" type="button" disabled>一次性建档表（待管理员填入问卷链接）</button>';
+      ? '<a class="ui-btn ui-btn-primary" href="' + site.escapeHtml(safeFormUrl) + '" target="_blank" rel="noopener noreferrer">填写一次性建档表 →</a>'
+      : '<button class="ui-btn ui-btn-ghost" type="button" disabled>一次性建档表（待开放）</button>';
 
     if (profile.account_type === 'external') {
       body.innerHTML =
-        '<p class="card-p">你当前以<strong>校外队友</strong>身份登录（独立 <code>EXT-xxx</code> 编号，不占用 HKU 001–100 创始卡号池）。可正常参与社团日常组队与开放给外校固排的赛事。</p>' +
-        '<p class="card-p">如果你其实是 HKU 在读同学，请退出后改用 <strong>@connect.hku.hk</strong> 或 <strong>@hku.hk</strong> 校邮登录，即可自动获取校内创始编号与「弱认证」。</p>' +
+        '<p class="ui-card-desc" style="margin-bottom:10px;">你当前以<strong>校外队友</strong>身份登录（独立 <code class="ui-code">EXT-xxx</code> 编号），可参与社团日常组队与面向外校固排开放的赛事。</p>' +
+        '<p class="ui-card-desc" style="margin-bottom:12px;">如果你是 HKU 在读同学，请退出后改用 <strong>@connect.hku.hk</strong> 或 <strong>@hku.hk</strong> 校邮登录，以获取校内创始编号。</p>' +
         '<div class="contact-inline">' +
           '<span>管理员微信：<strong>' + site.escapeHtml(siteCfg.adminWechat) + '</strong></span>' +
-          '<button type="button" class="tactical-copy-chip" data-copy="' + site.escapeHtml(siteCfg.adminWechat) + '">复制</button>' +
+          '<button type="button" class="ui-copy-chip" data-copy="' + site.escapeHtml(siteCfg.adminWechat) + '">复制</button>' +
         '</div>';
     } else {
       body.innerHTML =
-        '<p class="card-p">为严格保护隐私，<strong>本网站不接收也不存储任何学生证照片、真实姓名或 QQ</strong>。官方支持活动（如「过三爆四，劲过新春」）领奖前仅需完成一次人工核验：</p>' +
+        '<p class="ui-card-desc">参加部分需要核验学生身份的活动前，完成一次人工核验即可，后续无需重复操作：</p>' +
         '<ol class="step-mini">' +
-          '<li><span class="step-mini-idx">1</span><span>填写<strong>一次性建档表</strong>（仅填 1 次，收集邮箱/社团编号、学校全称、真名与 QQ，托管在腾讯问卷，不进自建云）。</span></li>' +
-          '<li><span class="step-mini-idx">2</span><span>添加管理员微信，备注 <strong>「强认证 + 你的社团编号」</strong> 一次性出示 HKU 学生证（照片不留存在网站或云端）。</span></li>' +
-          '<li><span class="step-mini-idx">3</span><span>核验通过后，管理员在后台点亮 <strong>「强认证 ✓」</strong>，<strong>一次核验永久生效</strong>。</span></li>' +
+          '<li><span class="step-mini-idx">1</span><span>填写一次建档表（通过腾讯问卷收集，用于官方活动结案核验）。</span></li>' +
+          '<li><span class="step-mini-idx">2</span><span>添加管理员微信，备注 <strong>「强认证 + 你的社团编号」</strong> 核验 HKU 学生证（照片不会上传到本网站）。</span></li>' +
+          '<li><span class="step-mini-idx">3</span><span>核验完成后，管理员将在后台点亮 <strong>「强认证 ✓」</strong>，后续活动长期有效。</span></li>' +
         '</ol>' +
-        '<div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px;">' + formHtml + '</div>' +
+        '<div class="ui-actions" style="margin-bottom:12px;">' + formHtml + '</div>' +
         '<div class="contact-inline">' +
           '<span>管理员微信：<strong>' + site.escapeHtml(siteCfg.adminWechat) + '</strong></span>' +
-          '<button type="button" class="tactical-copy-chip" data-copy="' + site.escapeHtml(siteCfg.adminWechat) + '">复制微信</button>' +
+          '<button type="button" class="ui-copy-chip" data-copy="' + site.escapeHtml(siteCfg.adminWechat) + '">复制微信</button>' +
         '</div>';
     }
 
@@ -166,7 +166,7 @@
     var box = document.getElementById('myRegsList');
     window.DFS_AUTH.getAllMyRegistrations().then(function (rows) {
       if (!rows.length) {
-        box.innerHTML = '<p class="card-p" style="margin-bottom:0;">暂无报名记录。可前往「活动中心」选择活动一键报名。</p>';
+        box.innerHTML = '<p class="ui-card-desc">暂无报名记录，可前往活动中心查看当前开放的活动。</p>';
         return;
       }
       box.innerHTML = rows.map(function (r) {
@@ -179,12 +179,12 @@
               '<div class="reg-title">' + site.escapeHtml(meta.title) + '</div>' +
               '<div class="reg-meta">' + (isReg ? '已报名' : '已取消') + ' · ' + site.escapeHtml(dt) + '</div>' +
             '</div>' +
-            '<a class="tactical-btn-ghost" style="padding:6px 12px;font-size:12px;" href="' + site.escapeHtml(meta.href) + '">查看活动 →</a>' +
+            '<a class="ui-btn ui-btn-ghost ui-btn-sm" href="' + site.escapeHtml(meta.href) + '">查看活动 →</a>' +
           '</div>'
         );
       }).join('');
     }).catch(function () {
-      box.innerHTML = '<p class="card-p" style="margin-bottom:0;">暂时无法读取报名记录，请稍后刷新。</p>';
+      box.innerHTML = '<p class="ui-card-desc">暂时无法读取报名记录，请稍后刷新。</p>';
     });
   }
 
@@ -204,7 +204,7 @@
     document.getElementById('mpNo').textContent = auth.formatMemberNo(profile);
     document.getElementById('mpEmail').textContent = profile.email;
     document.getElementById('mpTypeLabel').textContent = '账号类型：' + (profile.account_type === 'hku' ? 'HKU 成员' : '校外队友');
-    var methodMap = { hku_email_otp: '校邮 OTP', manual_wechat_id: '微信人工核验学生证', none: '未核验' };
+    var methodMap = { hku_email_otp: '校邮验证码', manual_wechat_id: '人工核验学生证', none: '未核验' };
     document.getElementById('mpMethodLabel').textContent = '认证方式：' + (methodMap[profile.verify_method] || profile.verify_method);
 
     document.getElementById('btnGoAdmin').classList.toggle('is-hidden', !profile.is_admin);
@@ -220,12 +220,12 @@
       uidInput.disabled = true;
       lockBadge.className = 'verify-badge is-strong';
       lockBadge.textContent = 'UID 已锁定';
-      uidHint.textContent = '你的数字 UID 已锁定防篡改。游戏昵称可随时更新；如确需更换 UID 请联系管理员后台解锁。';
+      uidHint.textContent = '游戏 UID 已绑定锁定；如需更正，请联系管理员解锁。';
     } else {
       uidInput.disabled = false;
       lockBadge.className = 'verify-badge is-unverified';
       lockBadge.textContent = '待绑定 UID';
-      uidHint.textContent = '首次填入并保存后将自动锁定，请仔细核对每一位数字。';
+      uidHint.textContent = '首次保存后将自动锁定，请核对每一位数字。';
     }
 
     renderVerifyGuide(profile);
@@ -257,17 +257,16 @@
 
   function translateAuthError(err) {
     var msg = (err && err.message) ? String(err.message) : '操作失败，请稍后重试';
-    if (/rate limit|too many/i.test(msg)) return '发送过于频繁，请稍后再试（测试期内置发信限 2 封/小时）。';
-    if (/token has expired|invalid|otp/i.test(msg)) return '验证码无效或已过期，请确认输入的数字验证码或重新发送。';
+    if (/rate limit|too many/i.test(msg)) return '发送过于频繁，请稍后再试。';
+    if (/token has expired|invalid|otp/i.test(msg)) return '验证码无效或已过期，请确认后重试或重新发送。';
     if (/duplicate key|unique/i.test(msg)) return '无法绑定该游戏 UID（请核对数字是否正确或确认未被占用），如有疑问请联系管理员。';
-    if (/locked/i.test(msg)) return '游戏 UID 已锁定，如需修改请联系管理员在后台解锁。';
+    if (/locked/i.test(msg)) return '游戏 UID 已锁定，如需更正请联系管理员解锁。';
     return msg;
   }
 
   function boot() {
-    // Anti-clickjacking guard: disallow account login/management inside embedded frames
     if (window.self !== window.top) {
-      document.getElementById('loadingView').textContent = '安全限制：请直接在浏览器独立标签页打开账号中心，禁止在嵌套框架内操作。';
+      document.getElementById('loadingView').textContent = '请直接在独立浏览器标签页打开账号中心。';
       return;
     }
 
@@ -309,7 +308,7 @@
         document.getElementById('otpStepCode').classList.remove('is-hidden');
         otpInput.value = '';
         otpInput.focus();
-        setMsg(authMsg, '验证码已发送，请查收邮箱（含垃圾箱）并输入邮件中的数字验证码。', 'ok');
+        setMsg(authMsg, '验证码已发送，请查收邮箱（含垃圾邮件箱）。', 'ok');
         startResendCooldown(60);
       }).catch(function (err) {
         setMsg(authMsg, translateAuthError(err), 'err');
@@ -344,7 +343,7 @@
       auth.verifyOtp(currentEmail, code).then(function () {
         var nextUrl = getSafeNext();
         if (nextUrl) {
-          showToast('登录成功，正在返回活动页面…');
+          showToast('登录成功，正在跳转…');
           window.setTimeout(function () { window.location.href = nextUrl; }, 500);
         } else {
           showToast('登录成功');
@@ -370,7 +369,7 @@
       setMsg(msgEl, '', 'ok');
       auth.updateMyGameInfo(gid, guid).then(function (updated) {
         renderDashboard(updated);
-        setMsg(msgEl, updated.uid_locked ? '已保存！游戏 UID 已自动锁定。' : '游戏昵称已保存。', 'ok');
+        setMsg(msgEl, updated.uid_locked ? '已保存，游戏 UID 已锁定。' : '游戏昵称已保存。', 'ok');
         showToast('绑定信息已更新');
       }).catch(function (err) {
         setMsg(msgEl, translateAuthError(err), 'err');

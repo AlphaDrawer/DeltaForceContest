@@ -54,7 +54,7 @@
 
     var tbody = document.getElementById('membersTbody');
     if (!filtered.length) {
-      tbody.innerHTML = '<tr><td colspan="6" class="adm-empty">暂无匹配会员</td></tr>';
+      tbody.innerHTML = '<tr><td colspan="6" class="ui-table-empty">暂无匹配会员</td></tr>';
       return;
     }
 
@@ -79,8 +79,8 @@
               '<option value="strong_verified"' + (m.verify_level === 'strong_verified' ? ' selected' : '') + '>strong_verified（强认证）</option>' +
             '</select>' +
           '</td>' +
-          '<td><input type="text" maxlength="500" class="adm-cell-input adm-note-input" data-field="verify_note" value="' + site.escapeHtml(m.verify_note || '') + '" placeholder="如 2026-12-26 微信核验学生证" /></td>' +
-          '<td><button type="button" class="adm-save-btn" data-save="' + site.escapeHtml(m.id) + '">保存</button></td>' +
+          '<td><input type="text" maxlength="500" class="adm-cell-input adm-note-input" data-field="verify_note" value="' + site.escapeHtml(m.verify_note || '') + '" placeholder="如 2026-12-26 核验学生证" /></td>' +
+          '<td><button type="button" class="ui-btn ui-btn-primary ui-btn-sm" data-save="' + site.escapeHtml(m.id) + '">保存</button></td>' +
         '</tr>'
       );
     }).join('');
@@ -123,7 +123,7 @@
     document.getElementById('regSummaryText').textContent = '有效去重报名：' + uniq.size + ' 人 / 共 ' + allRegs.length + ' 条记录';
 
     if (!allRegs.length) {
-      tbody.innerHTML = '<tr><td colspan="7" class="adm-empty">当前活动暂无报名记录</td></tr>';
+      tbody.innerHTML = '<tr><td colspan="7" class="ui-table-empty">当前活动暂无报名记录</td></tr>';
       return;
     }
     tbody.innerHTML = allRegs.map(function (r) {
@@ -186,17 +186,16 @@
         csvCell(r.created_at || '')
       ].join(','));
     });
-    // UTF-8 BOM for clean Excel Chinese display
     var blob = new Blob(['\uFEFF' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
     var url = URL.createObjectURL(blob);
     var a = document.createElement('a');
     a.href = url;
-    a.download = slug + '_registrations_desensitized.csv';
+    a.download = slug + '_registrations.csv';
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);
     URL.revokeObjectURL(url);
-    showToast('已导出脱敏 CSV（不含真名 / QQ）');
+    showToast('已导出活动报名 CSV');
   }
 
   function boot() {
@@ -206,11 +205,10 @@
     var guardHome = document.getElementById('guardHomeBtn');
     var panel = document.getElementById('adminPanel');
 
-    // Anti-clickjacking guard: refuse privileged admin console inside embedded frames
     if (window.self !== window.top) {
       panel.classList.add('is-hidden');
       guardView.classList.remove('is-hidden');
-      guardText.textContent = '安全限制：禁止在嵌套框架中加载管理后台，请直接在独立浏览器标签页打开。';
+      guardText.textContent = '请直接在独立浏览器标签页打开管理后台。';
       guardLogin.classList.add('is-hidden');
       guardHome.classList.add('is-hidden');
       return;
@@ -227,7 +225,7 @@
       if (!detail.user) {
         panel.classList.add('is-hidden');
         guardView.classList.remove('is-hidden');
-        guardText.textContent = '请先使用管理员账号（@connect.hku.hk）登录后访问后台。';
+        guardText.textContent = '请先使用管理员账号登录后访问后台。';
         guardLogin.classList.remove('is-hidden');
         guardHome.classList.add('is-hidden');
         return;
@@ -249,10 +247,10 @@
       }
     });
 
-    document.querySelectorAll('.adm-tab').forEach(function (tab) {
+    document.querySelectorAll('.ui-tab[data-tab]').forEach(function (tab) {
       tab.addEventListener('click', function () {
         var target = tab.getAttribute('data-tab');
-        document.querySelectorAll('.adm-tab').forEach(function (t) { t.classList.toggle('is-active', t === tab); });
+        document.querySelectorAll('.ui-tab[data-tab]').forEach(function (t) { t.classList.toggle('is-active', t === tab); });
         document.getElementById('paneMembers').classList.toggle('is-hidden', target !== 'members');
         document.getElementById('paneRegs').classList.toggle('is-hidden', target !== 'regs');
       });

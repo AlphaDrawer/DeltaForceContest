@@ -6,150 +6,48 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://himeqcmsnltmrhgvairp.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self';" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <meta name="robots" content="noindex, nofollow" />
-  <title>社员账号与认证中心 · 香港大学打洲社 | Delta Force Society, HKU</title>
-  <link rel="stylesheet" href="../assets/common.css?v=20261229c" />
+  <title>社员账号 · 香港大学打洲社 | Delta Force Society, HKU</title>
+  <link rel="stylesheet" href="../assets/common.css?v=20261229d" />
   <style>
-    .acct-hero {
-      position: relative;
-      background: linear-gradient(160deg, #101714 0%, var(--dark-green) 100%);
-      border-bottom: 1px solid rgba(4, 255, 138, 0.24);
-      padding: 36px 0 28px;
-      overflow: hidden;
-    }
-    .acct-hero-wm {
-      position: absolute;
-      right: -12px;
-      top: 50%;
-      transform: translateY(-50%);
-      font-family: var(--font-display-italic);
-      font-size: clamp(110px, 18vw, 220px);
-      line-height: 0.85;
-      color: rgba(4, 255, 138, 0.045);
-      pointer-events: none;
-      user-select: none;
-      white-space: nowrap;
-    }
-    .acct-kicker {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-family: var(--font-tech-med);
-      font-size: 11px;
-      letter-spacing: 1.4px;
-      color: var(--brand-green);
-      margin-bottom: 10px;
-    }
-    .acct-kicker-sq { width: 8px; height: 8px; background: var(--brand-green); }
-    .acct-title { font-size: clamp(28px, 4.5vw, 42px); font-weight: 900; line-height: 1.1; margin-bottom: 8px; }
-    .acct-sub { font-size: 14px; color: rgba(215, 208, 202, 0.8); max-width: 640px; }
-
-    .acct-main {
-      padding: 28px 0 64px;
-      min-height: calc(100vh - var(--nav-h) - 210px);
-    }
-
-    /* Login Card */
-    .auth-wrap {
-      max-width: 520px;
-      margin: 12px auto 0;
-    }
-    .auth-step-title {
-      font-size: 20px;
-      font-weight: 900;
-      margin-bottom: 8px;
-      color: var(--white);
-    }
-    .auth-desc {
-      font-size: 13.5px;
-      color: rgba(215, 208, 202, 0.8);
-      line-height: 1.65;
-      margin-bottom: 18px;
-    }
-    .auth-tip {
-      margin-top: 16px;
-      padding: 12px 14px;
-      background: rgba(14, 19, 16, 0.78);
-      border: 1px solid rgba(4, 255, 138, 0.2);
-      border-left: 3px solid var(--coyote-fde);
-      font-size: 12.5px;
-      line-height: 1.6;
-      color: rgba(215, 208, 202, 0.82);
-    }
-    .auth-tip strong { color: var(--brand-green); }
-    .auth-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 14px;
-    }
-    .auth-msg {
-      margin-top: 12px;
-      padding: 10px 12px;
-      font-size: 13px;
-      line-height: 1.5;
-      display: none;
-    }
-    .auth-msg.is-show { display: block; }
-    .auth-msg.is-ok {
-      background: rgba(4, 255, 138, 0.12);
-      border: 1px solid rgba(4, 255, 138, 0.45);
-      color: var(--brand-green-light);
-    }
-    .auth-msg.is-err {
-      background: rgba(251, 151, 1, 0.14);
-      border: 1px solid rgba(251, 151, 1, 0.55);
-      color: #ffd38a;
-    }
+    .auth-wrap { max-width: 520px; margin: 12px auto 0; }
     .otp-input {
       font-family: var(--font-tech), monospace;
       font-size: 22px;
       letter-spacing: 5px;
       text-align: center;
     }
-
-    /* Dashboard Grid */
-    .dash-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 18px;
+    .auth-privacy-note {
+      margin-top: 12px;
+      font-size: 12.5px;
+      color: rgba(215, 208, 202, 0.72);
+      line-height: 1.6;
     }
-    @media (min-width: 860px) {
-      .dash-grid {
-        grid-template-columns: 1.05fr 0.95fr;
-      }
+    .auth-privacy-note a {
+      color: var(--brand-green);
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: 2px;
     }
 
-    /* Founding Member Number Card (Access Key Tribute) */
+    /* Founding Member Number Card */
     .member-pass {
       position: relative;
       background:
-        radial-gradient(circle at 86% 18%, rgba(4, 255, 138, 0.18), transparent 45%),
+        radial-gradient(circle at 86% 18%, rgba(4, 255, 138, 0.16), transparent 45%),
         linear-gradient(145deg, #16211B 0%, #0E1310 100%);
       border: 1px solid rgba(4, 255, 138, 0.4);
-      padding: 22px;
+      border-top: 4px solid var(--brand-green);
+      padding: var(--card-pad);
       overflow: hidden;
     }
-    .member-pass::before {
-      content: "";
-      position: absolute;
-      left: 0; top: 0; right: 0;
-      height: 4px;
-      background: var(--brand-green);
-    }
-    .member-pass.is-external::before { background: var(--coyote-fde); }
+    .member-pass.is-external { border-top-color: var(--coyote-fde); }
     .mp-top {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      margin-bottom: 18px;
-    }
-    .mp-tag {
-      font-family: var(--font-tech-med);
-      font-size: 10.5px;
-      letter-spacing: 1px;
-      color: var(--brand-green);
+      margin-bottom: 16px;
     }
     .mp-no {
       font-family: var(--font-tech), var(--font-body);
@@ -174,44 +72,18 @@
       border-top: 1px dashed rgba(215, 208, 202, 0.2);
       font-size: 12px;
       color: rgba(215, 208, 202, 0.72);
-    }
-    .mp-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 16px;
+      margin-bottom: 16px;
     }
 
-    /* Verification Guide */
-    .verify-box {
-      border-left: 4px solid var(--alert-orange);
-    }
-    .verify-box.is-strong {
-      border-left-color: var(--brand-green);
-    }
-    .card-h {
-      font-size: 17px;
-      font-weight: 900;
-      color: var(--white);
-      margin-bottom: 8px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-    .card-p {
-      font-size: 13px;
-      color: rgba(215, 208, 202, 0.82);
-      line-height: 1.65;
-      margin-bottom: 12px;
-    }
+    .verify-box { border-left: 3px solid var(--alert-orange); }
+    .verify-box.is-strong { border-left-color: var(--brand-green); }
+
     .step-mini {
       list-style: none;
       display: flex;
       flex-direction: column;
       gap: 10px;
-      margin-bottom: 16px;
+      margin: 12px 0 16px;
     }
     .step-mini li {
       display: grid;
@@ -223,7 +95,8 @@
       line-height: 1.55;
     }
     .step-mini-idx {
-      width: 24px; height: 24px;
+      width: 24px;
+      height: 24px;
       background: rgba(4, 255, 138, 0.14);
       border: 1px solid rgba(4, 255, 138, 0.48);
       color: var(--brand-green);
@@ -233,6 +106,7 @@
       align-items: center;
       justify-content: center;
     }
+
     .contact-inline {
       display: flex;
       flex-wrap: wrap;
@@ -244,26 +118,6 @@
       font-size: 13px;
     }
 
-    /* UID Guide Diagram */
-    .uid-guide {
-      margin-top: 14px;
-      padding: 12px 14px;
-      background: rgba(14, 19, 16, 0.84);
-      border: 1px dashed rgba(4, 255, 138, 0.3);
-      font-size: 12px;
-      color: rgba(215, 208, 202, 0.82);
-      line-height: 1.6;
-    }
-    .uid-guide code {
-      display: inline-block;
-      background: #1C2621;
-      color: var(--brand-green);
-      padding: 1px 6px;
-      font-family: var(--font-tech-med), monospace;
-      font-size: 11.5px;
-    }
-
-    /* Registrations List */
     .reg-item {
       display: flex;
       flex-wrap: wrap;
@@ -277,84 +131,74 @@
     }
     .reg-title { font-size: 14px; font-weight: 800; color: var(--white); }
     .reg-meta { font-size: 12px; color: rgba(215, 208, 202, 0.7); }
-
-    .loading-state {
-      text-align: center;
-      padding: 48px 16px;
-      font-size: 14px;
-      color: var(--warm-gray);
-    }
-    .form-group { margin-bottom: 14px; }
-    .field-hint { font-size: 11.5px; color: rgba(215, 208, 202, 0.65); margin-top: 5px; line-height: 1.5; }
-    .is-hidden { display: none !important; }
+    .loading-state { text-align: center; padding: 48px 16px; font-size: 14px; color: var(--warm-gray); }
   </style>
 </head>
 <body data-base="../" data-page="account">
   <div id="site-nav-mount"></div>
 
-  <section class="acct-hero">
-    <div class="acct-hero-wm" aria-hidden="true">ACCESS</div>
-    <div class="container">
-      <div class="acct-kicker">
-        <span class="acct-kicker-sq" aria-hidden="true"></span>
-        <span>ACCOUNT // ZERO-PII MEMBER SYSTEM</span>
+  <header class="page-hero">
+    <div class="page-hero-wm" aria-hidden="true">ACCESS</div>
+    <div class="container page-hero-inner">
+      <div class="page-hero-top">
+        <span class="page-kicker"><span class="page-kicker-sq" aria-hidden="true"></span>MEMBER ACCOUNT</span>
       </div>
-      <h1 class="acct-title">社员账号与认证中心</h1>
-      <p class="acct-sub">仅保存邮箱、社团编号与游戏数字 UID——零真名、零 QQ、零证件照上云。一次认证，全站活动一键报名。</p>
+      <h1 class="page-hero-title">社员账号中心</h1>
+      <p class="page-hero-sub">管理你的社团编号、游戏账号与活动报名。</p>
     </div>
-  </section>
+  </header>
 
-  <main class="acct-main tactical-grid-bg">
+  <main class="page-main tactical-grid-bg">
     <div class="container">
-      <div class="loading-state" id="loadingView">正在安全同步账号状态…</div>
+      <div class="loading-state" id="loadingView">正在同步账号状态…</div>
 
-      <!-- Unauthenticated: 6-digit Email OTP Login -->
-      <section class="auth-wrap tactical-card is-hidden" id="loginView">
-        <div class="auth-step-title">邮箱验证码登录 / 注册</div>
-        <p class="auth-desc">
-          香港大学同学请使用 <strong>@connect.hku.hk</strong> 或 <strong>@hku.hk</strong> 校邮，验证后自动获得 <code>001–100</code> 创始编号与「弱认证」。非 HKU 校外队友同样支持任意常用邮箱注册（独立 <code>EXT-xxx</code> 编号）。
+      <!-- Unauthenticated: Email OTP Login -->
+      <section class="auth-wrap ui-card is-hidden" id="loginView">
+        <h2 class="ui-card-title">邮箱验证码登录 / 注册</h2>
+        <p class="ui-card-desc" style="margin-bottom:18px;">
+          港大同学请使用 <strong>@connect.hku.hk</strong> 或 <strong>@hku.hk</strong> 校邮，验证后自动获得 <code class="ui-code">001–100</code> 创始编号。校外队友也可用常用邮箱注册（独立 <code class="ui-code">EXT-xxx</code> 编号）。
         </p>
 
         <div id="otpStepEmail">
-          <div class="form-group">
-            <label class="tactical-label" for="emailInput">邮箱地址</label>
-            <input class="tactical-input" id="emailInput" type="email" autocomplete="email" placeholder="例如：u3681234@connect.hku.hk 或常用邮箱" />
+          <div class="ui-field">
+            <label class="ui-label" for="emailInput">邮箱地址</label>
+            <input class="ui-input" id="emailInput" type="email" autocomplete="email" placeholder="例如：u3681234@connect.hku.hk 或常用邮箱" />
           </div>
-          <div class="auth-row">
-            <button class="tactical-btn-primary" id="btnSendOtp" type="button">发送验证码</button>
+          <div class="ui-actions">
+            <button class="ui-btn ui-btn-primary" id="btnSendOtp" type="button">发送验证码</button>
           </div>
         </div>
 
         <div id="otpStepCode" class="is-hidden">
-          <div class="form-group">
-            <label class="tactical-label" for="otpInput">数字验证码（已发送至 <span id="otpTargetEmail"></span>）</label>
-            <input class="tactical-input otp-input" id="otpInput" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="10" placeholder="输入验证码" />
+          <div class="ui-field">
+            <label class="ui-label" for="otpInput">数字验证码（已发送至 <span id="otpTargetEmail"></span>）</label>
+            <input class="ui-input otp-input" id="otpInput" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="10" placeholder="输入验证码" />
           </div>
-          <div class="auth-row">
-            <button class="tactical-btn-primary" id="btnVerifyOtp" type="button">验证并登录</button>
-            <button class="tactical-btn-ghost" id="btnResendOtp" type="button">重新发送</button>
-            <button class="tactical-btn-ghost" id="btnChangeEmail" type="button">更换邮箱</button>
+          <div class="ui-actions">
+            <button class="ui-btn ui-btn-primary" id="btnVerifyOtp" type="button">验证并登录</button>
+            <button class="ui-btn ui-btn-ghost" id="btnResendOtp" type="button">重新发送</button>
+            <button class="ui-btn ui-btn-ghost" id="btnChangeEmail" type="button">更换邮箱</button>
           </div>
         </div>
 
-        <div class="auth-msg" id="authMsg" role="status" aria-live="polite"></div>
+        <div class="ui-msg" id="authMsg" role="status" aria-live="polite"></div>
 
-        <div class="auth-tip">
-          <strong>防失效说明：</strong>本系统采用 <strong>一次性数字验证码</strong>（非跳转链接），避免港大 Microsoft 365 Safe Links 提前点废一次性链接。若收件箱未见邮件，请检查垃圾邮件箱。
+        <div class="ui-notice" style="margin-top:16px;">
+          验证码将发送至你的邮箱；若未收到，请检查垃圾邮件箱。
         </div>
-        <p style="margin-top:12px;font-size:12px;color:rgba(215,208,202,0.72);line-height:1.6;">
-          登录或注册即表示你已阅读并知悉 <a href="../privacy/" style="color:var(--brand-green);font-weight:700;text-decoration:underline;text-underline-offset:2px;">《隐私与数据使用规范》</a>（Zero-PII：零真名、零 QQ、零证件照上云）。
+        <p class="auth-privacy-note">
+          登录或注册即表示你已阅读并知悉 <a href="../privacy/">《隐私与数据使用规范》</a>。
         </p>
       </section>
 
       <!-- Authenticated Dashboard -->
       <section class="is-hidden" id="dashboardView">
-        <div class="dash-grid">
+        <div class="ui-grid-2">
           <!-- Left: Member Card + Game Binding -->
-          <div style="display:flex;flex-direction:column;gap:18px;">
+          <div class="ui-stack">
             <div class="member-pass" id="memberPassCard">
               <div class="mp-top">
-                <span class="mp-tag" id="mpTag">HKU MEMBER // ACCESS KEY</span>
+                <span class="ui-card-kicker" id="mpTag" style="margin-bottom:0;">HKU MEMBER // ACCESS KEY</span>
                 <span class="verify-badge is-weak" id="mpBadge">—</span>
               </div>
               <div class="mp-no" id="mpNo">NO. —</div>
@@ -363,61 +207,60 @@
                 <span id="mpTypeLabel">账号类型：—</span>
                 <span id="mpMethodLabel">认证方式：—</span>
               </div>
-              <div class="mp-actions">
-                <a class="tactical-btn-primary" href="../events/newyear-2027/">去报名「过三爆四」 →</a>
-                <a class="tactical-btn-ghost is-hidden" id="btnGoAdmin" href="../admin/">管理后台 →</a>
-                <button class="tactical-btn-danger" id="btnSignOut" type="button">退出登录</button>
+              <div class="ui-actions">
+                <a class="ui-btn ui-btn-primary" href="../events/">浏览活动中心 →</a>
+                <a class="ui-btn ui-btn-ghost is-hidden" id="btnGoAdmin" href="../admin/">管理后台 →</a>
+                <button class="ui-btn ui-btn-danger" id="btnSignOut" type="button">退出登录</button>
               </div>
             </div>
 
-            <!-- Game ID & UID Binding -->
-            <div class="tactical-card">
-              <div class="card-h">
-                <span>游戏账号绑定</span>
+            <div class="ui-card">
+              <div class="ui-card-head">
+                <h2 class="ui-card-title">游戏账号绑定</h2>
                 <span class="verify-badge is-unverified" id="uidLockBadge">未绑定 UID</span>
               </div>
-              <p class="card-p">
-                请绑定《三角洲行动》国服游戏昵称与<strong>唯一纯数字 UID</strong>。UID 首次绑定后自动锁定，防止多开小号与借号代打；确需修改请联系管理员在后台解锁。
+              <p class="ui-card-desc" style="margin-bottom:14px;">
+                填写《三角洲行动》国服游戏昵称与唯一纯数字 UID。UID 首次保存后自动锁定，如需更正请联系管理员。
               </p>
 
-              <div class="form-group">
-                <label class="tactical-label" for="gameIdInput">游戏昵称（公开榜单展示）</label>
-                <input class="tactical-input" id="gameIdInput" type="text" maxlength="40" placeholder="请输入游戏内完整昵称" />
+              <div class="ui-field">
+                <label class="ui-label" for="gameIdInput">游戏昵称（用于榜单展示）</label>
+                <input class="ui-input" id="gameIdInput" type="text" maxlength="40" placeholder="请输入游戏内完整昵称" />
               </div>
 
-              <div class="form-group">
-                <label class="tactical-label" for="gameUidInput">官方唯一数字 UID（仅本人与管理员可见）</label>
-                <input class="tactical-input" id="gameUidInput" type="text" inputmode="numeric" maxlength="25" placeholder="8–25 位纯数字，例如 36531617644675755269" />
-                <div class="field-hint" id="uidHint">绑定后立即锁定，请仔细核对每一位数字。</div>
+              <div class="ui-field">
+                <label class="ui-label" for="gameUidInput">官方唯一数字 UID（仅本人与管理员可见）</label>
+                <input class="ui-input" id="gameUidInput" type="text" inputmode="numeric" maxlength="25" placeholder="8–25 位纯数字，例如 36531617644675755269" />
+                <div class="ui-hint" id="uidHint">首次保存后将自动锁定，请核对每一位数字。</div>
               </div>
 
-              <button class="tactical-btn-primary" id="btnSaveGame" type="button">保存绑定信息</button>
-              <div class="auth-msg" id="gameMsg" role="status" aria-live="polite"></div>
+              <button class="ui-btn ui-btn-primary" id="btnSaveGame" type="button">保存绑定信息</button>
+              <div class="ui-msg" id="gameMsg" role="status" aria-live="polite"></div>
 
-              <div class="uid-guide">
-                <strong>如何找到你的游戏数字 UID？</strong><br />
-                打开《三角洲行动》→ 点击左上角头像进入<strong>个人名片页</strong> → 昵称下方或战绩详情页底部的纯数字编码（如 <code>CN UID: 3653...</code>）即为唯一编号，不是微信号或 QQ 号。
+              <div class="ui-notice" style="margin-top:14px;font-size:12.5px;">
+                <strong>如何找到游戏数字 UID？</strong><br />
+                打开《三角洲行动》→ 点击左上角头像进入个人名片页 → 昵称下方或战绩详情页底部的纯数字编号（如 <code class="ui-code">CN UID: 3653...</code>）即为唯一 UID。
               </div>
             </div>
           </div>
 
-          <!-- Right: Strong Verification Guidance + My Registrations -->
-          <div style="display:flex;flex-direction:column;gap:18px;">
-            <div class="tactical-card verify-box" id="verifyGuideCard">
-              <div class="card-h">
-                <span id="verifyGuideTitle">升级为「强认证」以解锁官方活动领奖</span>
+          <!-- Right: Verification Guide + My Registrations -->
+          <div class="ui-stack">
+            <div class="ui-card verify-box" id="verifyGuideCard">
+              <div class="ui-card-head">
+                <h2 class="ui-card-title" id="verifyGuideTitle">身份核验指引</h2>
                 <span class="verify-badge is-weak" id="verifyGuideBadge">—</span>
               </div>
               <div id="verifyGuideBody"></div>
             </div>
 
-            <div class="tactical-card">
-              <div class="card-h">
-                <span>我的活动报名</span>
+            <div class="ui-card">
+              <div class="ui-card-head">
+                <h2 class="ui-card-title">我的活动报名</h2>
                 <a href="../events/" style="font-size:12px;color:var(--brand-green);font-weight:700;">浏览全部活动 →</a>
               </div>
               <div id="myRegsList">
-                <p class="card-p" style="margin-bottom:0;">正在读取报名记录…</p>
+                <p class="ui-card-desc">正在读取报名记录…</p>
               </div>
             </div>
           </div>
@@ -429,8 +272,8 @@
   <div id="site-footer-mount"></div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="../assets/nav.js?v=20261229c"></script>
-  <script defer src="../assets/supabase-client.js?v=20261229c"></script>
-  <script defer src="../assets/page-account.js?v=20261229c"></script>
+  <script src="../assets/nav.js?v=20261229d"></script>
+  <script defer src="../assets/supabase-client.js?v=20261229d"></script>
+  <script defer src="../assets/page-account.js?v=20261229d"></script>
 </body>
 </html>

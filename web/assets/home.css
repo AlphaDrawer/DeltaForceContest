@@ -5,6 +5,10 @@
    - Chapter 04 supports lazy Three.js WebGL PBR spot-emboss + CSS3D fallback
    ========================================================================== */
 
+body[data-page="home"] {
+  --container-max: 1180px;
+}
+
 .home-main {
   position: relative;
   width: 100%;

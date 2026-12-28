@@ -6,14 +6,13 @@
 
   const site = window.DFS_SITE;
 
-  // Extensible catalog — only formally approved and published events belong here.
   const EVENTS_CATALOG = [
     {
       id: 'newyear-2027',
       season: 'NEW YEAR // 2027',
       title: '过三爆四，劲过新春',
-      windowLabel: '12.29 12:00 – 01.02 20:00 · 跨年元旦福利挑战（需强认证）',
-      desc: '官方审批通过跨年挑战！烽火地带最接近 342,027、全面战场 K/D 最接近 4.30、全员 UID 去重抽奖，共送出 3 张通行证（已有通行证可改领下赛季）。',
+      windowLabel: '12.29 12:00 – 01.02 20:00 · 跨年福利挑战',
+      desc: '跨年福利挑战：烽火地带最接近 342,027、全面战场 K/D 最接近 4.30、全员参与抽奖，共送出 3 张通行证。',
       href: 'newyear-2027/',
       startTime: '2026-12-29T12:00:00+08:00',
       endTime: '2027-01-02T20:00:00+08:00',
@@ -72,6 +71,8 @@
     document.getElementById('cntAll').textContent = String(cntAll);
     document.getElementById('cntLive').textContent = String(cntLive);
     document.getElementById('cntArchived').textContent = String(cntArchived);
+    const totalNote = document.getElementById('eventsTotalNote');
+    if (totalNote) totalNote.textContent = '共 ' + cntAll + ' 场活动';
 
     const visible = statuses.filter(function (x) {
       if (currentFilter === 'all') return true;
@@ -81,9 +82,9 @@
     const grid = document.getElementById('eventsGrid');
     if (!visible.length) {
       grid.innerHTML =
-        '<div class="events-empty">' +
-          '<div class="events-empty-en">NO ARCHIVED EVENTS // 暂无记录</div>' +
-          '<div class="events-empty-cn">' + (currentFilter === 'archived' ? '暂无往期归档活动' : '当前筛选条件下暂无活动') + '</div>' +
+        '<div class="ui-empty-box">' +
+          '<div class="ui-empty-en">NO EVENTS</div>' +
+          '<div class="ui-empty-cn">' + (currentFilter === 'archived' ? '暂无往期归档活动' : '当前筛选条件下暂无活动') + '</div>' +
         '</div>';
       return;
     }
@@ -105,11 +106,11 @@
               '<div class="ec-media-wm" aria-hidden="true">2027</div>' +
               '<div class="ec-media-top">' +
                 '<span class="ec-season-tag">' + site.escapeHtml(ev.season) + '</span>' +
-                '<span class="ec-auth-pill">需强认证</span>' +
+                '<span class="ui-pill is-amber">领奖需强认证</span>' +
               '</div>' +
-              '<div class="ec-ny-hero-stat">' +
-                '<div class="ec-ny-hero-k">OFFICIAL APPROVED // 3 PASSES</div>' +
-                '<div class="ec-ny-hero-v">342,027 · K/D 4.30</div>' +
+              '<div class="ec-ny-highlight">' +
+                '<div class="ec-ny-k">NEW YEAR CHALLENGE // 3 PASSES</div>' +
+                '<div class="ec-ny-v">342,027 · K/D 4.30</div>' +
               '</div>' +
             '</div>' +
             '<div class="ec-body">' +
@@ -117,16 +118,16 @@
                 '<div class="ec-window">' + site.escapeHtml(ev.windowLabel) + '</div>' +
                 '<h2 class="ec-title">' + site.escapeHtml(ev.title) + '</h2>' +
                 '<p class="ec-desc">' + site.escapeHtml(ev.desc) + '</p>' +
-                '<div class="ec-stats">' +
-                  '<div class="ec-stat"><div class="ec-stat-k">奖池总计</div><div class="ec-stat-v is-green">3 张通行证</div></div>' +
-                  '<div class="ec-stat"><div class="ec-stat-k">已报名人数</div><div class="ec-stat-v" id="nyEvRegStat">' + (nyRegCount === null ? '--' : (nyRegCount + ' 人')) + '</div></div>' +
-                  '<div class="ec-stat"><div class="ec-stat-k">准入条件</div><div class="ec-stat-v">强认证</div></div>' +
-                  '<div class="ec-stat"><div class="ec-stat-k">参与方式</div><div class="ec-stat-v">一键报名+问卷</div></div>' +
+                '<div class="ui-kpis cols-4">' +
+                  '<div class="ui-kpi"><div class="ui-kpi-k">奖池总计</div><div class="ui-kpi-v is-green">3 张通行证</div></div>' +
+                  '<div class="ui-kpi"><div class="ui-kpi-k">已报名人数</div><div class="ui-kpi-v" id="nyEvRegStat">' + (nyRegCount === null ? '--' : (nyRegCount + ' 人')) + '</div></div>' +
+                  '<div class="ui-kpi"><div class="ui-kpi-k">准入条件</div><div class="ui-kpi-v">强认证</div></div>' +
+                  '<div class="ui-kpi"><div class="ui-kpi-k">参与方式</div><div class="ui-kpi-v">报名 + 问卷</div></div>' +
                 '</div>' +
               '</div>' +
               '<div class="ec-actions">' +
                 '<span class="ec-countdown" id="nyEvCdText">' + site.escapeHtml(nyCd.label + ' · ' + nyCd.timerText) + '</span>' +
-                '<a class="ec-cta" href="' + site.escapeHtml(ev.href) + '"><span>进入活动报名页</span><span aria-hidden="true">→</span></a>' +
+                '<a class="ui-btn ui-btn-primary" href="' + site.escapeHtml(ev.href) + '">进入活动详情 →</a>' +
               '</div>' +
             '</div>' +
           '</article>'
@@ -151,11 +152,11 @@
               '<div class="ec-window">' + site.escapeHtml(ev.windowLabel) + '</div>' +
               '<h2 class="ec-title">' + site.escapeHtml(ev.title) + '</h2>' +
               '<p class="ec-desc">' + site.escapeHtml(ev.desc) + '</p>' +
-              '<div class="ec-stats">' +
-                '<div class="ec-stat"><div class="ec-stat-k">有效对局</div><div class="ec-stat-v">' + apexMatches.length + '</div></div>' +
-                '<div class="ec-stat"><div class="ec-stat-k">上榜选手</div><div class="ec-stat-v">' + playerSet.size + '</div></div>' +
-                '<div class="ec-stat"><div class="ec-stat-k">赛道</div><div class="ec-stat-v is-green">PC / 移动</div></div>' +
-                '<div class="ec-stat"><div class="ec-stat-k">最近更新</div><div class="ec-stat-v is-green">' + site.escapeHtml(apexConfig.updatedAt || '待开榜') + '</div></div>' +
+              '<div class="ui-kpis cols-4">' +
+                '<div class="ui-kpi"><div class="ui-kpi-k">有效对局</div><div class="ui-kpi-v">' + apexMatches.length + '</div></div>' +
+                '<div class="ui-kpi"><div class="ui-kpi-k">上榜选手</div><div class="ui-kpi-v">' + playerSet.size + '</div></div>' +
+                '<div class="ui-kpi"><div class="ui-kpi-k">赛道</div><div class="ui-kpi-v is-green">PC / 移动</div></div>' +
+                '<div class="ui-kpi"><div class="ui-kpi-k">最近更新</div><div class="ui-kpi-v is-green">' + site.escapeHtml(apexConfig.updatedAt || '待开榜') + '</div></div>' +
               '</div>' +
               '<div class="ec-leaders">' +
                 formatLeaderLine('PC 榜首', '', pcBoard) +
@@ -164,7 +165,7 @@
             '</div>' +
             '<div class="ec-actions">' +
               '<span class="ec-countdown" id="evCdText">' + site.escapeHtml(cd.label + ' · ' + cd.timerText) + '</span>' +
-              '<a class="ec-cta" href="' + site.escapeHtml(ev.href) + '"><span>进入赛事专题页</span><span aria-hidden="true">→</span></a>' +
+              '<a class="ui-btn ui-btn-primary" href="' + site.escapeHtml(ev.href) + '">进入赛事详情 →</a>' +
             '</div>' +
           '</div>' +
         '</article>'
@@ -172,10 +173,10 @@
     }).join('');
   }
 
-  document.querySelectorAll('.filter-tab').forEach(function (tab) {
+  document.querySelectorAll('.ui-tab[data-filter]').forEach(function (tab) {
     tab.addEventListener('click', function () {
       currentFilter = tab.dataset.filter;
-      document.querySelectorAll('.filter-tab').forEach(function (t) {
+      document.querySelectorAll('.ui-tab[data-filter]').forEach(function (t) {
         t.classList.toggle('is-active', t === tab);
       });
       renderEvents();

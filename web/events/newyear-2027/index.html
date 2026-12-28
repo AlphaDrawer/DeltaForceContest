@@ -6,474 +6,241 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://himeqcmsnltmrhgvairp.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self';" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <title>过三爆四，劲过新春 · 香港大学打洲社 | Delta Force Society, HKU</title>
-  <link rel="stylesheet" href="../../assets/common.css?v=20261229c" />
+  <link rel="stylesheet" href="../../assets/common.css?v=20261229d" />
   <style>
-    .ny-hero {
-      position: relative;
-      background:
-        radial-gradient(circle at 82% 24%, rgba(251, 151, 1, 0.24), transparent 44%),
-        linear-gradient(150deg, #101714 0%, #15261E 62%, #0E1310 100%);
-      border-bottom: 2px solid var(--brand-green);
-      padding: 40px 0 36px;
-      overflow: hidden;
-    }
-    .ny-hero-wm {
-      position: absolute;
-      right: -12px;
-      top: 50%;
-      transform: translateY(-50%);
-      font-family: var(--font-display-italic);
-      font-size: clamp(120px, 22vw, 270px);
-      line-height: 0.84;
-      color: rgba(4, 255, 138, 0.055);
-      pointer-events: none;
-      user-select: none;
-      white-space: nowrap;
-    }
-    .ny-hero-inner {
-      position: relative;
-      z-index: 2;
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 24px;
-      align-items: center;
-    }
-    @media (min-width: 900px) {
-      .ny-hero-inner {
-        grid-template-columns: 1.15fr 0.85fr;
-        gap: 36px;
-      }
-    }
-    .ny-badges {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 14px;
-    }
-    .ny-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 4px 10px;
-      font-size: 11.5px;
-      font-weight: 900;
-      letter-spacing: 0.4px;
-    }
-    .ny-pill.is-approved { background: var(--brand-green); color: var(--charcoal); }
-    .ny-pill.is-strong-req {
-      background: rgba(251, 151, 1, 0.16);
-      border: 1px solid rgba(251, 151, 1, 0.72);
-      color: #ffd38a;
-    }
-    .ny-pill.is-window {
-      background: rgba(24, 24, 24, 0.85);
-      border: 1px solid rgba(4, 255, 138, 0.36);
-      color: var(--brand-green);
-      font-family: var(--font-tech-med), var(--font-body);
-    }
-    .ny-title {
-      font-size: clamp(32px, 5.4vw, 52px);
-      font-weight: 900;
-      line-height: 1.08;
-      color: var(--white);
-      margin-bottom: 10px;
-    }
-    .ny-sub {
-      font-size: 15px;
-      color: rgba(215, 208, 202, 0.86);
-      line-height: 1.65;
-      max-width: 600px;
-    }
-
-    .ny-cd-box {
-      background: rgba(13, 15, 14, 0.9);
-      border: 1px solid rgba(4, 255, 138, 0.34);
-      border-left: 5px solid var(--alert-orange);
-      padding: 18px 20px;
-    }
-    .ny-cd-label { font-size: 12px; color: var(--warm-gray); font-weight: 700; margin-bottom: 4px; }
-    .ny-cd-timer {
-      font-family: var(--font-tech), monospace;
-      font-size: clamp(24px, 4vw, 34px);
-      color: var(--brand-green);
-      line-height: 1.1;
-      letter-spacing: 1px;
-      margin-bottom: 12px;
-    }
-    .ny-stat-row {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-      padding-top: 12px;
-      border-top: 1px dashed rgba(215, 208, 202, 0.2);
-    }
-    .ny-stat-k { font-size: 11px; color: rgba(215, 208, 202, 0.7); }
-    .ny-stat-v { font-family: var(--font-tech); font-size: 20px; color: var(--white); }
-    .ny-stat-v.is-green { color: var(--brand-green); }
-
-    .ny-main { padding: 32px 0 68px; }
-    .ny-section { margin-bottom: 36px; }
-
-    /* Dual Entry Action Panel */
-    .entry-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 16px;
-    }
-    @media (min-width: 820px) {
-      .entry-grid { grid-template-columns: 1fr 1fr; }
-    }
-    .dual-card {
-      position: relative;
+    .ny-step-card {
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       gap: 14px;
-      background: rgba(23, 30, 26, 0.96);
-      border: 1px solid rgba(4, 255, 138, 0.34);
-      padding: 22px;
     }
-    .dual-card.is-step2 {
-      border-color: rgba(251, 151, 1, 0.48);
-    }
-    .dual-kicker {
-      font-family: var(--font-tech-med);
-      font-size: 10.5px;
-      letter-spacing: 1.2px;
-      color: var(--brand-green);
-      margin-bottom: 6px;
-    }
-    .dual-card.is-step2 .dual-kicker { color: var(--alert-orange); }
-    .dual-title { font-size: 21px; font-weight: 900; color: var(--white); margin-bottom: 8px; }
-    .dual-desc { font-size: 13.5px; color: rgba(215, 208, 202, 0.84); line-height: 1.65; }
-    .dual-callout {
-      padding: 10px 12px;
-      background: rgba(14, 19, 16, 0.84);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      border-left: 3px solid var(--alert-orange);
-      font-size: 12.5px;
-      line-height: 1.6;
-      color: rgba(255, 232, 194, 0.92);
-    }
-    .dual-callout.is-ok {
-      border-left-color: var(--brand-green);
-      color: var(--brand-green-light);
-    }
-    .dual-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      align-items: center;
-    }
-
-    /* Prize Pool */
-    .prize-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 14px;
-    }
-    @media (min-width: 780px) {
-      .prize-grid { grid-template-columns: repeat(3, 1fr); }
-    }
-    .prize-card {
-      background: var(--panel-card);
-      border: 1px solid rgba(4, 255, 138, 0.24);
-      border-top: 3px solid var(--brand-green);
-      padding: 18px;
+    .ny-prize-card {
       display: flex;
       flex-direction: column;
       gap: 8px;
     }
-    .prize-card:nth-child(2) { border-top-color: var(--electric-blue); }
-    .prize-card:nth-child(3) { border-top-color: var(--alert-orange); }
-    .prize-tag {
-      font-family: var(--font-tech-med);
-      font-size: 10.5px;
-      letter-spacing: 0.8px;
-      color: var(--brand-green);
-    }
-    .prize-card:nth-child(2) .prize-tag { color: #8c90ff; }
-    .prize-card:nth-child(3) .prize-tag { color: var(--alert-orange); }
-    .prize-target {
+    .ny-prize-target {
       font-family: var(--font-tech), var(--font-body);
       font-size: 30px;
       line-height: 1.05;
       color: var(--white);
     }
-    .prize-name { font-size: 15px; font-weight: 900; color: var(--gold); }
-    .prize-desc { font-size: 13px; color: rgba(215, 208, 202, 0.82); line-height: 1.6; }
-    .prize-note {
-      margin-top: 12px;
-      padding: 11px 14px;
-      background: rgba(251, 151, 1, 0.1);
-      border: 1px solid rgba(251, 151, 1, 0.42);
-      font-size: 13px;
-      color: #ffe3b0;
-      line-height: 1.55;
+    .ny-prize-name {
+      font-size: 15px;
+      font-weight: 900;
+      color: var(--gold);
     }
-
-    /* Desensitized Leaderboard */
-    .board-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 16px;
-    }
-    @media (min-width: 820px) {
-      .board-grid { grid-template-columns: 1fr 1fr; }
-    }
-    .board-card {
-      background: rgba(15, 21, 18, 0.92);
-      border: 1px solid rgba(4, 255, 138, 0.24);
-      padding: 18px;
-    }
-    .board-head {
+    .ny-board-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
       padding-bottom: 10px;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
       border-bottom: 1px solid rgba(4, 255, 138, 0.2);
     }
-    .board-title { font-size: 16px; font-weight: 900; }
-    .board-target { font-family: var(--font-tech-med); font-size: 11px; color: var(--brand-green); }
-    .board-row {
+    .ny-board-title { font-size: 16px; font-weight: 900; }
+    .ny-board-target { font-family: var(--font-tech-med); font-size: 11px; color: var(--brand-green); }
+    .ny-board-row {
       display: grid;
       grid-template-columns: 36px 1fr auto;
       gap: 10px;
       align-items: center;
-      padding: 10px 8px;
+      padding: 10px 6px;
       border-bottom: 1px dashed rgba(255, 255, 255, 0.08);
       font-size: 13px;
     }
-    .board-row:last-child { border-bottom: none; }
-    .board-rank { font-family: var(--font-display-italic); font-size: 24px; color: var(--gold); }
-    .board-val { font-family: var(--font-tech); font-size: 14px; color: var(--brand-green); text-align: right; }
-    .board-empty { padding: 24px 8px; text-align: center; font-size: 13px; color: rgba(215, 208, 202, 0.65); }
-
-    /* Rules Grid */
-    .rules-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 14px;
-    }
-    @media (min-width: 820px) {
-      .rules-grid { grid-template-columns: 1fr 1fr; }
-    }
-    .rule-card {
-      background: var(--panel-card);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      border-left: 3px solid var(--brand-green);
-      padding: 18px;
-    }
-    .rule-card.is-warn { border-left-color: var(--alert-orange); }
-    .rule-card h3 { font-size: 15.5px; font-weight: 900; color: var(--white); margin-bottom: 8px; }
-    .rule-card ul {
-      padding-left: 18px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      font-size: 13px;
-      color: rgba(215, 208, 202, 0.84);
-      line-height: 1.6;
-    }
-    .is-hidden { display: none !important; }
+    .ny-board-row:last-child { border-bottom: none; }
+    .ny-board-rank { font-family: var(--font-display-italic); font-size: 24px; color: var(--gold); }
+    .ny-board-val { font-family: var(--font-tech); font-size: 14px; color: var(--brand-green); text-align: right; }
+    .ny-board-empty { padding: 24px 8px; text-align: center; font-size: 13px; color: rgba(215, 208, 202, 0.65); }
+    .ny-board-note { font-size: 12px; color: rgba(215, 208, 202, 0.62); margin-top: 10px; }
+    .ny-cd-kpis { margin-top: 14px; }
+    .ny-prize-note { margin-top: 14px; }
   </style>
 </head>
 <body data-base="../../" data-page="events">
   <div id="site-nav-mount"></div>
 
-  <section class="ny-hero">
-    <div class="ny-hero-wm" aria-hidden="true">2027</div>
-    <div class="container ny-hero-inner">
+  <!-- [1] Hero -->
+  <header class="page-hero is-event">
+    <div class="page-hero-wm" aria-hidden="true">2027</div>
+    <div class="container page-hero-inner has-aside">
       <div>
-        <div class="ny-badges">
-          <span class="ny-pill is-approved">官方审批通过</span>
-          <span class="ny-pill is-strong-req">领奖需强认证</span>
-          <span class="ny-pill is-window">12.29 12:00 – 01.02 20:00</span>
+        <div class="page-hero-top">
+          <a class="page-back-link" href="../">← 活动中心</a>
+          <span class="page-kicker"><span class="page-kicker-sq" aria-hidden="true"></span>NEW YEAR // 2027</span>
         </div>
-        <h1 class="ny-title">过三爆四，劲过新春</h1>
-        <p class="ny-sub">
-          2027 跨年元旦福利挑战——不拼纯肝、不拼战备，拼一手精准控分与新年欧气！共送出 <strong>3 张《三角洲行动》通行证</strong>，完成官网一键报名后即可独立提交战绩截图。
+        <h1 class="page-hero-title">过三爆四，劲过新春</h1>
+        <p class="page-hero-sub">
+          2027 跨年福利挑战，比拼精准控分与新年运气。共送出 <strong>3 张《三角洲行动》通行证</strong>，完成报名后即可上传本局结算截图。
         </p>
+        <div class="page-hero-tags">
+          <span class="ui-pill is-amber">领奖需强认证</span>
+          <span class="ui-pill is-dark">12.29 12:00 – 01.02 20:00</span>
+        </div>
       </div>
 
-      <div class="ny-cd-box">
-        <div class="ny-cd-label" id="nyCdLabel">距离活动开始还有</div>
-        <div class="ny-cd-timer" id="nyCdTimer">--天 --:--:--</div>
-        <div class="ny-stat-row">
-          <div>
-            <div class="ny-stat-k">官网已报名人数（脱敏统计）</div>
-            <div class="ny-stat-v is-green" id="nyRegCount">--</div>
-          </div>
-          <div>
-            <div class="ny-stat-k">奖池总计</div>
-            <div class="ny-stat-v">3 张通行证</div>
+      <div class="page-hero-aside">
+        <div class="ui-countdown-box">
+          <div class="ui-cd-label"><span class="ui-cd-dot" aria-hidden="true"></span><span id="nyCdLabel">距离活动开始还有</span></div>
+          <div class="ui-cd-timer" id="nyCdTimer">--天 --:--:--</div>
+          <div class="ui-kpis ny-cd-kpis">
+            <div class="ui-kpi">
+              <div class="ui-kpi-k">已报名人数</div>
+              <div class="ui-kpi-v is-green" id="nyRegCount">--</div>
+            </div>
+            <div class="ui-kpi">
+              <div class="ui-kpi-k">奖池总计</div>
+              <div class="ui-kpi-v">3 张通行证</div>
+            </div>
           </div>
         </div>
       </div>
     </div>
-  </section>
+  </header>
 
-  <main class="ny-main tactical-grid-bg">
+  <main class="page-main tactical-grid-bg">
     <div class="container">
 
-      <!-- Section 1: Decoupled Dual-Entry Action Panel -->
-      <section class="ny-section">
+      <!-- [2] Participation Entries -->
+      <section class="page-section">
         <div class="section-head">
           <span class="sl-box">参与入口</span>
-          <span class="sl-en">TWO-STEP FLOW</span>
+          <span class="sl-en">PARTICIPATION</span>
           <span class="sl-line"></span>
           <span class="sl-sq"></span>
         </div>
 
-        <div class="entry-grid">
-          <!-- Step 1: One-click Registration (Supabase) -->
-          <div class="dual-card">
+        <div class="ui-grid-2">
+          <div class="ui-card is-accent ny-step-card">
             <div>
-              <div class="dual-kicker">STEP 01 // ONE-CLICK REGISTER</div>
-              <h2 class="dual-title">一键报名</h2>
-              <p class="dual-desc">
-                登录社团账号并绑定游戏数字 UID 后，点击下方按钮即可写入报名名单（Zero-PII，官网仅记录账号标识与报名状态）。
-              </p>
+              <div class="ui-card-kicker">STEP 01 // REGISTER</div>
+              <h2 class="ui-card-title">一键报名</h2>
+              <p class="ui-card-desc">登录社团账号并绑定游戏数字 UID 后，点击下方按钮即可完成活动报名。</p>
             </div>
 
-            <div class="dual-callout" id="regStatusCallout">
-              正在检查登录状态与强认证资格…
-            </div>
+            <div class="ui-notice" id="regStatusCallout">正在检查登录状态…</div>
 
-            <div class="dual-actions">
-              <button class="tactical-btn-primary" id="btnRegister" type="button" disabled>一键报名</button>
-              <button class="tactical-btn-danger is-hidden" id="btnCancelReg" type="button">取消报名</button>
-              <a class="tactical-btn-ghost is-hidden" id="btnGoLogin" href="../../account/?next=events/newyear-2027/">登录 / 绑定账号 →</a>
-              <button class="tactical-copy-chip is-hidden" id="btnCopyWechat" type="button">复制管理员微信：ThesniperX</button>
+            <div class="ui-actions">
+              <button class="ui-btn ui-btn-primary" id="btnRegister" type="button" disabled>一键报名</button>
+              <button class="ui-btn ui-btn-danger is-hidden" id="btnCancelReg" type="button">取消报名</button>
+              <a class="ui-btn ui-btn-ghost is-hidden" id="btnGoLogin" href="../../account/?next=events/newyear-2027/">登录 / 绑定账号 →</a>
+              <button class="ui-copy-chip is-hidden" id="btnCopyWechat" type="button">复制管理员微信：ThesniperX</button>
             </div>
           </div>
 
-          <!-- Step 2: Independent Score Submission (Tencent Questionnaire) -->
-          <div class="dual-card is-step2">
+          <div class="ui-card ny-step-card">
             <div>
-              <div class="dual-kicker">STEP 02 // SUBMIT PROOF (EXTERNAL)</div>
-              <h2 class="dual-title">提交成绩（腾讯问卷）</h2>
-              <p class="dual-desc">
-                战绩截图独立托管在腾讯问卷，不占用自建云空间。支持活动期内多次提交刷新个人最优成绩，但幸运抽奖按 UID 严格去重一人一签。
-              </p>
+              <div class="ui-card-kicker">STEP 02 // SUBMIT SCORE</div>
+              <h2 class="ui-card-title">提交成绩（腾讯问卷）</h2>
+              <p class="ui-card-desc">通过腾讯问卷上传本局结算截图。可多次提交刷新个人最好成绩，抽奖按 UID 计一次。</p>
             </div>
 
-            <div class="dual-callout">
-              <strong>防伪硬性要求：</strong>截图必须完整未裁切，<strong>清晰露出游戏昵称（与底部 <code>CN UID</code>）且与官网绑定账号一致</strong>；问卷已开启微信登录并限制填写次数防灌水。
+            <div class="ui-notice is-warn">
+              请上传完整未裁切的结算截图，确保游戏昵称与绑定账号一致。
             </div>
 
-            <div class="dual-actions">
-              <a class="tactical-btn-primary is-hidden" id="btnScoreSubmit" href="#" target="_blank" rel="noopener noreferrer">前往腾讯问卷提交成绩 →</a>
-              <button class="tactical-btn-ghost" id="btnScorePending" type="button" disabled>提交成绩问卷即将开启（12.29 12:00）</button>
+            <div class="ui-actions">
+              <a class="ui-btn ui-btn-primary is-hidden" id="btnScoreSubmit" href="#" target="_blank" rel="noopener noreferrer">前往腾讯问卷提交成绩 →</a>
+              <button class="ui-btn ui-btn-ghost" id="btnScorePending" type="button" disabled>提交问卷将于 12.29 12:00 开启</button>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- Section 2: 3-Pass Prize Pool -->
-      <section class="ny-section">
+      <!-- [3] Prize Pool & Live Leaderboard -->
+      <section class="page-section">
         <div class="section-head">
-          <span class="sl-box">奖池设置</span>
-          <span class="sl-en">PRIZE POOL // 156 RMB</span>
+          <span class="sl-box">奖池与擂主榜</span>
+          <span class="sl-en">PRIZES &amp; LEADERBOARD</span>
           <span class="sl-line"></span>
           <span class="sl-sq"></span>
         </div>
 
-        <div class="prize-grid">
-          <article class="prize-card">
-            <span class="prize-tag">TRACK 01 // 烽火地带</span>
-            <div class="prize-target">342,027</div>
-            <div class="prize-name">烽火地带通行证 ×1</div>
-            <p class="prize-desc">活动期内正常<strong>成功撤离</strong>，个人单局结算页「带出物资总价值」最接近 <strong>342,027</strong> 哈夫币（「过三爆四 2027」）者胜出。</p>
+        <div class="ui-grid-3" style="margin-bottom:20px;">
+          <article class="ui-card is-accent ny-prize-card">
+            <span class="ui-card-kicker">TRACK 01 // 烽火地带</span>
+            <div class="ny-prize-target">342,027</div>
+            <div class="ny-prize-name">烽火地带通行证 ×1</div>
+            <p class="ui-card-desc">活动期内正常<strong>成功撤离</strong>，单局结算页「带出物资总价值」最接近 <strong>342,027</strong> 哈夫币者胜出。</p>
           </article>
-          <article class="prize-card">
-            <span class="prize-tag">TRACK 02 // 全面战场</span>
-            <div class="prize-target">K/D 4.30</div>
-            <div class="prize-name">全面战场通行证 ×1</div>
-            <p class="prize-desc">活动期内单局<strong>正常完赛</strong>，结算页或官方小程序 K/D 最接近 <strong>4.30</strong>（港大满绩）者胜出；同差值取单局击杀数最高者。</p>
+          <article class="ui-card is-accent ny-prize-card">
+            <span class="ui-card-kicker">TRACK 02 // 全面战场</span>
+            <div class="ny-prize-target">K/D 4.30</div>
+            <div class="ny-prize-name">全面战场通行证 ×1</div>
+            <p class="ui-card-desc">活动期内单局<strong>正常完赛</strong>，结算页或小程序 K/D 最接近 <strong>4.30</strong> 者胜出；同差值取单局击杀数最高者。</p>
           </article>
-          <article class="prize-card">
-            <span class="prize-tag">TRACK 03 // 幸运抽奖</span>
-            <div class="prize-target">UID 去重</div>
-            <div class="prize-name">通行证 ×1</div>
-            <p class="prize-desc">任一赛道成功提交 <strong>≥1 份有效截图</strong>的社员自动入池（按 UID 一人一签），赛后使用微信抽奖小程序公开抽取 1 位幸运儿。</p>
+          <article class="ui-card is-accent ny-prize-card">
+            <span class="ui-card-kicker">TRACK 03 // 幸运抽奖</span>
+            <div class="ny-prize-target">UID 去重</div>
+            <div class="ny-prize-name">通行证 ×1</div>
+            <p class="ui-card-desc">任一赛道成功提交 <strong>≥1 份有效截图</strong>的社员自动入池（按 UID 一人一签），赛后公开抽取 1 位幸运儿。</p>
           </article>
         </div>
 
-        <div class="prize-note">
-          <strong>已有通行证说明：</strong>若获奖社员本赛季已拥有对应模式通行证，可选择调整为<strong>领取下赛季奖励</strong>。默认执行单人奖项上限（每人最多领 1 张通行证；若总有效参与人数 ≤3 人则取消限制）。
-        </div>
-      </section>
-
-      <!-- Section 3: Desensitized Live Leaderboard -->
-      <section class="ny-section">
-        <div class="section-head">
-          <span class="sl-box">实时擂主榜</span>
-          <span class="sl-en">DESENSITIZED BOARD</span>
-          <span class="sl-line"></span>
-          <span class="sl-sq"></span>
+        <div class="ui-notice is-warn ny-prize-note" style="margin-bottom:20px;">
+          <strong>已有通行证说明：</strong>若获奖社员本赛季已拥有对应模式通行证，可选择调整为<strong>领取下赛季奖励</strong>。每人最多获 1 张通行证（若有效参与总人数 ≤3 人则取消上限）。
         </div>
 
-        <div class="board-grid">
-          <div class="board-card">
-            <div class="board-head">
-              <span class="board-title">烽火地带 · 精准撤离</span>
-              <span class="board-target">TARGET 342,027</span>
+        <div class="ui-grid-2">
+          <div class="ui-card is-subtle">
+            <div class="ny-board-head">
+              <span class="ny-board-title">烽火地带 · 精准撤离</span>
+              <span class="ny-board-target">TARGET 342,027</span>
             </div>
-            <div id="boardHazard"><div class="board-empty">暂未开榜（仅展示核验后的游戏昵称、带出数值与时间）</div></div>
+            <div id="boardHazard"><div class="ny-board-empty">暂未开榜</div></div>
           </div>
 
-          <div class="board-card">
-            <div class="board-head">
-              <span class="board-title">全面战场 · 满绩挑战</span>
-              <span class="board-target">TARGET K/D 4.30</span>
+          <div class="ui-card is-subtle">
+            <div class="ny-board-head">
+              <span class="ny-board-title">全面战场 · 满绩挑战</span>
+              <span class="ny-board-target">TARGET K/D 4.30</span>
             </div>
-            <div id="boardWarfare"><div class="board-empty">暂未开榜（仅展示核验后的游戏昵称、K/D 与时间）</div></div>
+            <div id="boardWarfare"><div class="ny-board-empty">暂未开榜</div></div>
           </div>
         </div>
-        <p style="font-size:12px;color:rgba(215,208,202,0.62);margin-top:10px;" id="boardUpdatedNote">榜单由管理员核验后同步更新 · 不公开邮箱、真名、QQ 或完整数字 UID。</p>
+        <p class="ny-board-note" id="boardUpdatedNote">榜单由管理员核验后更新，仅展示游戏昵称、成绩与对局时间。</p>
       </section>
 
-      <!-- Section 4: Rules & Anti-Bypass -->
-      <section class="ny-section" style="margin-bottom:0;">
+      <!-- [4] Rules -->
+      <section class="page-section">
         <div class="section-head">
-          <span class="sl-box">细则与防绕过</span>
+          <span class="sl-box">活动规则</span>
           <span class="sl-en">RULES &amp; FAIR PLAY</span>
           <span class="sl-line"></span>
           <span class="sl-sq"></span>
         </div>
 
-        <div class="rules-grid">
-          <article class="rule-card">
-            <h3>资格与强认证要求</h3>
-            <ul>
-              <li>须完成官网账号注册并绑定唯一游戏数字 UID（绑定后锁定不可自行更换）。</li>
-              <li>因本活动为官方支持活动，领奖须具备<strong>「强认证 ✓」</strong>：加管理员微信 <strong>ThesniperX</strong> 一次性人工核验 HKU 学生证（照片不上传网页云端，一次通过永久生效）。</li>
-              <li>首次参加官方有奖活动前填写 1 次「一次性建档表（腾讯问卷）」，用于官方结案核验。</li>
+        <div class="ui-grid-2">
+          <article class="ui-card is-subtle">
+            <h3 class="ui-card-title">资格与强认证</h3>
+            <ul class="ui-list">
+              <li>须登录社团账号并绑定唯一游戏数字 UID（绑定后锁定，如需更正联系管理员）。</li>
+              <li>领奖须具备<strong>「强认证 ✓」</strong>：加管理员微信 <strong>ThesniperX</strong> 完成一次 HKU 学生证人工核验，后续活动无需重复核验。</li>
+              <li>首次参加官方支持的有奖活动前，按提示填写 1 次建档表（用于活动结案核验）。</li>
             </ul>
           </article>
-          <article class="rule-card">
-            <h3>双赛道同分裁定与窗口</h3>
-            <ul>
-              <li>对局结束时间与提交时间均须落在 <strong>2026-12-29 12:00 — 2027-01-02 20:00</strong>。</li>
+          <article class="ui-card is-subtle">
+            <h3 class="ui-card-title">时间窗口与同分裁定</h3>
+            <ul class="ui-list">
+              <li>对局结束时间与提交时间均须在 <strong>2026-12-29 12:00 — 2027-01-02 20:00</strong> 内。</li>
               <li>烽火地带：同差值优先取<strong>带出物资价值较高者</strong>，仍相同取首次有效提交较早者。</li>
-              <li>全面战场：保留两位小数比较 <code>|K/D - 4.30|</code>；同差值取<strong>单局击杀数最高者</strong>，仍相同取提交较早者。0 阵亡局若页面无数值则按 <code>K / 1</code> 计算。</li>
+              <li>全面战场：保留两位小数比较 <code class="ui-code">|K/D - 4.30|</code>；同差值取<strong>单局击杀数最高者</strong>，仍相同取提交较早者（0 阵亡局若无显示按 <code class="ui-code">K / 1</code> 计算）。</li>
             </ul>
           </article>
-          <article class="rule-card is-warn">
-            <h3>禁止操纵与防作弊红线</h3>
-            <ul>
-              <li>严禁卡秒匹配撞车、跨队互丢物资凑数、自杀直撤刷数值；严禁使用生涯/赛季累计 K/D、中途秒退或极短挂机局。</li>
-              <li>严禁 P 图修图、盗用他人截图、拿窗口外旧图充数、借号代打或一人多号刷抽奖池。</li>
+          <article class="ui-card is-subtle">
+            <h3 class="ui-card-title">公平竞赛说明</h3>
+            <ul class="ui-list">
+              <li>禁止卡秒撞车、跨队互丢物资凑数或自杀直撤刷数值；不可使用生涯/赛季累计 K/D、中途秒退或挂机局。</li>
+              <li>禁止 P 图修图、盗用他人截图、提交窗口外旧图、借号代打或一人多号重复参与抽奖。</li>
             </ul>
           </article>
-          <article class="rule-card is-warn">
-            <h3>争议 3 秒录屏复核与公开抽奖</h3>
-            <ul>
+          <article class="ui-card is-subtle">
+            <h3 class="ui-card-title">复核与开奖公示</h3>
+            <ul class="ui-list">
               <li>若管理员对截图真实性或归属存疑，须在 <strong>24 小时内</strong> 提供 ≥3 秒手机录屏（从游戏/小程序主页点进该条历史战绩并露出 UID），拒不配合判无效。</li>
-              <li>抽奖池严格按 UID 去重导出，微信抽奖小程序公开截图留存奖励内容、人数、时间与名单。</li>
+              <li>抽奖池按 UID 去重后通过微信抽奖小程序公开抽取，并保留奖励内容、人数、时间与结果截图。</li>
             </ul>
           </article>
         </div>
@@ -485,8 +252,8 @@
   <div id="site-footer-mount"></div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="../../assets/nav.js?v=20261229c"></script>
-  <script defer src="../../assets/supabase-client.js?v=20261229c"></script>
-  <script defer src="../../assets/page-newyear-2027.js?v=20261229c"></script>
+  <script src="../../assets/nav.js?v=20261229d"></script>
+  <script defer src="../../assets/supabase-client.js?v=20261229d"></script>
+  <script defer src="../../assets/page-newyear-2027.js?v=20261229d"></script>
 </body>
 </html>
