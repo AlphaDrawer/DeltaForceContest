@@ -3,8 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://himeqcmsnltmrhgvairp.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self';" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
   <title>纵横巅峰赛 · 香港大学打洲社 | Delta Force Society, HKU</title>
-  <link rel="stylesheet" href="../../assets/common.css?v=20261226b" />
+  <link rel="stylesheet" href="../../assets/common.css?v=20261229b" />
   <style>
     /* ================= 管理员隐藏栏 (?admin=1) ================= */
     .admin-bar {
@@ -859,8 +861,8 @@
     <div class="admin-bar-inner">
       <span class="admin-label">ADMIN MODE // 群播报与预览工具</span>
       <div class="admin-actions">
-        <button class="admin-btn" type="button" onclick="copyBroadcast()">一键复制今日群播报</button>
-        <button class="admin-btn secondary" type="button" onclick="toggleDemoMode()">切换 Demo 预览数据</button>
+        <button class="admin-btn" type="button" id="btnCopyBroadcast">一键复制今日群播报</button>
+        <button class="admin-btn secondary" type="button" id="btnToggleDemo">切换 Demo 预览数据</button>
       </div>
     </div>
   </div>
@@ -896,7 +898,7 @@
       </div>
 
       <div class="hero-cta-row">
-        <button class="btn btn-primary rv-cta1" type="button" onclick="openConfigLink('scoreSubmit', '成绩提交表将在开赛后群内公布，暂可前往活动群查看')">提交战绩</button>
+        <button class="btn btn-primary rv-cta1" type="button" id="btnHeroScoreSubmit">提交战绩</button>
         <a class="btn btn-blue rv-cta2" href="#entries">报名参赛 / 查看赛规</a>
       </div>
 
@@ -928,10 +930,10 @@
 
       <!-- 赛道 Tab 切换 -->
       <div class="track-tabs rv-tabs">
-        <button class="track-tab active" type="button" id="tabPC" onclick="switchTrack('PC')">
+        <button class="track-tab active" type="button" id="tabPC">
           PC 端榜单 <span class="track-count" id="countPC">0</span>
         </button>
-        <button class="track-tab" type="button" id="tabMOBILE" onclick="switchTrack('MOBILE')">
+        <button class="track-tab" type="button" id="tabMOBILE">
           移动端榜单 <span class="track-count" id="countMOBILE">0</span>
         </button>
       </div>
@@ -965,7 +967,7 @@
       </div>
 
       <div class="entry-grid">
-        <div class="entry-card" role="button" tabindex="0" onclick="openConfigLink('hkuSignup', '请前往活动群置顶公告获取《HKU 同学报名表》链接')" onkeydown="if(event.key==='Enter'||event.key===' ')openConfigLink('hkuSignup', '请前往活动群置顶公告获取《HKU 同学报名表》链接')">
+        <div class="entry-card" role="button" tabindex="0" data-config-link="hkuSignup" data-fallback-msg="请前往活动群置顶公告获取《HKU 同学报名表》链接">
           <div>
             <div class="entry-title">HKU 同学报名表</div>
             <div class="entry-sub">港大在读同学登记及外校固排备案</div>
@@ -973,7 +975,7 @@
           <span class="entry-arrow">GO</span>
         </div>
 
-        <div class="entry-card" role="button" tabindex="0" onclick="openConfigLink('externalSignup', '请前往活动群置顶公告获取《外校固排报名表》链接')" onkeydown="if(event.key==='Enter'||event.key===' ')openConfigLink('externalSignup', '请前往活动群置顶公告获取《外校固排报名表》链接')">
+        <div class="entry-card" role="button" tabindex="0" data-config-link="externalSignup" data-fallback-msg="请前往活动群置顶公告获取《外校固排报名表》链接">
           <div>
             <div class="entry-title">外校固排报名表</div>
             <div class="entry-sub">HKU 同学的固定外校队友登记入口</div>
@@ -981,7 +983,7 @@
           <span class="entry-arrow">GO</span>
         </div>
 
-        <a class="entry-card is-blue" id="rulesPdfLink" href="../../assets/rules.pdf" target="_blank" rel="noopener">
+        <a class="entry-card is-blue" id="rulesPdfLink" href="../../assets/rules.pdf" target="_blank" rel="noopener noreferrer">
           <div>
             <div class="entry-title">阅读完整选手赛规</div>
             <div class="entry-sub">A4 正式版 PDF · 点开即看</div>
@@ -996,241 +998,8 @@
   <div id="site-footer-mount"></div>
   <div class="toast" id="toast"></div>
 
-  <script src="../../assets/nav.js?v=20261226b"></script>
-  <script defer src="../../assets/supabase-client.js?v=20261226b"></script>
-  <script>
-    const site = window.DFS_SITE;
-    const FALLBACK_CONFIG = site.FALLBACK_CONFIG;
-
-    const DEMO_MATCHES = [
-      { platform: "PC", time: "12-18 21:15", score: 24800000, rank: 1, tier: "巅峰绝密", kills: 9, loot: 14300000, solo: false, classified: true, players: ["港大阿哲", "外校小黑", "HKU_Kite"] },
-      { platform: "PC", time: "12-19 20:40", score: 21500000, rank: 1, tier: "巅峰机密", kills: 11, loot: 11000000, solo: false, classified: false, players: ["HKU_Nova", "港大阿哲"] },
-      { platform: "PC", time: "12-20 15:10", score: 18600000, rank: 2, tier: "巅峰绝密", kills: 4, loot: 14900000, solo: true, classified: true, players: ["孤狼陈"] },
-      { platform: "PC", time: "12-20 22:05", score: 15200000, rank: 4, tier: "巅峰机密", kills: 5, loot: 11700000, solo: false, classified: false, players: ["StarrHall鼠王", "Engi老六"] },
-      { platform: "MOBILE", time: "12-18 23:10", score: 19400000, rank: 1, tier: "巅峰机密", kills: 8, loot: 12400000, solo: false, classified: false, players: ["MobileKing", "港大糖糖"] },
-      { platform: "MOBILE", time: "12-19 19:30", score: 16800000, rank: 2, tier: "巅峰绝密", kills: 5, loot: 13800000, solo: true, classified: true, players: ["掌上威龙"] },
-      { platform: "MOBILE", time: "12-20 21:00", score: 12900000, rank: 4, tier: "巅峰机密", kills: 3, loot: 11400000, solo: false, classified: false, players: ["薄扶林摸金校尉"] }
-    ];
-
-    const params = new URLSearchParams(location.search);
-    const state = {
-      config: FALLBACK_CONFIG,
-      matches: [],
-      track: 'PC',
-      isDemo: params.get('demo') === '1',
-      isAdmin: params.get('admin') === '1'
-    };
-
-    if (state.isAdmin) document.body.classList.add('is-admin');
-
-    const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (!reducedMotion) {
-      requestAnimationFrame(() => document.body.classList.add('hero-ready'));
-    }
-
-    function showToast(msg) {
-      const el = document.getElementById('toast');
-      el.textContent = msg;
-      el.classList.add('show');
-      clearTimeout(window.__toastTimer);
-      window.__toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
-    }
-
-    function openConfigLink(key, fallbackMsg) {
-      const rawUrl = state.config.links && state.config.links[key];
-      const url = rawUrl ? site.resolvePath(rawUrl) : '';
-      if (url) {
-        window.open(url, '_blank', 'noopener');
-      } else {
-        showToast(fallbackMsg);
-      }
-    }
-
-    function toggleDemoMode() {
-      state.isDemo = !state.isDemo;
-      renderAll();
-      showToast(state.isDemo ? '已切换至 Demo 模拟数据预览' : '已切回真实数据');
-    }
-
-    function getActiveMatches() {
-      return state.isDemo ? DEMO_MATCHES : state.matches;
-    }
-
-    function switchTrack(t) {
-      state.track = t;
-      document.getElementById('tabPC').classList.toggle('active', t === 'PC');
-      document.getElementById('tabMOBILE').classList.toggle('active', t === 'MOBILE');
-      renderBoardAndAch();
-    }
-
-    function renderBoardAndAch() {
-      const matches = getActiveMatches();
-      const pcBoard = site.computeLeaderboard(matches, 'PC');
-      const mobBoard = site.computeLeaderboard(matches, 'MOBILE');
-      document.getElementById('countPC').textContent = pcBoard.length;
-      document.getElementById('countMOBILE').textContent = mobBoard.length;
-
-      const board = state.track === 'PC' ? pcBoard : mobBoard;
-      const container = document.getElementById('boardContainer');
-
-      if (!board.length) {
-        container.innerHTML = `
-          <div class="empty-state">
-            <div class="empty-en">WAITING FOR FIRST DROP // 12.18 12:00 正式开榜</div>
-            <div class="empty-cn">暂未收录有效战绩，开赛后提交《战绩详情》展开截图即可登上实时榜单</div>
-          </div>`;
-      } else {
-        const groups = site.groupByRank(board);
-        const top3 = groups.slice(0, 3);
-        const rest = groups.slice(3);
-        let html = '<div class="top3-grid">';
-        top3.forEach((g, idx) => {
-          const rClass = g.rank <= 3 ? `rank-${g.rank}` : 'rank-3';
-          const rPad = String(g.rank).padStart(2, '0');
-          html += `
-            <div class="top-card ${rClass}" style="--stagger-i:${idx}">
-              <span class="tc-wm" aria-hidden="true">${rPad}</span>
-              <div class="tc-head">
-                <div class="tc-left">
-                  <div class="tc-rank">${rPad}</div>
-                  <div class="tc-meta">
-                    ${g.tiers.map(t => `<span class="tag-tier">${site.escapeHtml(t)}</span>`).join('')}
-                    ${g.players.length > 1 ? `<span class="tag-tie">${g.players.length}人并列</span>` : ''}
-                    <span>${site.escapeHtml(g.times[0])}</span>
-                  </div>
-                </div>
-                <div class="tc-score">
-                  <div class="tc-score-num">${site.fmtScore(g.score)}</div>
-                  <div class="tc-score-unit">${g.score.toLocaleString('en-US')} 分</div>
-                </div>
-              </div>
-              <div class="tc-players">
-                ${g.players.map(pid => `<span class="tc-player-chip">${site.escapeHtml(pid)}</span>`).join('')}
-              </div>
-            </div>`;
-        });
-        html += '</div>';
-
-        if (rest.length) {
-          html += `
-            <div class="board-table-wrap">
-              <table class="board-table">
-                <thead>
-                  <tr><th>名次</th><th>游戏 ID</th><th>最高队伍积分</th><th>段位</th><th>对局时间</th></tr>
-                </thead>
-                <tbody>`;
-          rest.forEach(g => {
-            html += `
-              <tr>
-                <td class="td-rank">#${g.rank}${g.players.length > 1 ? ' =' : ''}</td>
-                <td><div class="td-players">${g.players.map(pid => `<span class="tc-player-chip is-sm">${site.escapeHtml(pid)}</span>`).join('')}</div></td>
-                <td class="td-score">${site.fmtScore(g.score)}</td>
-                <td>${site.escapeHtml(g.tiers.join(' / '))}</td>
-                <td style="color:var(--warm-gray);white-space:nowrap;">${site.escapeHtml(g.times[0])}</td>
-              </tr>`;
-          });
-          html += '</tbody></table></div>';
-        }
-        container.innerHTML = html;
-      }
-
-      const achs = site.computeAchievements(matches, state.track);
-      document.getElementById('achGrid').innerHTML = achs.map((a, idx) => {
-        const players = a.match ? (a.match.players || []) : [];
-        const holdersHtml = players.length
-          ? players.map((p, i) => `<span class="ach-holder-name">${site.escapeHtml(p)}${i < players.length - 1 ? ' /' : ''}</span>`).join('')
-          : '虚位以待';
-        return `
-          <div class="ach-card" style="--stagger-i:${idx}">
-            <span class="ach-idx" aria-hidden="true">${String(idx + 1).padStart(2, '0')}</span>
-            <div>
-              <div class="ach-name">${a.name}</div>
-              <div class="ach-cond">${a.cond}</div>
-            </div>
-            <div>
-              <div class="ach-holder ${players.length ? '' : 'vacant'}">${holdersHtml}</div>
-              ${a.val ? `<div class="ach-val">${a.val}</div>` : ''}
-            </div>
-          </div>`;
-      }).join('');
-    }
-
-    function renderAll() {
-      document.body.classList.toggle('is-demo', state.isDemo);
-
-      const rulesLink = document.getElementById('rulesPdfLink');
-      if (rulesLink && state.config.links && state.config.links.rulesPdf) {
-        rulesLink.href = site.resolvePath(state.config.links.rulesPdf);
-      }
-
-      const matches = getActiveMatches();
-      const allPlayers = new Set();
-      matches.forEach(m => (m.players || []).forEach(p => allPlayers.add(p)));
-
-      document.getElementById('statUpdated').textContent = state.isDemo ? 'DEMO 模拟' : (state.config.updatedAt || '待开榜');
-      document.getElementById('statMatches').textContent = matches.length;
-      document.getElementById('statPlayers').textContent = allPlayers.size;
-
-      renderBoardAndAch();
-    }
-
-    function updateCountdown() {
-      const cd = site.computeCountdownState(state.config.startTime, state.config.endTime);
-      const dot = document.getElementById('cdDot');
-      const label = document.getElementById('cdLabel');
-      const timer = document.getElementById('cdTimer');
-
-      dot.classList.toggle('ended', cd.phase === 'ended');
-      label.textContent = cd.label;
-      timer.textContent = cd.timerText;
-    }
-
-    function buildBroadcastText() {
-      const matches = getActiveMatches();
-      const pc = site.computeLeaderboard(matches, 'PC');
-      const mob = site.computeLeaderboard(matches, 'MOBILE');
-      const fmtTop = (arr) => arr.length ? `${arr.filter(x => x.rank === 1).map(x => x.id).join(' / ')}（${site.fmtScore(arr[0].score)}）` : '暂无人上榜';
-      const fmtAch = (platform) => site.computeAchievements(matches, platform)
-        .filter(a => a.match)
-        .map(a => `  · ${a.name}：${a.match.players.join('/')}（${a.val}）`)
-        .join('\n') || '  · 虚位以待';
-
-      const cleanUrl = location.href.split('?')[0];
-      return `【HKU 纵横巅峰赛 · 实时战报】\n\n🔥 PC 端暂列榜首：${fmtTop(pc)}\n📱 移动端暂列榜首：${fmtTop(mob)}\n\n🏅 PC 端五大成就擂主：\n${fmtAch('PC')}\n\n🏅 移动端五大成就擂主：\n${fmtAch('MOBILE')}\n\n📊 查看完整实时榜单 & 报名入口：${cleanUrl}`;
-    }
-
-    window.__buildBroadcastText = buildBroadcastText;
-
-    function copyBroadcast() {
-      const text = buildBroadcastText();
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(() => {
-          showToast('已复制今日群播报文稿，可直接粘贴发群！');
-        }).catch(() => {
-          prompt('请手动复制以下群播报：', text);
-        });
-      } else {
-        prompt('请手动复制以下群播报：', text);
-      }
-    }
-
-    async function init() {
-      try {
-        const res = await fetch('../../data/scores.json', { cache: 'no-store' });
-        if (res.ok) {
-          const json = await res.json();
-          if (json.config) state.config = Object.assign({}, FALLBACK_CONFIG, json.config);
-          if (Array.isArray(json.matches)) state.matches = json.matches;
-        }
-      } catch (e) {
-        // file:// 直接打开时静默降级
-      }
-      renderAll();
-      updateCountdown();
-      setInterval(updateCountdown, 1000);
-    }
-
-    init();
-  </script>
+  <script src="../../assets/nav.js?v=20261229b"></script>
+  <script defer src="../../assets/supabase-client.js?v=20261229b"></script>
+  <script defer src="../../assets/page-apex-s12.js?v=20261229b"></script>
 </body>
 </html>

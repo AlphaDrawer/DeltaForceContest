@@ -9,7 +9,7 @@
 
   var SUPABASE_URL = 'https://himeqcmsnltmrhgvairp.supabase.co';
   var SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_xe235EsC4B099U9CWW0s4g_Aq01HhWl';
-  var ASSET_VERSION = '20261229a';
+  var ASSET_VERSION = '20261229b';
   var PROFILE_COLUMNS = 'id,email,account_type,member_no,ext_no,verify_level,verify_method,is_admin,game_id,game_uid,uid_locked,created_at,updated_at';
 
   var site = window.DFS_SITE || { base: '', activePage: '' };
@@ -133,8 +133,8 @@
       .eq('id', state.user.id)
       .maybeSingle()
       .then(function (res) {
-        if (!res.error && res.data) {
-          state.profile = res.data;
+        if (!res.error) {
+          state.profile = res.data || null;
         }
         return state.profile;
       })
@@ -263,8 +263,12 @@
 
   function sendOtp(email) {
     var clean = String(email || '').trim().toLowerCase();
-    if (!clean || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(clean)) {
+    if (!clean || clean.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(clean)) {
       return Promise.reject(new Error('请输入有效的邮箱地址'));
+    }
+    var parts = clean.split('@');
+    if (parts.length === 2 && (parts[1] === 'connect.hku.hk' || parts[1] === 'hku.hk') && parts[0].indexOf('+') !== -1) {
+      return Promise.reject(new Error('港大校邮请勿使用含 + 号的别名邮箱，请使用原始 @connect.hku.hk / @hku.hk 地址'));
     }
     return getClient().then(function (client) {
       return client.auth.signInWithOtp({
@@ -325,7 +329,7 @@
   }
 
   function updateMyGameInfo(gameId, gameUid) {
-    var cleanId = String(gameId || '').trim();
+    var cleanId = String(gameId || '').replace(/[\u0000-\u001F\u007F\u202A-\u202E\u2066-\u2069]/g, '').trim();
     var cleanUid = String(gameUid || '').trim();
     if (!cleanId || cleanId.length > 40) {
       return Promise.reject(new Error('请输入 1–40 字的游戏昵称'));

@@ -16,10 +16,23 @@
   const accountHref = base + 'account/';
   const adminHref = base + 'admin/';
 
+  function isSafeExternalUrl(url) {
+    if (!url) return false;
+    const trimmed = String(url).trim();
+    if (!/^https:\/\/[^\s<>"'`]+$/i.test(trimmed)) return false;
+    try {
+      const parsed = new URL(trimmed);
+      return parsed.protocol === 'https:';
+    } catch (_) {
+      return false;
+    }
+  }
+
   function resolvePath(p) {
     if (!p) return '';
     const trimmed = String(p).trim();
-    if (/^(https?:|mailto:|tel:|#|data:)/i.test(trimmed)) return trimmed;
+    if (/^(javascript:|vbscript:|data:)/i.test(trimmed)) return '';
+    if (/^(https?:|mailto:|tel:|#)/i.test(trimmed)) return trimmed;
     const clean = trimmed.replace(/^\.?\//, '');
     return base + clean;
   }
@@ -204,6 +217,7 @@
       admin: adminHref
     },
     FALLBACK_CONFIG: FALLBACK_CONFIG,
+    isSafeExternalUrl: isSafeExternalUrl,
     resolvePath: resolvePath,
     escapeHtml: escapeHtml,
     fmtScore: fmtScore,

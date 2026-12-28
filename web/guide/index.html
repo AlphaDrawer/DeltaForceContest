@@ -3,8 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://himeqcmsnltmrhgvairp.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self';" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
   <title>社员指南 · 香港大学打洲社 | Delta Force Society, HKU</title>
-  <link rel="stylesheet" href="../assets/common.css?v=20261226b" />
+  <link rel="stylesheet" href="../assets/common.css?v=20261229b" />
   <style>
     html {
       scroll-behavior: smooth;
@@ -686,57 +688,8 @@
   <div id="site-footer-mount"></div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="../assets/nav.js?v=20261226b"></script>
-  <script defer src="../assets/supabase-client.js?v=20261226b"></script>
-  <script>
-    (function () {
-      'use strict';
-
-      var tabs = document.querySelectorAll('[data-nfc-tab]');
-      var panes = document.querySelectorAll('[data-nfc-pane]');
-
-      tabs.forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          var target = btn.getAttribute('data-nfc-tab');
-          tabs.forEach(function (t) {
-            var active = t === btn;
-            t.classList.toggle('is-active', active);
-            t.setAttribute('aria-selected', active ? 'true' : 'false');
-          });
-          panes.forEach(function (p) {
-            p.classList.toggle('is-active', p.getAttribute('data-nfc-pane') === target);
-          });
-        });
-      });
-
-      var toastTimer = null;
-      function showToast(msg) {
-        var el = document.getElementById('toast');
-        if (!el) return;
-        el.textContent = msg;
-        el.classList.add('show');
-        clearTimeout(toastTimer);
-        toastTimer = setTimeout(function () {
-          el.classList.remove('show');
-        }, 2200);
-      }
-
-      var copyBtn = document.getElementById('copyPkgBtn');
-      if (copyBtn) {
-        copyBtn.addEventListener('click', function () {
-          var text = document.getElementById('pkgName').textContent.trim();
-          if (navigator.clipboard && navigator.clipboard.writeText) {
-            navigator.clipboard.writeText(text).then(function () {
-              showToast('已复制包名：' + text);
-            }).catch(function () {
-              prompt('请手动复制包名：', text);
-            });
-          } else {
-            prompt('请手动复制包名：', text);
-          }
-        });
-      }
-    })();
-  </script>
+  <script src="../assets/nav.js?v=20261229b"></script>
+  <script defer src="../assets/supabase-client.js?v=20261229b"></script>
+  <script defer src="../assets/page-guide.js?v=20261229b"></script>
 </body>
 </html>
