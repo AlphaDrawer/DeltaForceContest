@@ -15,6 +15,7 @@
   const guideHref = base + 'guide/';
   const accountHref = base + 'account/';
   const adminHref = base + 'admin/';
+  const privacyHref = base + 'privacy/';
 
   function isSafeExternalUrl(url) {
     if (!url) return false;
@@ -214,7 +215,8 @@
       events: eventsHref,
       guide: guideHref,
       account: accountHref,
-      admin: adminHref
+      admin: adminHref,
+      privacy: privacyHref
     },
     FALLBACK_CONFIG: FALLBACK_CONFIG,
     isSafeExternalUrl: isSafeExternalUrl,
@@ -283,6 +285,10 @@
               '<span class="nav-drawer-link-en">ACCOUNT</span>' +
             '</a>' +
           '</div>' +
+          '<a class="nav-drawer-privacy' + (activePage === 'privacy' ? ' is-active' : '') + '" href="' + privacyHref + '">' +
+            '<span>隐私与数据使用规范</span>' +
+            '<span class="nav-drawer-link-en">PRIVACY</span>' +
+          '</a>' +
         '</nav>' +
       '</header>'
     );
@@ -291,7 +297,7 @@
   function buildFooterHtml() {
     const miniLinks = NAV_ITEMS.map(function (item) {
       return '<a href="' + item.href + '">' + item.label + '</a>';
-    }).join('');
+    }).join('') + '<a href="' + privacyHref + '">隐私与数据规范</a>';
 
     return (
       '<footer class="site-footer">' +
@@ -300,6 +306,7 @@
           '<div class="footer-brand-line">' +
             '<strong>▸▸ DELTA FORCE SOCIETY, HKU</strong>' +
             '<span>// 洲同学，打洲吗</span>' +
+            '<a class="footer-privacy-mob" href="' + privacyHref + '">隐私规范</a>' +
           '</div>' +
           '<div class="footer-nav-mini">' + miniLinks + '</div>' +
         '</div>' +

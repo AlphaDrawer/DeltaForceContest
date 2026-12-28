@@ -9,7 +9,7 @@
 
   var SUPABASE_URL = 'https://himeqcmsnltmrhgvairp.supabase.co';
   var SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_xe235EsC4B099U9CWW0s4g_Aq01HhWl';
-  var ASSET_VERSION = '20261229b';
+  var ASSET_VERSION = '20261229c';
   var PROFILE_COLUMNS = 'id,email,account_type,member_no,ext_no,verify_level,verify_method,is_admin,game_id,game_uid,uid_locked,created_at,updated_at';
 
   var site = window.DFS_SITE || { base: '', activePage: '' };

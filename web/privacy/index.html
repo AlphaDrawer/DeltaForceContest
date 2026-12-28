@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://himeqcmsnltmrhgvairp.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self';" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <title>隐私与数据使用规范 · 香港大学打洲社 | Delta Force Society, HKU</title>
+  <link rel="stylesheet" href="../assets/common.css?v=20261229c" />
+  <style>
+    html { scroll-behavior: smooth; }
+
+    .priv-hero {
+      position: relative;
+      background: linear-gradient(160deg, #101714 0%, var(--dark-green) 100%);
+      border-bottom: 1px solid rgba(4, 255, 138, 0.28);
+      padding: 40px 0 32px;
+      overflow: hidden;
+    }
+    .priv-hero-wm {
+      position: absolute;
+      right: -12px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-family: var(--font-display-italic);
+      font-size: clamp(110px, 19vw, 230px);
+      line-height: 0.85;
+      color: rgba(4, 255, 138, 0.045);
+      pointer-events: none;
+      user-select: none;
+      white-space: nowrap;
+    }
+    .priv-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-tech-med);
+      font-size: 11px;
+      letter-spacing: 1.4px;
+      color: var(--brand-green);
+      margin-bottom: 10px;
+    }
+    .priv-kicker-sq { width: 8px; height: 8px; background: var(--brand-green); }
+    .priv-title {
+      font-size: clamp(28px, 4.8vw, 44px);
+      font-weight: 900;
+      line-height: 1.1;
+      color: var(--white);
+      margin-bottom: 10px;
+    }
+    .priv-sub {
+      font-size: 14.5px;
+      color: rgba(215, 208, 202, 0.85);
+      line-height: 1.65;
+      max-width: 740px;
+      margin-bottom: 16px;
+    }
+    .priv-meta-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 16px;
+      font-size: 12px;
+      color: var(--warm-gray);
+    }
+    .priv-meta-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      background: rgba(14, 19, 16, 0.84);
+      border: 1px solid rgba(4, 255, 138, 0.34);
+      color: var(--brand-green-light);
+      font-weight: 700;
+    }
+
+    .priv-main { padding: 30px 0 68px; }
+    .priv-container { max-width: 960px; }
+
+    /* Quick TOC */
+    .priv-toc {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 28px;
+    }
+    .priv-toc a {
+      padding: 6px 12px;
+      background: var(--panel-card);
+      border: 1px solid rgba(4, 255, 138, 0.24);
+      font-size: 12.5px;
+      font-weight: 800;
+      color: rgba(255, 255, 255, 0.88);
+      transition: border-color 0.14s ease, color 0.14s ease;
+    }
+    .priv-toc a:hover { border-color: var(--brand-green); color: var(--brand-green); }
+
+    .priv-section {
+      margin-bottom: 34px;
+      scroll-margin-top: calc(var(--nav-h) + 18px);
+    }
+    .priv-card {
+      background: rgba(20, 26, 23, 0.94);
+      border: 1px solid rgba(4, 255, 138, 0.22);
+      padding: 20px 22px;
+      font-size: 14px;
+      color: rgba(232, 228, 224, 0.9);
+      line-height: 1.75;
+    }
+    .priv-card p { margin-bottom: 12px; }
+    .priv-card p:last-child { margin-bottom: 0; }
+    .priv-card ul,
+    .priv-card ol {
+      padding-left: 20px;
+      margin: 8px 0 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .priv-card ul:last-child,
+    .priv-card ol:last-child { margin-bottom: 0; }
+    .priv-card code {
+      background: #101814;
+      border: 1px solid rgba(4, 255, 138, 0.2);
+      color: var(--brand-green);
+      padding: 1px 6px;
+      font-family: Consolas, 'Courier New', monospace;
+      font-size: 12.5px;
+      white-space: nowrap;
+    }
+    .priv-card code.is-url {
+      white-space: normal;
+      overflow-wrap: anywhere;
+    }
+    .priv-callout {
+      margin-top: 12px;
+      padding: 12px 14px;
+      background: rgba(14, 19, 16, 0.88);
+      border: 1px solid rgba(251, 151, 1, 0.42);
+      border-left: 4px solid var(--alert-orange);
+      font-size: 13px;
+      color: #ffe3b0;
+      line-height: 1.65;
+    }
+    .priv-callout.is-green {
+      border-color: rgba(4, 255, 138, 0.36);
+      border-left-color: var(--brand-green);
+      color: var(--brand-green-light);
+    }
+
+    /* Layer Badges & Data Tables */
+    .layer-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin: 18px 0 10px;
+    }
+    .layer-head:first-child { margin-top: 0; }
+    .layer-badge {
+      padding: 3px 9px;
+      background: var(--brand-green);
+      color: var(--charcoal);
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: 0.4px;
+    }
+    .layer-badge.is-amber { background: var(--alert-orange); }
+    .layer-badge.is-gray { background: var(--warm-gray); }
+    .layer-title { font-size: 15.5px; font-weight: 900; color: var(--white); }
+
+    .priv-table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid rgba(4, 255, 138, 0.22);
+      background: #0F1512;
+      margin-bottom: 14px;
+    }
+    .priv-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 680px;
+      font-size: 13px;
+    }
+    .priv-table th,
+    .priv-table td {
+      padding: 10px 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      text-align: left;
+      vertical-align: top;
+      line-height: 1.55;
+    }
+    .priv-table th {
+      background: rgba(23, 30, 26, 0.98);
+      color: var(--brand-green);
+      font-size: 12px;
+      font-weight: 900;
+      white-space: nowrap;
+    }
+    .priv-table tr:last-child td { border-bottom: none; }
+
+    .priv-contact-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    @media (min-width: 640px) {
+      .priv-contact-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+    .priv-contact-item {
+      padding: 11px 14px;
+      background: #0F1512;
+      border: 1px solid rgba(4, 255, 138, 0.2);
+    }
+    .priv-ck {
+      font-family: var(--font-tech-med);
+      font-size: 10.5px;
+      letter-spacing: 0.9px;
+      color: var(--coyote-fde);
+      margin-bottom: 3px;
+    }
+    .priv-cv {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--white);
+      word-break: break-all;
+    }
+
+    @media (max-width: 480px) {
+      .priv-card { padding: 16px 15px; font-size: 13.5px; }
+      .priv-table { font-size: 12.5px; }
+    }
+  </style>
+</head>
+<body data-base="../" data-page="privacy">
+  <div id="site-nav-mount"></div>
+
+  <section class="priv-hero">
+    <div class="priv-hero-wm" aria-hidden="true">PRIVACY</div>
+    <div class="container priv-container">
+      <div class="priv-kicker">
+        <span class="priv-kicker-sq" aria-hidden="true"></span>
+        <span>DATA GOVERNANCE // ZERO-PII POLICY</span>
+      </div>
+      <h1 class="priv-title">隐私与数据使用规范</h1>
+      <p class="priv-sub">
+        本规范以清晰、无歧义的语言，逐项说明香港大学打洲社（Delta Force Society, HKU）官网及关联活动所涉及的数据内容、存储位置、可见权限、处理用途、保存期限与您的法定权利。
+      </p>
+      <div class="priv-meta-bar">
+        <span class="priv-meta-pill">版本：v1.0</span>
+        <span class="priv-meta-pill">生效日期：2026-12-29</span>
+        <span class="priv-meta-pill">参考准则：香港《个人资料（私隐）条例》（第 486 章 / PDPO）</span>
+      </div>
+    </div>
+  </section>
+
+  <main class="priv-main tactical-grid-bg">
+    <div class="container priv-container">
+
+      <nav class="priv-toc" aria-label="规范章节导航">
+        <a href="#sec-01">01 适用范围与控制者</a>
+        <a href="#sec-02">02 数据清单与可见权限</a>
+        <a href="#sec-03">03 第三方服务与本地存储</a>
+        <a href="#sec-04">04 共享与披露边界</a>
+        <a href="#sec-05">05 保存期限与安全措施</a>
+        <a href="#sec-06">06 您的权利与受理时限</a>
+        <a href="#sec-07">07 更新与生效日期</a>
+      </nav>
+
+      <!-- 01 -->
+      <section class="priv-section" id="sec-01">
+        <div class="section-head">
+          <span class="sl-box">01</span>
+          <span class="sl-en">SCOPE &amp; DATA CONTROLLER</span>
+          <span class="sl-line"></span>
+          <span class="sl-sq"></span>
+        </div>
+        <div class="priv-card">
+          <p>
+            本规范适用于 <strong>Delta Force Society, HKU（香港大学打洲社）</strong> 运营的官方网站（<code class="is-url">https://alphadrawer.github.io/DeltaForceContest/</code>）及其关联的社员账号系统、活动报名入口与官方支持赛事数据收集流程。
+          </p>
+          <p>
+            我们参照香港特别行政区 <strong>《个人资料（私隐）条例》（第 486 章，Personal Data (Privacy) Ordinance，下称 PDPO）</strong> 的资料保障原则，遵循<strong>「最小必要采集（Data Minimization）」</strong>与<strong>「Zero-PII 自建云隔离」</strong>原则处理所有数据。本规范仅陈述实际发生的数据处理行为，不包含模糊授权或捆绑营销条款。
+          </p>
+          <p><strong>资料控制者（联络人）：</strong>香港大学打洲社管理员</p>
+          <div class="priv-contact-grid">
+            <div class="priv-contact-item">
+              <div class="priv-ck">ADMIN EMAIL</div>
+              <div class="priv-cv">u3681962@connect.hku.hk</div>
+            </div>
+            <div class="priv-contact-item">
+              <div class="priv-ck">WECHAT</div>
+              <div class="priv-cv">ThesniperX</div>
+            </div>
+            <div class="priv-contact-item">
+              <div class="priv-ck">QQ</div>
+              <div class="priv-cv">3278724958</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 02 -->
+      <section class="priv-section" id="sec-02">
+        <div class="section-head">
+          <span class="sl-box">02</span>
+          <span class="sl-en">DATA INVENTORY &amp; VISIBILITY</span>
+          <span class="sl-line"></span>
+          <span class="sl-sq"></span>
+        </div>
+        <div class="priv-card">
+          <p>为降低集中泄露风险，我们按敏感程度将数据严格拆分为以下<strong>三层独立存储边界</strong>：</p>
+
+          <!-- Layer 1 -->
+          <div class="layer-head">
+            <span class="layer-badge">第一层</span>
+            <span class="layer-title">官网自建云数据库（Supabase · 新加坡节点 <code>ap-southeast-1</code> · 0 个文件存储桶）</span>
+          </div>
+          <div class="priv-table-wrap">
+            <table class="priv-table">
+              <thead>
+                <tr>
+                  <th>字段名</th>
+                  <th>存储内容</th>
+                  <th>谁可以看见</th>
+                  <th>唯一用途</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>email</code></td>
+                  <td>注册登录邮箱地址（HKU 校邮或校外常用邮箱）</td>
+                  <td>仅<strong>本人</strong>与<strong>管理员</strong>（匿名访客及其他用户不可见）</td>
+                  <td>发送一次性登录验证码、区分 HKU / 校外身份、活动报名对账与必要通知</td>
+                </tr>
+                <tr>
+                  <td><code>account_type</code><br /><code>member_no</code> / <code>ext_no</code></td>
+                  <td>身份类别（HKU / 校外）与顺序社团编号（如 <code>NO. 001 / 100</code>、<code>EXT-001</code>）</td>
+                  <td>仅<strong>本人</strong>与<strong>管理员</strong></td>
+                  <td>对齐社团创始编号体系，独立区隔校内与校外编号池</td>
+                </tr>
+                <tr>
+                  <td><code>verify_level</code><br /><code>verify_method</code></td>
+                  <td>认证等级（未认证 / 弱认证 / 强认证）与认证方式标识</td>
+                  <td>仅<strong>本人</strong>与<strong>管理员</strong></td>
+                  <td>判断是否符合官方支持赛事的领奖准入资格</td>
+                </tr>
+                <tr>
+                  <td><code>verify_note</code></td>
+                  <td>管理员内部核验备注（如核验日期、经手说明）</td>
+                  <td><strong>仅管理员</strong>可见与可改（数据库列级权限限制，普通用户及本人均不可读取）</td>
+                  <td>记录人工核验状态与审计留痕</td>
+                </tr>
+                <tr>
+                  <td><code>game_id</code></td>
+                  <td>《三角洲行动》游戏昵称</td>
+                  <td>本人与管理员；<strong>仅当本人主动参与活动且战绩经核验录榜后</strong>，在公开榜单页展示</td>
+                  <td>赛事核验、榜单公示与活动防伪比对</td>
+                </tr>
+                <tr>
+                  <td><code>game_uid</code><br /><code>uid_locked</code></td>
+                  <td>官方唯一纯数字游戏编号（8–25 位）与锁定状态（首次绑定后自动锁定）</td>
+                  <td>仅<strong>本人</strong>与<strong>管理员</strong>（公开榜单<strong>不展示</strong>完整 UID）</td>
+                  <td>防止多开小号、借号代打与重复领奖；用于赛后本地去重与官方验收对账</td>
+                </tr>
+                <tr>
+                  <td><code>event_registrations</code></td>
+                  <td>活动标识、报名用户 UUID、状态（已报名 / 已取消）及时间戳</td>
+                  <td>仅<strong>本人</strong>与<strong>管理员</strong>；公开页面仅通过汇总函数返回<strong>脱敏总报名人数</strong></td>
+                  <td>记录活动报名状态与统计有效去重人数</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="priv-callout is-green">
+            <strong>严禁进入自建云数据库的数据清单（硬性边界）：</strong>本网站及 Supabase 数据库<strong>不采集、不存储、不建立</strong>以下字段或文件存储桶：真实姓名、QQ 号、微信号、学校手动隐私表单、身份证号、学号证件照（学生证图片）以及任何对局战绩截图文件。
+          </div>
+
+          <!-- Layer 2 -->
+          <div class="layer-head">
+            <span class="layer-badge is-amber">第二层</span>
+            <span class="layer-title">外部腾讯问卷 + 管理员本地归档（仅在您主动参加有奖或官方活动时按需提交）</span>
+          </div>
+          <div class="priv-table-wrap">
+            <table class="priv-table">
+              <thead>
+                <tr>
+                  <th>收集场景</th>
+                  <th>收集字段</th>
+                  <th>存储位置与可见权限</th>
+                  <th>唯一用途</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>一次性成员建档表<br />（仅首次参与官方有奖活动前填 1 次）</td>
+                  <td>注册邮箱 / 社团编号、学校全称、真实姓名、联系 QQ</td>
+                  <td>托管于<strong>腾讯问卷云端</strong>及管理员<strong>本地受控设备</strong>（不进 Git 仓库，不进 Supabase），仅管理员可见</td>
+                  <td>用于官方赛事主办方结案验收及奖品发放联络</td>
+                </tr>
+                <tr>
+                  <td>单次活动成绩提交表<br />（含战绩截图）</td>
+                  <td>赛道、数值、对局时间与结算详情截图（须清晰露出游戏昵称及 <code>CN UID</code>）</td>
+                  <td>托管于<strong>腾讯问卷云端</strong>及管理员<strong>本地核验环境</strong>（开启微信登录限次防灌水），仅管理员可见</td>
+                  <td>核验单局战绩真实性、计算榜单成绩及争议复核</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Layer 3 -->
+          <div class="layer-head">
+            <span class="layer-badge is-gray">第三层</span>
+            <span class="layer-title">微信一对一人工身份核验（仅申请「强认证」时按需发生）</span>
+          </div>
+          <div class="priv-table-wrap">
+            <table class="priv-table">
+              <thead>
+                <tr>
+                  <th>核验材料</th>
+                  <th>处理方式</th>
+                  <th>谁可以看见</th>
+                  <th>唯一用途</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>HKU 学生证信息（建议遮挡非必要敏感数字，仅保留学校标识与在读有效性信息）</td>
+                  <td>添加管理员微信一次性人工核验，<strong>不上传至官网或 Supabase 云端</strong></td>
+                  <td><strong>仅执行核验的社团管理员</strong></td>
+                  <td>确认在读身份后在后台点亮 <code>strong_verified</code>（一次核验，后续官方活动免重复核验）</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 03 -->
+      <section class="priv-section" id="sec-03">
+        <div class="section-head">
+          <span class="sl-box">03</span>
+          <span class="sl-en">THIRD-PARTY &amp; LOCAL STORAGE</span>
+          <span class="sl-line"></span>
+          <span class="sl-sq"></span>
+        </div>
+        <div class="priv-card">
+          <p>为保障网站与登录功能正常运行，本系统仅依赖以下必要基础设施服务（涉及数据跨境传输）：</p>
+          <ul>
+            <li><strong>GitHub Pages（GitHub, Inc.）</strong>：托管本网站公开静态页面与脱敏榜单 JSON 文件。访问网站时，托管方可能按其标准安全机制处理基础网络日志（如 IP 地址与浏览器标识）。</li>
+            <li><strong>Supabase（新加坡节点 <code>ap-southeast-1</code>）</strong>：托管账号认证状态、Zero-PII 档案表与活动报名表。</li>
+            <li><strong>网易 126 SMTP 发信服务</strong>：仅用于将一次性登录验证码投递至您主动输入的邮箱，<strong>不会</strong>用于群发广告、推销或无关营销邮件。</li>
+            <li><strong>腾讯问卷（Tencent Survey）</strong>：仅在您主动点击跳转外部问卷时，按腾讯问卷自身服务条款与隐私政策接收您提交的建档信息或战绩截图。</li>
+          </ul>
+          <p><strong>浏览器本地存储与 Cookie 说明：</strong></p>
+          <ul>
+            <li>本网站<strong>不使用</strong>任何第三方广告追踪 Cookie、用户画像脚本或统计分析埋点（如 Google Analytics / 百度统计）。</li>
+            <li>当您主动登录账号时，认证组件仅在您的浏览器 <code>localStorage</code> 中保存当前会话令牌（<code class="is-url">sb-himeqcmsnltmrhgvairp-auth-token</code>），用于在刷新或切换页面时保持登录状态。点击「退出登录」或清除浏览器站点数据即可立即删除。</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- 04 -->
+      <section class="priv-section" id="sec-04">
+        <div class="section-head">
+          <span class="sl-box">04</span>
+          <span class="sl-en">DATA SHARING &amp; DISCLOSURE</span>
+          <span class="sl-line"></span>
+          <span class="sl-sq"></span>
+        </div>
+        <div class="priv-card">
+          <p>我们承诺对所有社员与参赛者数据执行以下严格披露限制：</p>
+          <ul>
+            <li><strong>绝不出售或出租</strong>：我们绝不向任何广告商、商业机构或无关第三方出售、出租、交换您的邮箱、游戏 UID 或任何问卷提交资料。</li>
+            <li><strong>公开页面最小展示</strong>：官网公开榜单页仅展示经核验的<strong>游戏昵称（<code>game_id</code>）、赛事成绩、对局时间及脱敏总报名人数</strong>，绝不公开您的邮箱、真实姓名、QQ、微信号或完整数字 UID。</li>
+            <li><strong>官方活动结案验收（仅限主动参赛者）</strong>：仅当您主动参加获得《三角洲行动》官方支持或校际联合主办的赛事时，我们会在结案验收阶段，按主办方明确要求的最小必要字段提交核验表格（如学校全称、姓名、联系 QQ、游戏 UID、赛道与成绩数值）。</li>
+            <li><strong>法律强制要求</strong>：仅在适用的香港法律或合法司法机关强制要求时，才会在法定范围内依法配合提供。</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- 05 -->
+      <section class="priv-section" id="sec-05">
+        <div class="section-head">
+          <span class="sl-box">05</span>
+          <span class="sl-en">RETENTION &amp; SECURITY CONTROLS</span>
+          <span class="sl-line"></span>
+          <span class="sl-sq"></span>
+        </div>
+        <div class="priv-card">
+          <p><strong>一、保存期限与清理机制：</strong></p>
+          <ul>
+            <li><strong>云端社员账号数据</strong>：在您保留账号期间持续保存，用于维持社团编号与认证等级。一旦您申请注销账号，我们将在核实身份后的 <strong>7 个工作日内</strong> 彻底删除 <code>auth.users</code> 记录，并由数据库级联机制（<code>ON DELETE CASCADE</code>）同步清除对应的 <code>profiles</code> 与 <code>event_registrations</code> 数据。</li>
+            <li><strong>活动建档与战绩截图（外部问卷 / 本地归档）</strong>：仅在赛事执行、发奖与官方结案复核所需期间保存；赛事结案且无未决争议后，管理员将定期清理本地导出的冗余表格与战绩截图文件。</li>
+          </ul>
+          <p><strong>二、已落地的技术与权限安全措施：</strong></p>
+          <ul>
+            <li><strong>全站 HTTPS 与严格 CSP</strong>：启用无 <code>'unsafe-inline'</code> 的 <code>script-src 'self'</code> 内容安全策略，账号页与管理后台启用防 iframe 点击劫持与禁止搜索引擎收录（<code>noindex</code>）。</li>
+            <li><strong>数据库行级隔离（RLS）与列级授权</strong>：<code>profiles</code> 与 <code>event_registrations</code> 均启用 <code>ENABLE + FORCE ROW LEVEL SECURITY</code>；匿名角色无任何表读取权限；普通用户无法读取 <code>verify_note</code>、无法修改 <code>member_no</code> / <code>verify_level</code> / <code>is_admin</code>。</li>
+            <li><strong>UID 防篡改锁定与域名校验</strong>：仅接受精确后缀（<code>@connect.hku.hk</code> / <code>@hku.hk</code>）且拒绝 <code>+</code> 别名绕过；<code>game_uid</code> 首次绑定后自动锁定，且报名接口校验活动开放窗口与 UID 锁定状态。</li>
+            <li><strong>导表与开源仓隔离</strong>：后台导出的脱敏 CSV 内置防公式注入处理；公开 Git 仓库通过白名单 <code>.gitignore</code> 严禁提交任何含真名/微信/QQ 的本地 <code>data/</code> 或 <code>membercard/</code> 文件。</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- 06 -->
+      <section class="priv-section" id="sec-06">
+        <div class="section-head">
+          <span class="sl-box">06</span>
+          <span class="sl-en">YOUR RIGHTS &amp; REQUESTS</span>
+          <span class="sl-line"></span>
+          <span class="sl-sq"></span>
+        </div>
+        <div class="priv-card">
+          <p>依据 PDPO 原则，您对本人数据享有以下完整权利：</p>
+          <ol>
+            <li><strong>查阅权（Access）</strong>：您可随时登录 <a href="../account/" style="color:var(--brand-green);font-weight:800;text-decoration:underline;">社员账号中心</a> 查看您的社团编号、认证等级、绑定游戏昵称/UID 及报名记录；如需查阅本地归档的问卷记录，可联系管理员核实身份后获取。</li>
+            <li><strong>更正与解锁权（Correction）</strong>：游戏昵称可随时在账号中心自助修改；如因误填导致已锁定的 <code>game_uid</code> 需要更正，或邮箱变更需调整记录，请联系管理员核验后在后台解锁处理。</li>
+            <li><strong>撤回报名权</strong>：在活动允许范围内，您可随时在对应活动专题页点击「取消报名」撤回当前活动报名状态。</li>
+            <li><strong>注销与删除权（Deletion）</strong>：您可向管理员提出注销账号或删除本地问卷记录的申请。为防止他人冒充恶意注销，请使用您注册时的邮箱发送邮件至 <code>u3681962@connect.hku.hk</code>（或通过微信 <code>ThesniperX</code> 配合核验），我们将在 <strong>7 个工作日内</strong> 处理并回复结果。</li>
+          </ol>
+          <div class="priv-callout">
+            <strong>说明：</strong>针对已完成公开公示并进入官方结案归档的历史赛事成绩，为维持榜单公平性与审计完整性，核验后的历史对局基础记录（不含个人隐私字段）可能按活动规则保留为脱敏档案；涉及个人身份关联信息的部分可依法申请移除或匿名化。
+          </div>
+        </div>
+      </section>
+
+      <!-- 07 -->
+      <section class="priv-section" id="sec-07" style="margin-bottom:0;">
+        <div class="section-head">
+          <span class="sl-box">07</span>
+          <span class="sl-en">UPDATES &amp; EFFECTIVE DATE</span>
+          <span class="sl-line"></span>
+          <span class="sl-sq"></span>
+        </div>
+        <div class="priv-card">
+          <p>
+            本规范当前版本为 <strong><code>v1.0</code></strong>，自 <strong><code>2026-12-29</code></strong> 起正式生效。
+          </p>
+          <p>
+            如后续因新增功能、更换基础设施服务商或调整数据处理方式而需要修订本规范，我们将在本页面更新版本号与生效日期，并在涉及实质性变更时通过社团活动群公告提前提示。若您对本规范任何条款存在疑问，欢迎随时通过第 01 节所列方式联系管理员确认。
+          </p>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <div id="site-footer-mount"></div>
+
+  <script src="../assets/nav.js?v=20261229c"></script>
+  <script defer src="../assets/supabase-client.js?v=20261229c"></script>
+</body>
+</html>
