@@ -223,6 +223,7 @@
 
   function updateCh2Countdown() {
     const cd = site.computeCountdownState(ch2State.config.startTime, ch2State.config.endTime);
+    const nyCd = site.computeCountdownState('2026-12-29T12:00:00+08:00', '2027-01-02T20:00:00+08:00');
     const badge = document.getElementById('h02Badge');
     const badgeText = document.getElementById('h02BadgeText');
     const label = document.getElementById('h02CdLabel');
@@ -238,19 +239,24 @@
     if (timer) timer.textContent = cd.timerText;
 
     if (h01Pill && h01Text) {
-      h01Pill.classList.toggle('is-ended', cd.phase === 'ended');
-      if (cd.phase === 'ended') {
-        h01Text.textContent = 'S12 纵横巅峰赛已归档 →';
-      } else if (cd.phase === 'upcoming') {
-        h01Text.textContent = 'S12 纵横巅峰赛即将开榜 →';
+      if (cd.phase !== 'ended') {
+        h01Pill.classList.remove('is-ended');
+        h01Pill.href = 'events/apex-s12/';
+        h01Text.textContent = cd.phase === 'upcoming' ? 'S12 纵横巅峰赛即将开榜 →' : 'S12 纵横巅峰赛进行中 →';
+      } else if (nyCd.phase !== 'ended') {
+        h01Pill.classList.remove('is-ended');
+        h01Pill.href = 'events/newyear-2027/';
+        h01Text.textContent = nyCd.phase === 'upcoming' ? '过三爆四 · 跨年挑战即将开启 →' : '过三爆四 · 跨年挑战进行中 →';
       } else {
-        h01Text.textContent = 'S12 纵横巅峰赛进行中 →';
+        h01Pill.classList.add('is-ended');
+        h01Pill.href = 'events/';
+        h01Text.textContent = '查看社团活动 →';
       }
     }
 
     if (cd.phase === 'ended' && title && desc) {
       title.textContent = 'S12 纵横巅峰赛 · 已归档';
-      desc.textContent = '当期赛事已圆满截榜，可点击进入赛规页查阅最终双端榜单与五大成就得主，或加入社团社群。';
+      desc.textContent = '当期赛事已圆满截榜，可点击查阅最终双端榜单与五大成就得主，或前往活动中心查看最新活动。';
     }
   }
 
@@ -366,7 +372,7 @@
   function ensureThreeCardLoaded() {
     if (threeLoadStarted || !cardStage || !cardCanvas) return;
     threeLoadStarted = true;
-    import('./card3d.js?v=20261229d')
+    import('./card3d.js?v=20261229e')
       .then(function (mod) {
         return mod.mountEmbossCard3D({
           stage: cardStage,

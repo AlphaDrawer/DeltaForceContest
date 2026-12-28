@@ -68,7 +68,7 @@
   }
 
   function loadEventData() {
-    fetch('../../data/newyear-2027.json?v=20261229d', { cache: 'no-store' })
+    fetch('../../data/newyear-2027.json?v=20261229e', { cache: 'no-store' })
       .then(function (r) { return r.ok ? r.json() : null; })
       .then(function (data) {
         if (!data) return;

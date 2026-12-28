@@ -63,8 +63,8 @@
 
   function switchTrack(t) {
     state.track = t;
-    document.getElementById('tabPC').classList.toggle('active', t === 'PC');
-    document.getElementById('tabMOBILE').classList.toggle('active', t === 'MOBILE');
+    document.getElementById('tabPC').classList.toggle('is-active', t === 'PC');
+    document.getElementById('tabMOBILE').classList.toggle('is-active', t === 'MOBILE');
     renderBoardAndAch();
   }
 
@@ -80,9 +80,9 @@
 
     if (!board.length) {
       container.innerHTML =
-        '<div class="empty-state">' +
-          '<div class="empty-en">WAITING FOR FIRST DROP // 12.18 12:00 正式开榜</div>' +
-          '<div class="empty-cn">暂未收录有效战绩，开赛后提交《战绩详情》展开截图即可登上实时榜单</div>' +
+        '<div class="ui-empty-box">' +
+          '<div class="ui-empty-en">WAITING FOR FIRST DROP</div>' +
+          '<div class="ui-empty-cn">暂未收录有效战绩，开赛后提交《战绩详情》展开截图即可登上实时榜单</div>' +
         '</div>';
     } else {
       const groups = site.groupByRank(board);
@@ -118,8 +118,8 @@
 
       if (rest.length) {
         html +=
-          '<div class="board-table-wrap">' +
-            '<table class="board-table">' +
+          '<div class="ui-table-wrap">' +
+            '<table class="ui-table">' +
               '<thead><tr><th>名次</th><th>游戏 ID</th><th>最高队伍积分</th><th>段位</th><th>对局时间</th></tr></thead>' +
               '<tbody>';
         rest.forEach(function (g) {
