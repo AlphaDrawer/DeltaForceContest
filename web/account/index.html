@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>社员账号与认证中心 · 香港大学打洲社 | Delta Force Society, HKU</title>
-  <link rel="stylesheet" href="../assets/common.css?v=20261226b" />
+  <link rel="stylesheet" href="../assets/common.css?v=20261229a" />
   <style>
     .acct-hero {
       position: relative;
@@ -99,8 +99,8 @@
     }
     .otp-input {
       font-family: var(--font-tech), monospace;
-      font-size: 24px;
-      letter-spacing: 8px;
+      font-size: 22px;
+      letter-spacing: 5px;
       text-align: center;
     }
 
@@ -318,14 +318,14 @@
             <input class="tactical-input" id="emailInput" type="email" autocomplete="email" placeholder="例如：u3681234@connect.hku.hk 或常用邮箱" />
           </div>
           <div class="auth-row">
-            <button class="tactical-btn-primary" id="btnSendOtp" type="button">发送 6 位验证码</button>
+            <button class="tactical-btn-primary" id="btnSendOtp" type="button">发送验证码</button>
           </div>
         </div>
 
         <div id="otpStepCode" class="is-hidden">
           <div class="form-group">
-            <label class="tactical-label" for="otpInput">6 位数字验证码（已发送至 <span id="otpTargetEmail"></span>）</label>
-            <input class="tactical-input otp-input" id="otpInput" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="000000" />
+            <label class="tactical-label" for="otpInput">数字验证码（已发送至 <span id="otpTargetEmail"></span>）</label>
+            <input class="tactical-input otp-input" id="otpInput" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="10" placeholder="输入验证码" />
           </div>
           <div class="auth-row">
             <button class="tactical-btn-primary" id="btnVerifyOtp" type="button">验证并登录</button>
@@ -337,7 +337,7 @@
         <div class="auth-msg" id="authMsg" role="status" aria-live="polite"></div>
 
         <div class="auth-tip">
-          <strong>防失效说明：</strong>本系统采用 <strong>6 位数字验证码</strong>（非跳转链接），避免港大 Microsoft 365 Safe Links 提前点废一次性链接。若收件箱未见邮件，请检查垃圾邮件箱。
+          <strong>防失效说明：</strong>本系统采用 <strong>一次性数字验证码</strong>（非跳转链接），避免港大 Microsoft 365 Safe Links 提前点废一次性链接。若收件箱未见邮件，请检查垃圾邮件箱。
         </div>
       </section>
 
@@ -423,8 +423,8 @@
   <div id="site-footer-mount"></div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="../assets/nav.js?v=20261226b"></script>
-  <script defer src="../assets/supabase-client.js?v=20261226b"></script>
+  <script src="../assets/nav.js?v=20261229a"></script>
+  <script defer src="../assets/supabase-client.js?v=20261229a"></script>
   <script>
     (function () {
       'use strict';
@@ -675,7 +675,7 @@
       function translateAuthError(err) {
         var msg = (err && err.message) ? String(err.message) : '操作失败，请稍后重试';
         if (/rate limit|too many/i.test(msg)) return '发送过于频繁，请稍后再试（测试期内置发信限 2 封/小时）。';
-        if (/token has expired|invalid|otp/i.test(msg)) return '验证码无效或已过期，请确认输入的 6 位数字或重新发送。';
+        if (/token has expired|invalid|otp/i.test(msg)) return '验证码无效或已过期，请确认输入的数字验证码或重新发送。';
         if (/duplicate key|unique/i.test(msg)) return '该游戏 UID 已被其他账号绑定，请勿重复绑定；如有疑问请联系管理员。';
         if (/locked/i.test(msg)) return '游戏 UID 已锁定，如需修改请联系管理员在后台解锁。';
         return msg;
@@ -720,7 +720,7 @@
             document.getElementById('otpStepCode').classList.remove('is-hidden');
             otpInput.value = '';
             otpInput.focus();
-            setMsg(authMsg, '验证码已发送，请查收邮箱（含垃圾箱）并输入 6 位数字。', 'ok');
+            setMsg(authMsg, '验证码已发送，请查收邮箱（含垃圾箱）并输入邮件中的数字验证码。', 'ok');
             startResendCooldown(60);
           }).catch(function (err) {
             setMsg(authMsg, translateAuthError(err), 'err');
@@ -746,8 +746,8 @@
         function handleVerify() {
           var code = otpInput.value.replace(/\D/g, '');
           otpInput.value = code;
-          if (code.length !== 6) {
-            setMsg(authMsg, '请输入完整的 6 位数字验证码', 'err');
+          if (code.length < 6 || code.length > 10) {
+            setMsg(authMsg, '请输入完整的数字验证码（6–8 位）', 'err');
             return;
           }
           btnVerify.disabled = true;

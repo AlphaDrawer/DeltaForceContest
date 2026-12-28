@@ -9,7 +9,7 @@
 
   var SUPABASE_URL = 'https://himeqcmsnltmrhgvairp.supabase.co';
   var SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_xe235EsC4B099U9CWW0s4g_Aq01HhWl';
-  var ASSET_VERSION = '20261226b';
+  var ASSET_VERSION = '20261229a';
   var PROFILE_COLUMNS = 'id,email,account_type,member_no,ext_no,verify_level,verify_method,is_admin,game_id,game_uid,uid_locked,created_at,updated_at';
 
   var site = window.DFS_SITE || { base: '', activePage: '' };
@@ -280,8 +280,8 @@
   function verifyOtp(email, token) {
     var cleanEmail = String(email || '').trim().toLowerCase();
     var cleanToken = String(token || '').replace(/\s+/g, '');
-    if (!/^[0-9]{6}$/.test(cleanToken)) {
-      return Promise.reject(new Error('请输入 6 位数字验证码'));
+    if (!/^[0-9]{6,10}$/.test(cleanToken)) {
+      return Promise.reject(new Error('请输入完整的数字验证码（6–8 位）'));
     }
     return getClient().then(function (client) {
       return client.auth.verifyOtp({
