@@ -135,7 +135,7 @@
         callout.textContent = '你已完成报名且具备强认证资格，直接前往右侧提交成绩即可参与排名与抽奖。';
       } else {
         callout.classList.add('is-warn');
-        callout.innerHTML = '已完成报名。<strong>领奖提示：</strong>请加管理员微信 <strong>' + site.escapeHtml(adminWechat) + '</strong> 完成一次学生证核验，升级为强认证后即可领奖。';
+        callout.innerHTML = '已完成报名。<strong>领奖提示：</strong>可在 <strong>01-02 20:00</strong> 截止前加管理员微信 <strong>' + site.escapeHtml(adminWechat) + '</strong> 完成一次学生证核验，升级为强认证即可领奖。';
       }
       return;
     }
@@ -158,7 +158,7 @@
       callout.innerHTML = '已就绪：<strong>' + site.escapeHtml(window.DFS_AUTH.formatMemberNo(profile)) + '</strong> · 强认证 ✓ · 游戏昵称 <strong>' + site.escapeHtml(profile.game_id || '--') + '</strong>';
     } else {
       callout.classList.add('is-warn');
-      callout.innerHTML = '已就绪可先报名（<strong>' + site.escapeHtml(window.DFS_AUTH.formatMemberNo(profile)) + '</strong>）；领奖前加管理员微信 <strong>' + site.escapeHtml(adminWechat) + '</strong> 完成一次学生证核验即可。';
+      callout.innerHTML = '已就绪可先报名打局交图（<strong>' + site.escapeHtml(window.DFS_AUTH.formatMemberNo(profile)) + '</strong>）；在 <strong>01-02 20:00</strong> 截止前加管理员微信 <strong>' + site.escapeHtml(adminWechat) + '</strong> 完成一次学生证核验升级为强认证即可领奖。';
     }
   }
 
