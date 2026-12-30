@@ -6,7 +6,7 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://himeqcmsnltmrhgvairp.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self';" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <title>活动中心 · 香港大学打洲社 | Delta Force Society, HKU</title>
-  <link rel="stylesheet" href="../assets/common.css?v=20261229e" />
+  <link rel="stylesheet" href="../assets/common.css?v=20261230a" />
   <style>
     .events-toolbar {
       display: flex;
@@ -19,9 +19,8 @@
 
     .events-total {
       font-family: var(--font-tech-med), var(--font-body);
-      font-size: 11px;
-      letter-spacing: 0.8px;
-      color: rgba(215, 208, 202, 0.62);
+      font-size: 12px;
+      color: rgba(215, 208, 202, 0.68);
     }
 
     .events-grid {
@@ -39,18 +38,22 @@
       transition: border-color 0.16s ease, transform 0.16s ease;
     }
 
+    .event-card.is-ended-card {
+      border-color: rgba(215, 208, 202, 0.2);
+    }
+
     .event-card:hover {
       border-color: var(--brand-green);
       transform: translateY(-2px);
     }
 
-    @media (min-width: 820px) {
-      .event-card { grid-template-columns: 300px 1fr; }
+    @media (min-width: 800px) {
+      .event-card { grid-template-columns: 290px 1fr; }
     }
 
     .ec-media {
       position: relative;
-      min-height: 200px;
+      min-height: 196px;
       background: linear-gradient(148deg, var(--brand-green) 0%, var(--brand-green-mid) 100%);
       overflow: hidden;
       display: flex;
@@ -81,15 +84,15 @@
 
     .ec-media.is-ny .ec-media-wm {
       color: rgba(4, 255, 138, 0.085);
-      font-size: 130px;
+      font-size: 128px;
       bottom: -8px;
     }
 
     .ec-media-op {
       position: absolute;
-      right: -24px;
-      bottom: -18px;
-      height: 215px;
+      right: 12px;
+      bottom: -16px;
+      height: 184px;
       width: auto;
       max-width: none;
       pointer-events: none;
@@ -105,73 +108,120 @@
       gap: 8px;
     }
 
-    .ec-season-tag {
-      background: var(--charcoal);
-      color: var(--brand-green);
-      font-family: var(--font-tech);
-      font-size: 10px;
-      letter-spacing: 1px;
-      padding: 4px 9px;
+    .ec-cat-pill {
+      font-size: 11.5px;
+      font-weight: 900;
+      padding: 4px 10px;
+      letter-spacing: 0.4px;
     }
 
-    .ec-phase-pill {
+    .ec-cat-pill.is-community {
+      background: var(--alert-orange);
+      color: var(--charcoal);
+    }
+
+    .ec-cat-pill.is-tournament {
+      background: var(--charcoal);
+      color: var(--brand-green);
+    }
+
+    .ec-state-pill {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      background: rgba(24, 24, 24, 0.9);
+      background: rgba(14, 19, 16, 0.9);
+      border: 1px solid rgba(4, 255, 138, 0.42);
       color: var(--brand-green);
-      font-family: var(--font-tech);
-      font-size: 10px;
-      letter-spacing: 0.8px;
-      padding: 4px 9px;
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 3px 9px;
     }
 
-    .ec-phase-pill.is-ended { color: var(--warm-gray); }
-    .ec-phase-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--brand-green); box-shadow: 0 0 6px var(--brand-green); }
-    .ec-phase-pill.is-ended .ec-phase-dot { background: var(--warm-gray); box-shadow: none; }
+    .ec-state-pill.is-ended {
+      border-color: rgba(215, 208, 202, 0.3);
+      color: var(--warm-gray);
+    }
+
+    .ec-state-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--brand-green);
+      box-shadow: 0 0 6px var(--brand-green);
+    }
+
+    .ec-state-pill.is-ended .ec-state-dot {
+      background: var(--warm-gray);
+      box-shadow: none;
+    }
 
     .ec-ny-highlight {
       position: relative;
       z-index: 2;
       margin-top: auto;
-      padding: 12px 14px;
-      background: rgba(13, 15, 14, 0.74);
+      padding: 11px 13px;
+      background: rgba(13, 15, 14, 0.78);
       border: 1px solid rgba(4, 255, 138, 0.3);
-      border-left: 3px solid var(--brand-green);
+      border-left: 3px solid var(--alert-orange);
+      align-self: flex-start;
     }
 
-    .ec-ny-k { font-family: var(--font-tech-med); font-size: 10px; letter-spacing: 0.9px; color: var(--brand-green); }
-    .ec-ny-v { font-family: var(--font-tech); font-size: 16px; color: var(--white); margin-top: 3px; white-space: nowrap; }
+    .ec-ny-k { font-size: 11.5px; font-weight: 900; color: var(--alert-orange); }
+    .ec-ny-v { font-family: var(--font-tech); font-size: 16.5px; color: var(--white); margin-top: 2px; white-space: nowrap; }
 
     .ec-body {
       padding: var(--card-pad);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 16px;
+      gap: 18px;
     }
 
-    .ec-window { font-family: var(--font-tech-med), var(--font-body); font-size: 11px; letter-spacing: 0.6px; color: var(--brand-green); margin-bottom: 6px; }
-    .ec-title { font-size: clamp(22px, 3vw, 27px); font-weight: 900; color: var(--white); margin-bottom: 8px; }
-    .ec-desc { font-size: 14px; color: rgba(215, 208, 202, 0.84); line-height: 1.65; margin-bottom: 14px; }
+    .ec-title { font-size: clamp(22px, 3vw, 27px); font-weight: 900; color: var(--white); margin-bottom: 6px; }
+    .ec-desc { font-size: 14.5px; color: rgba(215, 208, 202, 0.86); line-height: 1.6; margin-bottom: 14px; }
 
-    .ec-leaders {
+    .ec-meta-chips {
       display: flex;
-      flex-direction: column;
-      gap: 6px;
-      margin-top: 12px;
-      padding-top: 12px;
-      border-top: 1px dashed rgba(215, 208, 202, 0.18);
-      font-size: 12.5px;
-      color: rgba(215, 208, 202, 0.86);
+      flex-wrap: wrap;
+      gap: 8px;
     }
 
-    .ec-leader-line { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
-    .ec-leader-tag { font-family: var(--font-tech); font-size: 10px; color: var(--charcoal); background: var(--gold); padding: 2px 6px; }
-    .ec-leader-tag.is-mob { background: var(--brand-green); }
+    .ec-chip {
+      display: inline-flex;
+      align-items: center;
+      padding: 5px 11px;
+      background: rgba(14, 19, 16, 0.78);
+      border: 1px solid rgba(4, 255, 138, 0.2);
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--warm-gray);
+    }
 
-    .ec-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
-    .ec-countdown { font-family: var(--font-tech), var(--font-body); font-size: 13px; color: var(--alert-orange); }
+    .ec-chip.is-green {
+      color: var(--brand-green);
+      border-color: rgba(4, 255, 138, 0.36);
+    }
+
+    .ec-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 14px;
+      border-top: 1px dashed rgba(215, 208, 202, 0.16);
+    }
+
+    .ec-countdown {
+      font-family: var(--font-tech-med), var(--font-body);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--alert-orange);
+    }
+
+    .event-card.is-ended-card .ec-countdown {
+      color: rgba(215, 208, 202, 0.65);
+    }
   </style>
 </head>
 <body data-base="../" data-page="events">
@@ -184,19 +234,19 @@
         <span class="page-kicker"><span class="page-kicker-sq" aria-hidden="true"></span>EVENTS // 活动中心</span>
       </div>
       <h1 class="page-hero-title">活动中心</h1>
-      <p class="page-hero-sub">浏览香港大学打洲社当前开放及往期归档的赛事与社群活动。</p>
+      <p class="page-hero-sub">按类别查找竞技赛事与社群福利活动，点进卡片即可报名或查看结果。</p>
     </div>
   </header>
 
   <main class="page-main tactical-grid-bg">
     <div class="container">
       <div class="events-toolbar">
-        <div class="ui-tabs" role="tablist" aria-label="活动状态筛选">
-          <button class="ui-tab is-active" type="button" data-filter="all">全部活动 <span class="ui-tab-count" id="cntAll">2</span></button>
-          <button class="ui-tab" type="button" data-filter="live">开放与进行中 <span class="ui-tab-count" id="cntLive">2</span></button>
-          <button class="ui-tab" type="button" data-filter="archived">往期归档 <span class="ui-tab-count" id="cntArchived">0</span></button>
+        <div class="ui-tabs" role="tablist" aria-label="活动分类筛选">
+          <button class="ui-tab is-active" type="button" data-cat="all">全部活动 <span class="ui-tab-count" id="cntAll">2</span></button>
+          <button class="ui-tab" type="button" data-cat="tournament">赛事活动 <span class="ui-tab-count" id="cntTournament">1</span></button>
+          <button class="ui-tab" type="button" data-cat="community">社群活动 <span class="ui-tab-count" id="cntCommunity">1</span></button>
         </div>
-        <span class="events-total" id="eventsTotalNote">共 2 场活动</span>
+        <span class="events-total" id="eventsTotalNote">进行中优先展示</span>
       </div>
 
       <div class="events-grid" id="eventsGrid"></div>
@@ -205,8 +255,8 @@
 
   <div id="site-footer-mount"></div>
 
-  <script src="../assets/nav.js?v=20261229e"></script>
-  <script defer src="../assets/supabase-client.js?v=20261229e"></script>
-  <script defer src="../assets/page-events.js?v=20261229e"></script>
+  <script src="../assets/nav.js?v=20261230a"></script>
+  <script defer src="../assets/supabase-client.js?v=20261230a"></script>
+  <script defer src="../assets/page-events.js?v=20261230a"></script>
 </body>
 </html>

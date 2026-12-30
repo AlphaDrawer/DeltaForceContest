@@ -11,8 +11,8 @@
   <link rel="preload" href="assets/hero_vlinder.webp" as="image" type="image/webp" />
   <link rel="preload" href="assets/fonts/LeagueGothic-Regular.ttf" as="font" type="font/ttf" crossorigin />
   <link rel="preload" href="assets/fonts/ZalandoSansExpanded-Black.ttf" as="font" type="font/ttf" crossorigin />
-  <link rel="stylesheet" href="assets/common.css?v=20261229e" />
-  <link rel="stylesheet" href="assets/home.css?v=20261229e" />
+  <link rel="stylesheet" href="assets/common.css?v=20261230a" />
+  <link rel="stylesheet" href="assets/home.css?v=20261230a" />
 </head>
 <body data-base="" data-page="home">
   <div id="site-nav-mount"></div>
@@ -29,11 +29,11 @@
       </button>
       <button class="ruler-btn" type="button" data-target="ch-02" aria-label="跳转至篇章 02">
         <span class="ruler-num">02</span>
-        <span class="ruler-code">OPS</span>
+        <span class="ruler-code">INTRO</span>
       </button>
       <button class="ruler-btn" type="button" data-target="ch-03" aria-label="跳转至篇章 03">
         <span class="ruler-num">03</span>
-        <span class="ruler-code">ORG</span>
+        <span class="ruler-code">EVENTS</span>
       </button>
       <button class="ruler-btn" type="button" data-target="ch-04" aria-label="跳转至篇章 04">
         <span class="ruler-num">04</span>
@@ -138,13 +138,13 @@
 
             <!-- 3-Column Tactical Spec Strip (Enriches composition + quick routes) -->
             <div class="h01-spec-strip">
-              <a class="h01-spec-cell reveal-item rv-spec1" href="events/">
-                <span class="h01-spec-k">PC &amp; MOBILE</span>
+              <a class="h01-spec-cell reveal-item rv-spec1" href="events/?cat=tournament">
+                <span class="h01-spec-k">TOURNAMENT</span>
                 <span class="h01-spec-v">双端独立赛事 ↗</span>
               </a>
-              <button class="h01-spec-cell reveal-item rv-spec2" type="button" data-jump="ch-03">
-                <span class="h01-spec-k">ALL MODES</span>
-                <span class="h01-spec-v">烽火 · 全面 · 爆破</span>
+              <button class="h01-spec-cell reveal-item rv-spec2" type="button" data-jump="ch-02">
+                <span class="h01-spec-k">INTRO &amp; GUIDE</span>
+                <span class="h01-spec-v">认识打洲社 ↓</span>
               </button>
               <button class="h01-spec-cell reveal-item rv-spec3" type="button" data-jump="ch-04">
                 <span class="h01-spec-k">HKU CAMPUS</span>
@@ -168,107 +168,96 @@
       </div>
     </section>
 
-    <!-- ==================== CHAPTER 02: ACTIVE OPERATION (NIGHT-OPS TELEMETRY) ==================== -->
+    <!-- ==================== CHAPTER 02: INTRO & SITE MAP (VISUAL-FIRST) ==================== -->
     <section class="chapter-track ch-track-02" id="ch-02" data-chapter="1">
       <div class="chapter-sticky">
-        <div class="chapter-stage stage-02 tactical-grid-bg">
-          <div class="h02-ghost-num" aria-hidden="true">02</div>
-          <div class="h02-scanline" aria-hidden="true"></div>
-          <div class="h02-accent-bar" aria-hidden="true"></div>
+        <div class="chapter-stage stage-02-intro">
+          <div class="h02-blueprint-lines" aria-hidden="true"></div>
+          <div class="h02-intro-ghost" aria-hidden="true">02</div>
 
-          <div class="container h02-layout">
-            <!-- Left Briefing Column -->
-            <div class="h02-brief">
-              <div class="h02-chapter-tag">
-                <span class="h02-tag-sq"></span>
-                <span>02 // ACTIVE OPERATION</span>
-              </div>
+          <div class="container h02-intro-layout">
+            <!-- Left: HKU × Delta Force Dual-Layer Photography Stage -->
+            <div class="h02-visual">
+              <div class="h02-photo-stage">
+                <div class="h02-photo-accent" aria-hidden="true"></div>
 
-              <div class="h02-status-row">
-                <span class="h02-live-badge" id="h02Badge">
-                  <span class="h02-live-dot" id="h02Dot"></span>
-                  <span id="h02BadgeText">LIVE NOW</span>
-                </span>
-                <span class="h02-window" id="h02Window">12.18 12:00 – 12.29 02:00</span>
-              </div>
+                <figure class="h02-photo-main">
+                  <img src="assets/ch03_hku_main.webp" alt="香港大学本部大楼" loading="lazy" decoding="async" />
+                  <div class="h02-photo-scrim" aria-hidden="true"></div>
+                  <span class="h02-pc tl" aria-hidden="true"></span>
+                  <span class="h02-pc tr" aria-hidden="true"></span>
+                  <span class="h02-pc bl" aria-hidden="true"></span>
+                  <img class="h02-main-emblem" src="assets/df_triangle_white.png" alt="" aria-hidden="true" />
+                  <figcaption class="h02-photo-cap">
+                    <span class="h02-cap-title">HKU MAIN BUILDING</span>
+                    <span class="h02-cap-coord">22°16'59"N · 114°08'14"E</span>
+                  </figcaption>
+                </figure>
 
-              <h2 class="h02-title" id="h02Title">S12 纵横巅峰赛</h2>
-              <p class="h02-desc" id="h02Desc">跨双周末自由冲榜 · PC / 移动端独立分榜 · 允许跨队多次提交，取个人最高单局队伍积分。</p>
-
-              <!-- Countdown HUD -->
-              <div class="h02-countdown">
-                <span class="h02-cd-label" id="h02CdLabel">活动进行中 · 距截榜还有</span>
-                <span class="h02-cd-timer" id="h02CdTimer">--天 --:--:--</span>
-              </div>
-
-              <!-- KPI Row -->
-              <div class="h02-kpis">
-                <div class="h02-kpi stg-k1">
-                  <span class="h02-kpi-k">有效对局</span>
-                  <span class="h02-kpi-v" id="h02Matches">--</span>
-                </div>
-                <div class="h02-kpi stg-k2">
-                  <span class="h02-kpi-k">上榜选手</span>
-                  <span class="h02-kpi-v" id="h02Players">--</span>
-                </div>
-                <div class="h02-kpi stg-k3">
-                  <span class="h02-kpi-k">最近更新</span>
-                  <span class="h02-kpi-v is-sm" id="h02Updated">--</span>
-                </div>
-              </div>
-
-              <div class="h02-cta-row">
-                <a class="h02-btn-primary" href="events/apex-s12/">
-                  <span>查看完整实时榜单与赛规</span>
-                  <span aria-hidden="true">→</span>
-                </a>
-                <a class="h02-btn-ghost" href="events/">活动中心</a>
+                <figure class="h02-photo-inset">
+                  <img src="assets/ch03_df_ops.webp" alt="三角洲行动战术大厅" loading="lazy" decoding="async" />
+                  <div class="h02-inset-scrim" aria-hidden="true"></div>
+                  <figcaption class="h02-inset-tag">DELTA FORCE // OPS</figcaption>
+                </figure>
               </div>
             </div>
 
-            <!-- Right Live Leader Telemetry Console -->
-            <div class="h02-console">
-              <div class="h02-console-head">
-                <span class="h02-ch-title">LIVE LEADER TELEMETRY</span>
-                <span class="h02-ch-sub" id="h02AchSummary">ACHIEVEMENTS // --</span>
+            <!-- Right: Concise Intro & 3 Visual Icon Navigation Cards -->
+            <div class="h02-copy">
+              <div class="h02-chapter-tag">
+                <span class="h02-tag-sq"></span>
+                <span>02 // ABOUT &amp; GUIDE</span>
               </div>
 
-              <div class="h02-tracks" id="h02Tracks">
-                <!-- PC Leader -->
-                <article class="h02-leader-panel is-pc" id="h02PcPanel">
-                  <span class="h02-corner tl" aria-hidden="true"></span>
-                  <span class="h02-corner br" aria-hidden="true"></span>
-                  <div class="h02-lp-top">
-                    <span class="h02-lp-track">PC 端榜首</span>
-                    <span class="h02-lp-tier" id="h02PcTier">待同步</span>
-                  </div>
-                  <div class="h02-lp-score-row">
-                    <span class="h02-lp-rank">#01</span>
-                    <span class="h02-lp-score" id="h02PcScore">--</span>
-                  </div>
-                  <div class="h02-lp-chips" id="h02PcChips">
-                    <span class="h02-chip">正在读取实时数据…</span>
-                  </div>
-                  <div class="h02-lp-sub" id="h02PcSub"></div>
-                </article>
+              <h2 class="h02-intro-title">扎根港大的<br />三角洲玩家社群</h2>
+              <p class="h02-intro-lead">免费开放、端手双端、零门槛找搭子。这里可以：</p>
 
-                <!-- Mobile Leader -->
-                <article class="h02-leader-panel is-mobile" id="h02MobPanel">
-                  <span class="h02-corner tl" aria-hidden="true"></span>
-                  <span class="h02-corner br" aria-hidden="true"></span>
-                  <div class="h02-lp-top">
-                    <span class="h02-lp-track">移动端榜首</span>
-                    <span class="h02-lp-tier" id="h02MobTier">待同步</span>
+              <div class="h02-nav-cards">
+                <a class="h02-nav-card" href="events/?cat=tournament" data-card="0">
+                  <span class="h02-nav-ico" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter">
+                      <path d="M6 4h12v5a6 6 0 0 1-12 0V4z"/>
+                      <path d="M6 6H3v2a3 3 0 0 0 3 3"/>
+                      <path d="M18 6h3v2a3 3 0 0 1-3 3"/>
+                      <path d="M12 15v4M8 20h8"/>
+                    </svg>
+                  </span>
+                  <div class="h02-nav-body">
+                    <span class="h02-nav-title">赛事活动</span>
+                    <span class="h02-nav-sub">校内冲榜 · 跨校联赛</span>
                   </div>
-                  <div class="h02-lp-score-row">
-                    <span class="h02-lp-rank">#01</span>
-                    <span class="h02-lp-score" id="h02MobScore">--</span>
+                  <span class="h02-nav-arrow" aria-hidden="true">→</span>
+                </a>
+
+                <a class="h02-nav-card" href="events/?cat=community" data-card="1">
+                  <span class="h02-nav-ico is-amber" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter">
+                      <rect x="3" y="8" width="18" height="4"/>
+                      <path d="M5 12v8h14v-8M12 8v12"/>
+                      <path d="M12 8H8.5a2 2 0 1 1 0-4C11 4 12 8 12 8z"/>
+                      <path d="M12 8h3.5a2 2 0 1 0 0-4C13 4 12 8 12 8z"/>
+                    </svg>
+                  </span>
+                  <div class="h02-nav-body">
+                    <span class="h02-nav-title">社群活动</span>
+                    <span class="h02-nav-sub">跨年福利 · 趣味挑战</span>
                   </div>
-                  <div class="h02-lp-chips" id="h02MobChips">
-                    <span class="h02-chip">正在读取实时数据…</span>
+                  <span class="h02-nav-arrow" aria-hidden="true">→</span>
+                </a>
+
+                <a class="h02-nav-card" href="guide/" data-card="2">
+                  <span class="h02-nav-ico is-white" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter">
+                      <circle cx="12" cy="12" r="9"/>
+                      <polygon points="10,10 16,8 14,14 8,16"/>
+                    </svg>
+                  </span>
+                  <div class="h02-nav-body">
+                    <span class="h02-nav-title">社员指南</span>
+                    <span class="h02-nav-sub">入群说明 · NFC 碰卡</span>
                   </div>
-                  <div class="h02-lp-sub" id="h02MobSub"></div>
-                </article>
+                  <span class="h02-nav-arrow" aria-hidden="true">→</span>
+                </a>
               </div>
             </div>
           </div>
@@ -276,75 +265,84 @@
       </div>
     </section>
 
-    <!-- ==================== CHAPTER 03: SOCIETY PROFILE (ARCHITECTURAL BLUEPRINT) ==================== -->
+    <!-- ==================== CHAPTER 03: FEATURED EVENTS (VISUAL POSTER CARDS) ==================== -->
     <section class="chapter-track ch-track-03" id="ch-03" data-chapter="2">
       <div class="chapter-sticky">
-        <div class="chapter-stage stage-03">
-          <div class="h03-blueprint-lines" aria-hidden="true"></div>
-          <div class="h03-ghost-num" aria-hidden="true">03</div>
+        <div class="chapter-stage stage-03-events tactical-grid-bg">
+          <div class="h03-ev-ghost" aria-hidden="true">03</div>
+          <div class="h03-scanline" aria-hidden="true"></div>
+          <div class="h03-accent-bar" aria-hidden="true"></div>
 
-          <div class="container h03-layout">
-            <!-- Left HKU × Delta Force Editorial Photo Stage -->
-            <div class="h03-visual">
-              <div class="h03-photo-stage">
-                <div class="h03-photo-accent" aria-hidden="true"></div>
-
-                <figure class="h03-photo-main">
-                  <img src="assets/ch03_hku_main.webp" alt="香港大学本部大楼" loading="lazy" decoding="async" />
-                  <div class="h03-photo-scrim" aria-hidden="true"></div>
-                  <span class="h03-pc tl" aria-hidden="true"></span>
-                  <span class="h03-pc tr" aria-hidden="true"></span>
-                  <span class="h03-pc bl" aria-hidden="true"></span>
-                  <img class="h03-main-emblem" src="assets/df_triangle_white.png" alt="" aria-hidden="true" />
-                  <figcaption class="h03-photo-cap">
-                    <span class="h03-cap-title">HKU MAIN BUILDING</span>
-                    <span class="h03-cap-coord">22°16'59"N · 114°08'14"E</span>
-                  </figcaption>
-                </figure>
-
-                <figure class="h03-photo-inset">
-                  <img src="assets/ch03_df_ops.webp" alt="三角洲行动战术大厅" loading="lazy" decoding="async" />
-                  <div class="h03-inset-scrim" aria-hidden="true"></div>
-                  <figcaption class="h03-inset-tag">DELTA FORCE // OPS</figcaption>
-                </figure>
+          <div class="container h03-ev-layout">
+            <div class="h03-ev-head">
+              <div>
+                <div class="h03-chapter-tag">
+                  <span class="h03-tag-sq"></span>
+                  <span>03 // FEATURED EVENTS</span>
+                </div>
+                <h2 class="h03-ev-title">近期活动</h2>
+                <p class="h03-ev-sub">选一个感兴趣的活动，点进去就能看玩法和报名。</p>
+              </div>
+              <div class="h03-ev-links">
+                <a class="h03-cat-chip" href="events/?cat=tournament">赛事活动</a>
+                <a class="h03-cat-chip" href="events/?cat=community">社群活动</a>
+                <a class="h02-btn-ghost" href="events/">全部活动 →</a>
               </div>
             </div>
 
-            <!-- Right Editorial Narrative (Hairline Architectural Rows) -->
-            <div class="h03-copy">
-              <div class="h03-chapter-tag">
-                <span class="h03-tag-sq"></span>
-                <span>03 // ABOUT THE SOCIETY</span>
-              </div>
+            <div class="h03-ev-grid">
+              <!-- Card 1: Community Event (New Year 2027) -->
+              <article class="h03-ev-card is-ny" id="h03NyCard">
+                <div class="h03-ev-cover is-ny">
+                  <div class="h03-ev-wm" aria-hidden="true">2027</div>
+                  <div class="h03-ev-tags">
+                    <span class="h03-cat-pill is-community">社群活动</span>
+                    <span class="h03-state-pill" id="h03NyState">
+                      <span class="h03-state-dot" aria-hidden="true"></span>
+                      <span id="h03NyStateText">进行中</span>
+                    </span>
+                  </div>
+                  <div class="h03-ny-focal">
+                    <span class="h03-ny-prize">3 张通行证</span>
+                    <span class="h03-ny-target">342,027 · K/D 4.30</span>
+                  </div>
+                </div>
+                <div class="h03-ev-body">
+                  <div>
+                    <h3 class="h03-ev-name">过三爆四，劲过新春</h3>
+                    <p class="h03-ev-desc">烽火撤离控分、全面战场控 K/D、全员抽奖。</p>
+                  </div>
+                  <div class="h03-ev-foot">
+                    <span class="h03-ev-meta" id="h03NyCd">12.29 – 01.02</span>
+                    <a class="h02-btn-primary h03-ev-cta" href="events/newyear-2027/">立即参与 →</a>
+                  </div>
+                </div>
+              </article>
 
-              <h2 class="h03-title">扎根港大的<br />《三角洲行动》玩家社群</h2>
-              <p class="h03-lead">
-                前身是香港大学全面战场队伍，现已扩展为面向全体港大玩家的综合战术社群。无论你是新手摸金还是老兵冲分，在薄扶林都能随时找到同频搭子。
-              </p>
-
-              <div class="h03-rows">
-                <div class="h03-row" data-row="0">
-                  <span class="h03-row-idx">01</span>
-                  <div class="h03-row-body">
-                    <h3>全模式覆盖</h3>
-                    <p>烽火地带 · 全面战场 · 黑潮爆破，零段位门槛，一个人进群也能随时凑队开黑。</p>
+              <!-- Card 2: Tournament Event (Apex S12) -->
+              <article class="h03-ev-card is-apex" id="h03ApexCard">
+                <div class="h03-ev-cover is-apex">
+                  <div class="h03-ev-wm" aria-hidden="true">APEX</div>
+                  <img class="h03-ev-op" src="assets/hero_operator.webp" alt="" loading="lazy" decoding="async" aria-hidden="true" />
+                  <div class="h03-ev-tags">
+                    <span class="h03-cat-pill is-tournament">赛事活动</span>
+                    <span class="h03-state-pill is-ended" id="h03ApexState">
+                      <span class="h03-state-dot" aria-hidden="true"></span>
+                      <span id="h03ApexStateText">已结束</span>
+                    </span>
                   </div>
                 </div>
-                <div class="h03-row" data-row="1">
-                  <span class="h03-row-idx">02</span>
-                  <div class="h03-row-body">
-                    <h3>双端独立生态</h3>
-                    <p>PC 端与移动端独立分榜竞技，支持跨队自由组排，兼顾硬核冲榜与轻松日常局。</p>
+                <div class="h03-ev-body">
+                  <div>
+                    <h3 class="h03-ev-name">S12 纵横巅峰赛</h3>
+                    <p class="h03-ev-desc">PC / 移动端双端自由冲榜，查看终榜与五大成就。</p>
+                  </div>
+                  <div class="h03-ev-foot">
+                    <span class="h03-ev-meta" id="h03ApexMeta">12.18 – 12.29</span>
+                    <a class="h02-btn-ghost h03-ev-cta" id="h03ApexCta" href="events/apex-s12/">查看终榜 →</a>
                   </div>
                 </div>
-                <div class="h03-row" data-row="2">
-                  <span class="h03-row-idx">03</span>
-                  <div class="h03-row-body">
-                    <h3>校内社群文化</h3>
-                    <p>定期组织校内特色赛事与主题活动，把热爱《三角洲行动》的港大玩家聚在一起。</p>
-                  </div>
-                </div>
-              </div>
+              </article>
             </div>
           </div>
         </div>
@@ -453,8 +451,8 @@
 
   <div id="site-footer-mount"></div>
 
-  <script src="assets/nav.js?v=20261229e"></script>
-  <script defer src="assets/supabase-client.js?v=20261229e"></script>
-  <script src="assets/home.js?v=20261229e"></script>
+  <script src="assets/nav.js?v=20261230a"></script>
+  <script defer src="assets/supabase-client.js?v=20261230a"></script>
+  <script src="assets/home.js?v=20261230a"></script>
 </body>
 </html>

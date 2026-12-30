@@ -13,7 +13,7 @@
   const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const tracks = Array.from(document.querySelectorAll('.chapter-track'));
   const rulerBtns = Array.from(document.querySelectorAll('.ruler-btn'));
-  const h03Rows = Array.from(document.querySelectorAll('.h03-row'));
+  const h02Cards = Array.from(document.querySelectorAll('.h02-nav-card'));
   const rootEl = document.documentElement;
 
   // Trigger staggered Hero entrance sequence immediately on load
@@ -66,7 +66,7 @@
         t.style.setProperty('--p', '0');
         t.style.setProperty('--enter', '0');
       });
-      h03Rows.forEach(function (r) { r.classList.add('is-lit'); });
+      h02Cards.forEach(function (c) { c.classList.add('is-lit'); });
       let best = 0;
       let bestDist = Infinity;
       tracks.forEach(function (t, idx) {
@@ -128,10 +128,10 @@
       track.style.setProperty('--p', p.toFixed(4));
       track.style.setProperty('--enter', enter.toFixed(4));
 
-      if (idx === 2) {
-        const litThreshold = stickyMode ? [0.05, 0.3, 0.55] : [0.22, 0.38, 0.54];
-        h03Rows.forEach(function (row, rIdx) {
-          row.classList.toggle('is-lit', p >= litThreshold[rIdx]);
+      if (idx === 1) {
+        const litThreshold = stickyMode ? [0.04, 0.24, 0.44] : [0.22, 0.36, 0.5];
+        h02Cards.forEach(function (card, cIdx) {
+          card.classList.toggle('is-lit', p >= litThreshold[cIdx]);
         });
       }
     });
@@ -215,38 +215,31 @@
   window.addEventListener('scroll', scheduleScrollUpdate, { passive: true });
   window.addEventListener('resize', scheduleScrollUpdate, { passive: true });
 
-  /* ================= Live scores.json Hydration (Ch01 pill + Ch02 console) ================= */
-  const ch2State = {
-    config: site.FALLBACK_CONFIG,
-    matches: []
+  /* ================= Live Event Status Hydration (Ch01 pill + Ch03 cards) ================= */
+  const APEX_WINDOW = {
+    start: '2026-12-18T12:00:00+08:00',
+    end: '2026-12-29T02:00:00+08:00'
+  };
+  const NY_WINDOW = {
+    start: '2026-12-29T12:00:00+08:00',
+    end: '2027-01-02T20:00:00+08:00'
   };
 
-  function updateCh2Countdown() {
-    const cd = site.computeCountdownState(ch2State.config.startTime, ch2State.config.endTime);
-    const nyCd = site.computeCountdownState('2026-12-29T12:00:00+08:00', '2027-01-02T20:00:00+08:00');
-    const badge = document.getElementById('h02Badge');
-    const badgeText = document.getElementById('h02BadgeText');
-    const label = document.getElementById('h02CdLabel');
-    const timer = document.getElementById('h02CdTimer');
-    const title = document.getElementById('h02Title');
-    const desc = document.getElementById('h02Desc');
+  function updateEventStatusUI() {
+    const apexCd = site.computeCountdownState(APEX_WINDOW.start, APEX_WINDOW.end);
+    const nyCd = site.computeCountdownState(NY_WINDOW.start, NY_WINDOW.end);
+
     const h01Pill = document.getElementById('h01LivePill');
     const h01Text = document.getElementById('h01LiveText');
-
-    if (badge) badge.classList.toggle('is-ended', cd.phase === 'ended');
-    if (badgeText) badgeText.textContent = cd.badge;
-    if (label) label.textContent = cd.label;
-    if (timer) timer.textContent = cd.timerText;
-
     if (h01Pill && h01Text) {
-      if (cd.phase !== 'ended') {
-        h01Pill.classList.remove('is-ended');
-        h01Pill.href = 'events/apex-s12/';
-        h01Text.textContent = cd.phase === 'upcoming' ? 'S12 纵横巅峰赛即将开榜 →' : 'S12 纵横巅峰赛进行中 →';
-      } else if (nyCd.phase !== 'ended') {
+      if (nyCd.phase !== 'ended') {
         h01Pill.classList.remove('is-ended');
         h01Pill.href = 'events/newyear-2027/';
         h01Text.textContent = nyCd.phase === 'upcoming' ? '过三爆四 · 跨年挑战即将开启 →' : '过三爆四 · 跨年挑战进行中 →';
+      } else if (apexCd.phase !== 'ended') {
+        h01Pill.classList.remove('is-ended');
+        h01Pill.href = 'events/apex-s12/';
+        h01Text.textContent = 'S12 纵横巅峰赛进行中 →';
       } else {
         h01Pill.classList.add('is-ended');
         h01Pill.href = 'events/';
@@ -254,85 +247,33 @@
       }
     }
 
-    if (cd.phase === 'ended' && title && desc) {
-      title.textContent = 'S12 纵横巅峰赛 · 已归档';
-      desc.textContent = '当期赛事已圆满截榜，可点击查阅最终双端榜单与五大成就得主，或前往活动中心查看最新活动。';
+    const nyCard = document.getElementById('h03NyCard');
+    const nyState = document.getElementById('h03NyState');
+    const nyStateText = document.getElementById('h03NyStateText');
+    const nyCdEl = document.getElementById('h03NyCd');
+    if (nyState && nyStateText) {
+      const ended = nyCd.phase === 'ended';
+      nyState.classList.toggle('is-ended', ended);
+      if (nyCard) nyCard.classList.toggle('is-ended-card', ended);
+      nyStateText.textContent = ended ? '已结束' : (nyCd.phase === 'upcoming' ? '即将开启' : '进行中');
     }
-  }
-
-  function renderLeaderPanel(prefix, board, platformLabel) {
-    const tierEl = document.getElementById(prefix + 'Tier');
-    const scoreEl = document.getElementById(prefix + 'Score');
-    const chipsEl = document.getElementById(prefix + 'Chips');
-    const subEl = document.getElementById(prefix + 'Sub');
-
-    if (!board.length) {
-      if (tierEl) tierEl.textContent = 'WAITING';
-      if (scoreEl) scoreEl.textContent = '--';
-      if (chipsEl) chipsEl.innerHTML = '<span class="h02-chip">暂无已核验战绩</span>';
-      if (subEl) subEl.textContent = platformLabel + '赛道虚位以待';
-      return;
+    if (nyCdEl) {
+      nyCdEl.textContent = nyCd.phase === 'ended'
+        ? '12.29 – 01.02 · 已结束'
+        : (nyCd.phase === 'upcoming' ? '距开启 ' : '剩 ') + nyCd.timerText;
     }
 
-    const groups = site.groupByRank(board);
-    const top = groups[0];
-    if (tierEl) tierEl.textContent = top.tiers.join(' / ');
-    if (scoreEl) scoreEl.textContent = site.fmtScore(top.score);
-    if (chipsEl) {
-      chipsEl.innerHTML = top.players.map(function (pid) {
-        return '<span class="h02-chip">' + site.escapeHtml(pid) + '</span>';
-      }).join('');
+    const apexCard = document.getElementById('h03ApexCard');
+    const apexState = document.getElementById('h03ApexState');
+    const apexStateText = document.getElementById('h03ApexStateText');
+    const apexCta = document.getElementById('h03ApexCta');
+    if (apexState && apexStateText) {
+      const ended = apexCd.phase === 'ended';
+      apexState.classList.toggle('is-ended', ended);
+      if (apexCard) apexCard.classList.toggle('is-ended-card', ended);
+      apexStateText.textContent = ended ? '已结束' : '进行中';
+      if (apexCta) apexCta.textContent = ended ? '查看终榜 →' : '进入赛事 →';
     }
-    if (subEl) {
-      if (groups.length > 1) {
-        const second = groups[1];
-        subEl.textContent = '亚军 #02：' + second.players.join(' / ') + '（' + site.fmtScore(second.score) + '）';
-      } else {
-        subEl.textContent = '当前共 ' + board.length + ' 位选手上榜 · 更新时间 ' + (top.times[0] || '--');
-      }
-    }
-  }
-
-  function renderCh2Data() {
-    const matches = ch2State.matches;
-    const allPlayers = new Set();
-    matches.forEach(function (m) {
-      (m.players || []).forEach(function (p) { allPlayers.add(p); });
-    });
-
-    const elMatches = document.getElementById('h02Matches');
-    const elPlayers = document.getElementById('h02Players');
-    const elUpdated = document.getElementById('h02Updated');
-    const elAch = document.getElementById('h02AchSummary');
-
-    if (elMatches) elMatches.textContent = String(matches.length);
-    if (elPlayers) elPlayers.textContent = String(allPlayers.size);
-    if (elUpdated) elUpdated.textContent = ch2State.config.updatedAt || '待开榜';
-
-    const pcBoard = site.computeLeaderboard(matches, 'PC');
-    const mobBoard = site.computeLeaderboard(matches, 'MOBILE');
-    const pcAch = site.computeAchievements(matches, 'PC').filter(function (a) { return !!a.match; }).length;
-    const mobAch = site.computeAchievements(matches, 'MOBILE').filter(function (a) { return !!a.match; }).length;
-
-    if (elAch) elAch.textContent = 'ACHIEVEMENTS // PC ' + pcAch + '/5 · MOBILE ' + mobAch + '/5';
-
-    renderLeaderPanel('h02Pc', pcBoard, 'PC');
-    renderLeaderPanel('h02Mob', mobBoard, '移动端');
-    updateCh2Countdown();
-  }
-
-  async function loadScores() {
-    try {
-      const res = await fetch('data/scores.json', { cache: 'no-store' });
-      if (res.ok) {
-        const json = await res.json();
-        if (json.config) ch2State.config = Object.assign({}, site.FALLBACK_CONFIG, json.config);
-        if (Array.isArray(json.matches)) ch2State.matches = json.matches;
-      }
-    } catch (e) {
-      // Offline file:// fallback stays clean
-    }
-    renderCh2Data();
   }
 
   /* ================= Chapter 04: Shared 3D Physics + Lazy Three.js PBR Emboss ================= */
@@ -372,7 +313,7 @@
   function ensureThreeCardLoaded() {
     if (threeLoadStarted || !cardStage || !cardCanvas) return;
     threeLoadStarted = true;
-    import('./card3d.js?v=20261229e')
+    import('./card3d.js?v=20261230a')
       .then(function (mod) {
         return mod.mountEmbossCard3D({
           stage: cardStage,
@@ -621,6 +562,6 @@
   });
 
   updateScrollState();
-  loadScores();
-  setInterval(updateCh2Countdown, 1000);
+  updateEventStatusUI();
+  setInterval(updateEventStatusUI, 1000);
 })();
