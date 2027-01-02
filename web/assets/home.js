@@ -12,7 +12,6 @@
   const site = window.DFS_SITE;
   const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const tracks = Array.from(document.querySelectorAll('.chapter-track'));
-  const rulerBtns = Array.from(document.querySelectorAll('.ruler-btn'));
   const h02Cards = Array.from(document.querySelectorAll('.h02-nav-card'));
   const rootEl = document.documentElement;
 
@@ -23,7 +22,6 @@
     });
   }
 
-  let activeChapterIdx = 0;
   let rafScrollQueued = false;
   let glideRaf = 0;
 
@@ -38,16 +36,6 @@
   function getNavOffset() {
     const cssVal = parseFloat(getComputedStyle(rootEl).getPropertyValue('--nav-h'));
     return isNaN(cssVal) ? 60 : cssVal;
-  }
-
-  function setActiveRuler(idx) {
-    if (idx === activeChapterIdx && rulerBtns[idx] && rulerBtns[idx].classList.contains('is-active')) {
-      return;
-    }
-    activeChapterIdx = idx;
-    rulerBtns.forEach(function (btn, i) {
-      btn.classList.toggle('is-active', i === idx);
-    });
   }
 
   function updateScrollState() {
@@ -67,22 +55,10 @@
         t.style.setProperty('--enter', '0');
       });
       h02Cards.forEach(function (c) { c.classList.add('is-lit'); });
-      let best = 0;
-      let bestDist = Infinity;
-      tracks.forEach(function (t, idx) {
-        const dist = Math.abs(t.getBoundingClientRect().top - navH);
-        if (dist < bestDist) {
-          bestDist = dist;
-          best = idx;
-        }
-      });
-      setActiveRuler(best);
       return;
     }
 
     const stickyMode = isDesktopSticky();
-    let bestIdx = 0;
-    let bestScore = Infinity;
 
     tracks.forEach(function (track, idx) {
       const rect = track.getBoundingClientRect();
@@ -101,28 +77,11 @@
         } else {
           enter = 0;
         }
-
-        const inView = rect.top <= navH + stageH * 0.45 && rect.bottom >= navH + stageH * 0.45;
-        if (inView) {
-          bestIdx = idx;
-          bestScore = 0;
-        } else if (bestScore > 0) {
-          const dist = Math.abs((rect.top + rect.height / 2) - (navH + stageH / 2));
-          if (dist < bestScore) {
-            bestScore = dist;
-            bestIdx = idx;
-          }
-        }
       } else {
         const total = Math.max(1, rect.height + stageH);
         p = clamp((vh - rect.top) / total, 0, 1);
         const midDelta = (rect.top + rect.height / 2) - (navH + stageH / 2);
         enter = clamp(midDelta / stageH, -1, 1);
-        const dist = Math.abs(midDelta);
-        if (dist < bestScore) {
-          bestScore = dist;
-          bestIdx = idx;
-        }
       }
 
       track.style.setProperty('--p', p.toFixed(4));
@@ -136,7 +95,6 @@
       }
     });
 
-    setActiveRuler(bestIdx);
     window.__dfsCardScrollTilt = getChapter04ScrollTilt();
   }
 
@@ -191,12 +149,6 @@
 
     glideRaf = requestAnimationFrame(step);
   }
-
-  rulerBtns.forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      glideToChapter(btn.dataset.target);
-    });
-  });
 
   document.querySelectorAll('[data-jump]').forEach(function (btn) {
     btn.addEventListener('click', function () {
@@ -313,7 +265,7 @@
   function ensureThreeCardLoaded() {
     if (threeLoadStarted || !cardStage || !cardCanvas) return;
     threeLoadStarted = true;
-    import('./card3d.js?v=20261230a')
+    import('./card3d.js?v=20270102a')
       .then(function (mod) {
         return mod.mountEmbossCard3D({
           stage: cardStage,

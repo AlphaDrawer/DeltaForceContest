@@ -1,0 +1,44 @@
+[
+  {
+    "id": "hku-beacon-2027",
+    "visible": false,
+    "tier": "flagship",
+    "category": "tournament",
+    "categoryLabel": "旗舰赛事",
+    "title": "香港高校三角洲烽火联赛",
+    "desc": "面向香港高校战队的联合赛事，待官方审批完成后开放报名。",
+    "dateRange": "待定",
+    "href": "",
+    "coverImage": "../assets/hero_operator.webp",
+    "startTime": "2027-02-15T18:00:00+08:00",
+    "endTime": "2027-02-26T23:00:00+08:00"
+  },
+  {
+    "id": "newyear-2027",
+    "visible": true,
+    "tier": "standard",
+    "category": "community",
+    "categoryLabel": "社群活动",
+    "title": "过三爆四，劲过新春",
+    "desc": "在烽火地带成功撤离且带出物资价值最接近 342,027，或在全面战场单局 K/D 最接近 4.30，即可赢得对应模式的赛季通行证；所有提交有效截图的同学还会自动参与抽奖，再送出 1 张通行证。",
+    "dateRange": "12.29 – 01.02",
+    "href": "newyear-2027/",
+    "coverImage": "../assets/event_ny_dwolf.webp",
+    "startTime": "2026-12-29T12:00:00+08:00",
+    "endTime": "2027-01-02T20:00:00+08:00"
+  },
+  {
+    "id": "apex-s12",
+    "visible": true,
+    "tier": "standard",
+    "category": "tournament",
+    "categoryLabel": "赛事活动",
+    "title": "S12 纵横巅峰赛",
+    "desc": "面向港大及校外固排队友的校内冲榜赛，PC 端与移动端分开排名，提交个人单局最高队伍积分即可角逐前排与五项趣味成就。",
+    "dateRange": "12.18 – 12.29",
+    "href": "apex-s12/",
+    "coverImage": "../assets/hero_operator.webp",
+    "startTime": "2026-12-18T12:00:00+08:00",
+    "endTime": "2026-12-29T02:00:00+08:00"
+  }
+]

@@ -1,5 +1,6 @@
 /* ==========================================================================
    Delta Force Society, HKU — Events Hub Page Controller
+   Loads catalog from ../data/events.json (supports hidden flagship entries)
    Category tabs: all | tournament | community (active events auto-sorted first)
    ========================================================================== */
 (function () {
@@ -7,27 +8,34 @@
 
   const site = window.DFS_SITE;
   const VALID_CATS = ['all', 'tournament', 'community'];
+  const ASSET_VERSION = '20270102a';
 
-  const EVENTS_CATALOG = [
+  const FALLBACK_EVENTS = [
     {
       id: 'newyear-2027',
+      visible: true,
+      tier: 'standard',
       category: 'community',
       categoryLabel: '社群活动',
       title: '过三爆四，劲过新春',
-      desc: '控分挑战 + 全员抽奖，共送出 3 张通行证。',
+      desc: '在烽火地带成功撤离且带出物资价值最接近 342,027，或在全面战场单局 K/D 最接近 4.30，即可赢得对应模式的赛季通行证；所有提交有效截图的同学还会自动参与抽奖，再送出 1 张通行证。',
       dateRange: '12.29 – 01.02',
       href: 'newyear-2027/',
+      coverImage: '../assets/event_ny_dwolf.webp',
       startTime: '2026-12-29T12:00:00+08:00',
       endTime: '2027-01-02T20:00:00+08:00'
     },
     {
       id: 'apex-s12',
+      visible: true,
+      tier: 'standard',
       category: 'tournament',
       categoryLabel: '赛事活动',
       title: 'S12 纵横巅峰赛',
-      desc: 'PC / 移动端双端独立冲榜，查看终榜与五大成就。',
+      desc: '面向港大及校外固排队友的校内冲榜赛，PC 端与移动端分开排名，提交个人单局最高队伍积分即可角逐前排与五项趣味成就。',
       dateRange: '12.18 – 12.29',
       href: 'apex-s12/',
+      coverImage: '../assets/hero_operator.webp',
       startTime: '2026-12-18T12:00:00+08:00',
       endTime: '2026-12-29T02:00:00+08:00'
     }
@@ -41,10 +49,15 @@
     return 'all';
   }
 
+  let catalog = FALLBACK_EVENTS.slice();
   let currentCat = getInitialCategory();
   let apexConfig = site.FALLBACK_CONFIG;
   let apexMatches = [];
   let nyRegCount = null;
+
+  function getVisibleEvents() {
+    return catalog.filter(function (ev) { return ev && ev.visible !== false; });
+  }
 
   function getPhaseInfo(ev) {
     const start = ev.id === 'apex-s12' ? apexConfig.startTime : ev.startTime;
@@ -66,28 +79,30 @@
 
   function renderEvents() {
     syncTabActive();
+    const activeCatalog = getVisibleEvents();
 
-    const cntAll = EVENTS_CATALOG.length;
-    const cntTournament = EVENTS_CATALOG.filter(function (x) { return x.category === 'tournament'; }).length;
-    const cntCommunity = EVENTS_CATALOG.filter(function (x) { return x.category === 'community'; }).length;
+    const cntAll = activeCatalog.length;
+    const cntTournament = activeCatalog.filter(function (x) { return x.category === 'tournament'; }).length;
+    const cntCommunity = activeCatalog.filter(function (x) { return x.category === 'community'; }).length;
 
     document.getElementById('cntAll').textContent = String(cntAll);
     document.getElementById('cntTournament').textContent = String(cntTournament);
     document.getElementById('cntCommunity').textContent = String(cntCommunity);
 
-    const visible = EVENTS_CATALOG
+    const visible = activeCatalog
       .map(function (ev) { return { ev: ev, info: getPhaseInfo(ev) }; })
       .filter(function (item) {
         return currentCat === 'all' || item.ev.category === currentCat;
       })
       .sort(function (a, b) {
-        return a.info.order - b.info.order;
+        const tierA = a.ev.tier === 'flagship' && !a.info.ended ? -1 : 0;
+        const tierB = b.ev.tier === 'flagship' && !b.info.ended ? -1 : 0;
+        return (a.info.order - b.info.order) || (tierA - tierB);
       });
 
     const totalNote = document.getElementById('eventsTotalNote');
     if (totalNote) {
-      const catNames = { all: '全部活动', tournament: '赛事活动', community: '社群活动' };
-      totalNote.textContent = (catNames[currentCat] || '活动') + ' · 共 ' + visible.length + ' 项（进行中优先）';
+      totalNote.textContent = '共 ' + visible.length + ' 项';
     }
 
     const grid = document.getElementById('eventsGrid');
@@ -103,50 +118,38 @@
     grid.innerHTML = visible.map(function (item) {
       const ev = item.ev;
       const info = item.info;
-      const cardCls = 'event-card' + (info.ended ? ' is-ended-card' : '');
+      const isFlagship = ev.tier === 'flagship';
+      const isNy = ev.id === 'newyear-2027';
+      const cardCls = 'event-card' + (isFlagship ? ' is-flagship' : '') + (info.ended ? ' is-ended-card' : '');
+      const mediaCls = 'ec-media' + (isFlagship ? ' is-flagship' : (isNy ? ' is-ny' : ''));
+      const catCls = 'ec-cat-pill ' + (isFlagship ? 'is-flagship' : (ev.category === 'community' ? 'is-community' : 'is-tournament'));
       const stateCls = 'ec-state-pill' + (info.ended ? ' is-ended' : '');
+      const wmText = isFlagship ? 'PRO' : (isNy ? '2027' : 'APEX');
+      const coverSrc = ev.coverImage ? site.escapeHtml(ev.coverImage) : '';
+      const coverImgHtml = coverSrc
+        ? '<img class="ec-media-op" src="' + coverSrc + '" alt="" loading="lazy" decoding="async" aria-hidden="true" />'
+        : '';
 
-      if (ev.id === 'newyear-2027') {
+      let statChipHtml = '';
+      if (isNy) {
         const regText = nyRegCount === null ? '已报名 --' : ('已报名 ' + nyRegCount + ' 人');
-        return (
-          '<article class="' + cardCls + '">' +
-            '<div class="ec-media is-ny">' +
-              '<div class="ec-media-wm" aria-hidden="true">2027</div>' +
-              '<div class="ec-media-top">' +
-                '<span class="ec-cat-pill is-community">' + site.escapeHtml(ev.categoryLabel) + '</span>' +
-                '<span class="' + stateCls + '"><span class="ec-state-dot" aria-hidden="true"></span><span>' + site.escapeHtml(info.stateLabel) + '</span></span>' +
-              '</div>' +
-              '<div class="ec-ny-highlight">' +
-                '<div class="ec-ny-k">3 张通行证</div>' +
-                '<div class="ec-ny-v">342,027 · K/D 4.30</div>' +
-              '</div>' +
-            '</div>' +
-            '<div class="ec-body">' +
-              '<div>' +
-                '<h2 class="ec-title">' + site.escapeHtml(ev.title) + '</h2>' +
-                '<p class="ec-desc">' + site.escapeHtml(ev.desc) + '</p>' +
-                '<div class="ec-meta-chips">' +
-                  '<span class="ec-chip">' + site.escapeHtml(ev.dateRange) + '</span>' +
-                  '<span class="ec-chip is-green">3 张通行证</span>' +
-                  '<span class="ec-chip" id="nyEvRegChip">' + site.escapeHtml(regText) + '</span>' +
-                '</div>' +
-              '</div>' +
-              '<div class="ec-actions">' +
-                '<span class="ec-countdown" id="nyEvCdText">' + site.escapeHtml(info.shortTimer) + '</span>' +
-                '<a class="ui-btn ui-btn-primary" href="' + site.escapeHtml(ev.href) + '">' + (info.ended ? '查看详情 →' : '立即参与 →') + '</a>' +
-              '</div>' +
-            '</div>' +
-          '</article>'
-        );
+        statChipHtml = '<span class="ec-chip" id="nyEvRegChip">' + site.escapeHtml(regText) + '</span>';
+      } else if (ev.id === 'apex-s12') {
+        statChipHtml = '<span class="ec-chip" id="apexEvMatchesChip">' + apexMatches.length + ' 局有效战绩</span>';
       }
 
+      const safeHref = ev.href ? site.escapeHtml(ev.href) : '#';
+      const ctaLabel = info.ended ? (ev.category === 'tournament' ? '查看终榜 →' : '查看详情 →') : '立即参与 →';
+      const ctaCls = info.ended ? 'ui-btn ui-btn-ghost' : 'ui-btn ui-btn-primary';
+      const cdId = isNy ? 'nyEvCdText' : (ev.id === 'apex-s12' ? 'evCdText' : '');
+
       return (
-        '<article class="' + cardCls + '">' +
-          '<div class="ec-media">' +
-            '<div class="ec-media-wm" aria-hidden="true">APEX</div>' +
-            '<img class="ec-media-op" src="../assets/hero_operator.webp" alt="" aria-hidden="true" />' +
+        '<article class="' + cardCls + '" data-event-id="' + site.escapeHtml(ev.id) + '">' +
+          '<div class="' + mediaCls + '">' +
+            '<div class="ec-media-wm" aria-hidden="true">' + wmText + '</div>' +
+            coverImgHtml +
             '<div class="ec-media-top">' +
-              '<span class="ec-cat-pill is-tournament">' + site.escapeHtml(ev.categoryLabel) + '</span>' +
+              '<span class="' + catCls + '">' + site.escapeHtml(ev.categoryLabel || '') + '</span>' +
               '<span class="' + stateCls + '"><span class="ec-state-dot" aria-hidden="true"></span><span>' + site.escapeHtml(info.stateLabel) + '</span></span>' +
             '</div>' +
           '</div>' +
@@ -155,14 +158,13 @@
               '<h2 class="ec-title">' + site.escapeHtml(ev.title) + '</h2>' +
               '<p class="ec-desc">' + site.escapeHtml(ev.desc) + '</p>' +
               '<div class="ec-meta-chips">' +
-                '<span class="ec-chip">' + site.escapeHtml(ev.dateRange) + '</span>' +
-                '<span class="ec-chip is-green">PC / 移动端</span>' +
-                '<span class="ec-chip" id="apexEvMatchesChip">' + apexMatches.length + ' 局有效战绩</span>' +
+                '<span class="ec-chip">' + site.escapeHtml(ev.dateRange || '待定') + '</span>' +
+                statChipHtml +
               '</div>' +
             '</div>' +
             '<div class="ec-actions">' +
-              '<span class="ec-countdown" id="evCdText">' + site.escapeHtml(info.shortTimer) + '</span>' +
-              '<a class="ui-btn ' + (info.ended ? 'ui-btn-ghost' : 'ui-btn-primary') + '" href="' + site.escapeHtml(ev.href) + '">' + (info.ended ? '查看终榜 →' : '立即参与 →') + '</a>' +
+              '<span class="ec-countdown"' + (cdId ? ' id="' + cdId + '"' : '') + '>' + site.escapeHtml(info.shortTimer) + '</span>' +
+              '<a class="' + ctaCls + '" href="' + safeHref + '">' + ctaLabel + '</a>' +
             '</div>' +
           '</div>' +
         '</article>'
@@ -186,8 +188,9 @@
   });
 
   function tickCountdown() {
-    const apexEv = EVENTS_CATALOG.find(function (e) { return e.id === 'apex-s12'; });
-    const nyEv = EVENTS_CATALOG.find(function (e) { return e.id === 'newyear-2027'; });
+    const visible = getVisibleEvents();
+    const apexEv = visible.find(function (e) { return e.id === 'apex-s12'; });
+    const nyEv = visible.find(function (e) { return e.id === 'newyear-2027'; });
     const apexEl = document.getElementById('evCdText');
     if (apexEl && apexEv) apexEl.textContent = getPhaseInfo(apexEv).shortTimer;
     const nyEl = document.getElementById('nyEvCdText');
@@ -195,7 +198,16 @@
   }
 
   async function init() {
+    try {
+      const evRes = await fetch('../data/events.json?v=' + ASSET_VERSION, { cache: 'no-store' });
+      if (evRes.ok) {
+        const list = await evRes.json();
+        if (Array.isArray(list) && list.length) catalog = list;
+      }
+    } catch (_) {}
+
     renderEvents();
+
     try {
       const res = await fetch('../data/scores.json', { cache: 'no-store' });
       if (res.ok) {

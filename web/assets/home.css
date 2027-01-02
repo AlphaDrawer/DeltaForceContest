@@ -39,110 +39,6 @@ body[data-page="home"] {
   .mobile-progress-bar { display: none; }
 }
 
-/* ================= Tactical Chapter Ruler ================= */
-.chapter-ruler {
-  position: fixed;
-  left: 50%;
-  bottom: 14px;
-  transform: translateX(-50%);
-  z-index: 860;
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  padding: 6px 10px;
-  background: rgba(13, 15, 14, 0.88);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(4, 255, 138, 0.32);
-  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.52);
-}
-
-.ruler-track { display: none; }
-
-.ruler-items {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-}
-
-.ruler-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  padding: 5px 9px;
-  border: none;
-  background: transparent;
-  color: rgba(215, 208, 202, 0.6);
-  font-family: var(--font-tech);
-  font-size: 10px;
-  letter-spacing: 0.6px;
-  cursor: pointer;
-  transition: color 0.16s ease, background 0.16s ease;
-}
-
-.ruler-btn:hover { color: var(--brand-green); }
-
-.ruler-btn.is-active {
-  background: var(--brand-green);
-  color: var(--charcoal);
-}
-
-.ruler-code { display: none; }
-
-@media (min-width: 960px) {
-  .chapter-ruler {
-    left: auto;
-    right: 18px;
-    top: 50%;
-    bottom: auto;
-    transform: translateY(-50%);
-    flex-direction: column;
-    padding: 12px 8px;
-    gap: 10px;
-  }
-
-  .ruler-track {
-    display: block;
-    position: absolute;
-    left: 6px;
-    top: 16px;
-    bottom: 16px;
-    width: 2px;
-    background: rgba(255, 255, 255, 0.14);
-  }
-
-  .ruler-fill {
-    width: 100%;
-    height: 100%;
-    background: var(--brand-green);
-    box-shadow: 0 0 8px var(--brand-green);
-    transform-origin: top center;
-    transform: scaleY(var(--scroll-progress, 0));
-  }
-
-  .ruler-items {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 6px;
-    padding-left: 10px;
-  }
-
-  .ruler-btn {
-    justify-content: flex-start;
-    padding: 5px 8px;
-    gap: 6px;
-  }
-
-  .ruler-code {
-    display: inline;
-    font-family: var(--font-tech-med);
-    font-size: 9px;
-    opacity: 0.78;
-  }
-
-  .ruler-btn.is-active .ruler-code { opacity: 1; }
-}
-
 /* ================= Base Chapter Track & Sticky Architecture ================= */
 .chapter-track {
   position: relative;
@@ -353,7 +249,7 @@ body.hero-ready .rv-footer { animation-name: rvFadeUp; animation-duration: 0.5s;
 .h01-coord-rail {
   display: none;
   position: absolute;
-  right: 88px;
+  right: 40px;
   top: 24px;
   z-index: 6;
   align-items: center;
@@ -361,14 +257,14 @@ body.hero-ready .rv-footer { animation-name: rvFadeUp; animation-duration: 0.5s;
   font-family: var(--font-tech-med);
   font-size: 10px;
   letter-spacing: 1px;
-  color: rgba(24, 24, 24, 0.78);
+  color: rgba(24, 24, 24, 0.42);
   pointer-events: none;
 }
 
 .h01-coord-line {
   width: 44px;
-  height: 1.5px;
-  background: rgba(24, 24, 24, 0.6);
+  height: 1px;
+  background: rgba(24, 24, 24, 0.3);
 }
 
 @media (min-width: 960px) {
@@ -424,7 +320,7 @@ body.hero-ready .rv-footer { animation-name: rvFadeUp; animation-duration: 0.5s;
 
 @media (min-width: 960px) {
   .h01-squad-rig {
-    right: clamp(88px, 6.8vw, 126px);
+    right: clamp(36px, 4.2vw, 84px);
     width: clamp(500px, 44vw, 640px);
     height: min(88vh, 720px);
     opacity: 1;
@@ -493,19 +389,21 @@ body.hero-ready .rv-footer { animation-name: rvFadeUp; animation-duration: 0.5s;
   .h01-op-tag {
     display: inline-flex;
     align-items: center;
-    gap: 8px;
+    gap: 7px;
     position: absolute;
     right: 14px;
     bottom: 40px;
-    background: var(--charcoal);
-    color: var(--brand-green);
-    padding: 7px 12px;
-    font-family: var(--font-tech), var(--font-body);
-    font-size: 10.5px;
-    font-weight: 800;
+    background: rgba(24, 24, 24, 0.68);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    color: rgba(4, 255, 138, 0.85);
+    padding: 5px 10px;
+    font-family: var(--font-tech-med), var(--font-body);
+    font-size: 9.5px;
+    font-weight: 700;
     letter-spacing: 0.7px;
-    border-left: 3px solid var(--alert-orange);
-    box-shadow: 4px 4px 0 rgba(24, 24, 24, 0.36);
+    border-left: 2px solid rgba(251, 151, 1, 0.65);
+    opacity: 0.78;
     z-index: 5;
   }
 
@@ -535,20 +433,11 @@ body.hero-ready .rv-footer { animation-name: rvFadeUp; animation-duration: 0.5s;
 .h01-blue-tag {
   background: var(--electric-blue);
   color: var(--white);
-  font-family: var(--font-tech);
-  font-size: 11px;
-  letter-spacing: 1px;
-  padding: 4px 11px;
-  box-shadow: 3px 3px 0 var(--charcoal);
-}
-
-.h01-index-tag {
-  background: var(--charcoal);
-  color: var(--brand-green);
   font-family: var(--font-tech-med);
   font-size: 10.5px;
-  letter-spacing: 0.8px;
+  letter-spacing: 1px;
   padding: 4px 10px;
+  opacity: 0.86;
 }
 
 .h01-live-pill {
@@ -757,9 +646,9 @@ body.hero-ready .rv-footer { animation-name: rvFadeUp; animation-duration: 0.5s;
 }
 
 .h01-spec-k {
-  font-family: var(--font-tech);
-  font-size: 9px;
-  letter-spacing: 0.7px;
+  font-size: 11.5px;
+  font-weight: 900;
+  letter-spacing: 0.4px;
   color: var(--brand-green);
   white-space: nowrap;
 }
@@ -803,49 +692,7 @@ body.hero-ready .rv-footer { animation-name: rvFadeUp; animation-duration: 0.5s;
 .gb-blue { width: 38px; background: var(--electric-blue); }
 .gb-orange { width: 22px; background: var(--alert-orange); }
 
-.h01-scroll-hint {
-  display: none;
-  position: absolute;
-  left: 28px;
-  bottom: 50px;
-  flex-direction: row;
-  align-items: center;
-  gap: 10px;
-  z-index: 12;
-  pointer-events: none;
-}
-
-.h01-scroll-label {
-  font-family: var(--font-tech);
-  font-size: 9.5px;
-  letter-spacing: 1.5px;
-  color: var(--charcoal);
-}
-
-.h01-scroll-line {
-  width: 2px;
-  height: 18px;
-  background: rgba(24, 24, 24, 0.24);
-  overflow: hidden;
-  position: relative;
-}
-
-.h01-scroll-line i {
-  display: block;
-  width: 100%;
-  height: 10px;
-  background: var(--charcoal);
-  animation: scrollDrop 1.8s ease-in-out infinite;
-}
-
-@keyframes scrollDrop {
-  0% { transform: translateY(-10px); opacity: 0; }
-  45% { opacity: 1; }
-  100% { transform: translateY(22px); opacity: 0; }
-}
-
 @media (min-width: 960px) {
-  .h01-scroll-hint { display: flex; }
   .h01-club-logo { height: 36px; }
 }
 
@@ -869,19 +716,19 @@ body.hero-ready .rv-footer { animation-name: rvFadeUp; animation-duration: 0.5s;
 .h04-chapter-tag {
   display: inline-flex;
   align-items: center;
-  gap: 9px;
+  gap: 8px;
   font-family: var(--font-tech-med);
-  font-size: 11px;
+  font-size: 10.5px;
   letter-spacing: 1.4px;
-  color: var(--brand-green);
-  margin-bottom: 14px;
+  color: rgba(4, 255, 138, 0.62);
+  margin-bottom: 12px;
 }
 
 .h02-tag-sq,
 .h03-tag-sq,
 .h04-tag-sq {
-  width: 8px; height: 8px;
-  background: var(--brand-green);
+  width: 6px; height: 6px;
+  background: rgba(4, 255, 138, 0.62);
   flex-shrink: 0;
 }
 
@@ -946,7 +793,7 @@ body.hero-ready .rv-footer { animation-name: rvFadeUp; animation-duration: 0.5s;
 
 @media (min-width: 960px) {
   .stage-02-intro { padding: 36px 0; }
-  .h02-intro-layout { grid-template-columns: 0.96fr 1.04fr; gap: 54px; padding-right: 44px; }
+  .h02-intro-layout { grid-template-columns: 0.96fr 1.04fr; gap: 54px; }
 }
 
 .h02-visual { display: flex; justify-content: center; align-items: center; }
@@ -1008,8 +855,8 @@ body.hero-ready .rv-footer { animation-name: rvFadeUp; animation-duration: 0.5s;
 }
 
 .h02-photo-cap { position: absolute; left: 16px; right: 16px; bottom: 14px; z-index: 4; display: flex; flex-direction: column; gap: 2px; }
-.h02-cap-title { font-family: var(--font-tech); font-size: 11px; letter-spacing: 1.2px; color: var(--white); }
-.h02-cap-coord { font-family: var(--font-tech-med); font-size: 9.5px; letter-spacing: 0.9px; color: rgba(4, 255, 138, 0.9); }
+.h02-cap-title { font-family: var(--font-tech-med); font-size: 10px; letter-spacing: 1.2px; color: rgba(255, 255, 255, 0.72); }
+.h02-cap-coord { font-family: var(--font-tech-med); font-size: 9px; letter-spacing: 0.8px; color: rgba(4, 255, 138, 0.56); }
 
 .h02-photo-inset {
   position: absolute; right: 0; bottom: 0;
@@ -1025,7 +872,7 @@ body.hero-ready .rv-footer { animation-name: rvFadeUp; animation-duration: 0.5s;
 
 .h02-photo-inset img { width: 100%; height: 100%; object-fit: cover; }
 .h02-inset-scrim { position: absolute; inset: 0; background: linear-gradient(180deg, transparent 48%, rgba(10, 14, 12, 0.84) 100%); pointer-events: none; }
-.h02-inset-tag { position: absolute; left: 8px; bottom: 6px; font-family: var(--font-tech); font-size: 8.8px; letter-spacing: 0.9px; color: var(--brand-green); }
+.h02-inset-tag { position: absolute; left: 8px; bottom: 6px; font-family: var(--font-tech-med); font-size: 8.5px; letter-spacing: 0.9px; color: rgba(4, 255, 138, 0.65); }
 
 @media (max-width: 540px) {
   .h02-photo-stage { padding: 0 10px 38px 0; }
@@ -1127,7 +974,6 @@ body.hero-ready .rv-footer { animation-name: rvFadeUp; animation-duration: 0.5s;
 .h03-ev-layout { position: relative; z-index: 4; display: flex; flex-direction: column; gap: 26px; }
 @media (min-width: 960px) {
   .stage-03-events { padding: 36px 0; }
-  .h03-ev-layout { padding-right: 44px; }
 }
 
 .h03-ev-head {
@@ -1194,10 +1040,16 @@ body.hero-ready .rv-footer { animation-name: rvFadeUp; animation-duration: 0.5s;
 .h03-ev-cover.is-ny .h03-ev-wm { color: rgba(4, 255, 138, 0.085); }
 
 .h03-ev-op {
-  position: absolute; right: 24px; bottom: -16px;
-  height: 192px; width: auto; max-width: none; pointer-events: none;
+  position: absolute; right: 20px; bottom: -16px;
+  height: 196px; width: auto; max-width: none; pointer-events: none;
   z-index: 1;
   filter: drop-shadow(-8px 6px 0 rgba(24, 24, 24, 0.22));
+}
+
+.h03-ev-op.is-ny {
+  right: 12px;
+  bottom: -10px;
+  height: 208px;
 }
 
 .h03-ev-tags { position: relative; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
@@ -1276,7 +1128,7 @@ body.hero-ready .rv-footer { animation-name: rvFadeUp; animation-duration: 0.5s;
 
 @media (min-width: 960px) {
   .stage-04 { padding: 36px 0; }
-  .h04-layout { grid-template-columns: 1.15fr 0.85fr; gap: 46px; padding-right: 44px; }
+  .h04-layout { grid-template-columns: 1.15fr 0.85fr; gap: 46px; }
 }
 
 .h04-card-zone { display: flex; flex-direction: column; align-items: center; gap: 14px; }

@@ -6,7 +6,7 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://himeqcmsnltmrhgvairp.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self';" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <title>活动中心 · 香港大学打洲社 | Delta Force Society, HKU</title>
-  <link rel="stylesheet" href="../assets/common.css?v=20261230a" />
+  <link rel="stylesheet" href="../assets/common.css?v=20270102a" />
   <style>
     .events-toolbar {
       display: flex;
@@ -20,7 +20,7 @@
     .events-total {
       font-family: var(--font-tech-med), var(--font-body);
       font-size: 12px;
-      color: rgba(215, 208, 202, 0.68);
+      color: rgba(215, 208, 202, 0.62);
     }
 
     .events-grid {
@@ -38,6 +38,12 @@
       transition: border-color 0.16s ease, transform 0.16s ease;
     }
 
+    .event-card.is-flagship {
+      border-color: rgba(245, 196, 81, 0.62);
+      border-top: 3px solid var(--gold);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.34);
+    }
+
     .event-card.is-ended-card {
       border-color: rgba(215, 208, 202, 0.2);
     }
@@ -47,13 +53,18 @@
       transform: translateY(-2px);
     }
 
+    .event-card.is-flagship:hover {
+      border-color: var(--gold);
+    }
+
     @media (min-width: 800px) {
       .event-card { grid-template-columns: 290px 1fr; }
+      .event-card.is-flagship { grid-template-columns: 330px 1fr; }
     }
 
     .ec-media {
       position: relative;
-      min-height: 196px;
+      min-height: 204px;
       background: linear-gradient(148deg, var(--brand-green) 0%, var(--brand-green-mid) 100%);
       overflow: hidden;
       display: flex;
@@ -65,8 +76,15 @@
 
     .ec-media.is-ny {
       background:
-        radial-gradient(circle at 80% 25%, rgba(251, 151, 1, 0.34), transparent 52%),
-        linear-gradient(148deg, #16241D 0%, #0E1511 100%);
+        radial-gradient(circle at 74% 38%, rgba(251, 151, 1, 0.34), transparent 56%),
+        linear-gradient(148deg, #1A2A22 0%, #0E1511 100%);
+      color: var(--white);
+    }
+
+    .ec-media.is-flagship {
+      background:
+        radial-gradient(circle at 76% 32%, rgba(245, 196, 81, 0.28), transparent 56%),
+        linear-gradient(148deg, #1B231F 0%, #0D1210 100%);
       color: var(--white);
     }
 
@@ -83,20 +101,31 @@
     }
 
     .ec-media.is-ny .ec-media-wm {
-      color: rgba(4, 255, 138, 0.085);
-      font-size: 128px;
+      color: rgba(4, 255, 138, 0.08);
+      font-size: 126px;
       bottom: -8px;
+    }
+
+    .ec-media.is-flagship .ec-media-wm {
+      color: rgba(245, 196, 81, 0.1);
     }
 
     .ec-media-op {
       position: absolute;
       right: 12px;
-      bottom: -16px;
-      height: 184px;
+      bottom: -14px;
+      height: 186px;
       width: auto;
       max-width: none;
       pointer-events: none;
-      filter: drop-shadow(-6px 6px 0 rgba(24, 24, 24, 0.22));
+      z-index: 1;
+      filter: drop-shadow(-6px 6px 0 rgba(16, 18, 17, 0.32));
+    }
+
+    .ec-media.is-ny .ec-media-op {
+      right: 8px;
+      bottom: -10px;
+      height: 196px;
     }
 
     .ec-media-top {
@@ -123,6 +152,11 @@
     .ec-cat-pill.is-tournament {
       background: var(--charcoal);
       color: var(--brand-green);
+    }
+
+    .ec-cat-pill.is-flagship {
+      background: var(--gold);
+      color: var(--charcoal);
     }
 
     .ec-state-pill {
@@ -155,20 +189,6 @@
       box-shadow: none;
     }
 
-    .ec-ny-highlight {
-      position: relative;
-      z-index: 2;
-      margin-top: auto;
-      padding: 11px 13px;
-      background: rgba(13, 15, 14, 0.78);
-      border: 1px solid rgba(4, 255, 138, 0.3);
-      border-left: 3px solid var(--alert-orange);
-      align-self: flex-start;
-    }
-
-    .ec-ny-k { font-size: 11.5px; font-weight: 900; color: var(--alert-orange); }
-    .ec-ny-v { font-family: var(--font-tech); font-size: 16.5px; color: var(--white); margin-top: 2px; white-space: nowrap; }
-
     .ec-body {
       padding: var(--card-pad);
       display: flex;
@@ -177,8 +197,8 @@
       gap: 18px;
     }
 
-    .ec-title { font-size: clamp(22px, 3vw, 27px); font-weight: 900; color: var(--white); margin-bottom: 6px; }
-    .ec-desc { font-size: 14.5px; color: rgba(215, 208, 202, 0.86); line-height: 1.6; margin-bottom: 14px; }
+    .ec-title { font-size: clamp(22px, 3vw, 27px); font-weight: 900; color: var(--white); margin-bottom: 8px; }
+    .ec-desc { font-size: 14.5px; color: rgba(224, 220, 215, 0.88); line-height: 1.7; margin-bottom: 14px; max-width: 640px; }
 
     .ec-meta-chips {
       display: flex;
@@ -195,11 +215,6 @@
       font-size: 12.5px;
       font-weight: 700;
       color: var(--warm-gray);
-    }
-
-    .ec-chip.is-green {
-      color: var(--brand-green);
-      border-color: rgba(4, 255, 138, 0.36);
     }
 
     .ec-actions {
@@ -234,7 +249,6 @@
         <span class="page-kicker"><span class="page-kicker-sq" aria-hidden="true"></span>EVENTS // 活动中心</span>
       </div>
       <h1 class="page-hero-title">活动中心</h1>
-      <p class="page-hero-sub">按类别查找竞技赛事与社群福利活动，点进卡片即可报名或查看结果。</p>
     </div>
   </header>
 
@@ -246,7 +260,7 @@
           <button class="ui-tab" type="button" data-cat="tournament">赛事活动 <span class="ui-tab-count" id="cntTournament">1</span></button>
           <button class="ui-tab" type="button" data-cat="community">社群活动 <span class="ui-tab-count" id="cntCommunity">1</span></button>
         </div>
-        <span class="events-total" id="eventsTotalNote">进行中优先展示</span>
+        <span class="events-total" id="eventsTotalNote">共 2 项</span>
       </div>
 
       <div class="events-grid" id="eventsGrid"></div>
@@ -255,8 +269,8 @@
 
   <div id="site-footer-mount"></div>
 
-  <script src="../assets/nav.js?v=20261230a"></script>
-  <script defer src="../assets/supabase-client.js?v=20261230a"></script>
-  <script defer src="../assets/page-events.js?v=20261230a"></script>
+  <script src="../assets/nav.js?v=20270102a"></script>
+  <script defer src="../assets/supabase-client.js?v=20270102a"></script>
+  <script defer src="../assets/page-events.js?v=20270102a"></script>
 </body>
 </html>

@@ -68,7 +68,7 @@
   }
 
   function loadEventData() {
-    fetch('../../data/newyear-2027.json?v=20261229e', { cache: 'no-store' })
+    fetch('../../data/newyear-2027.json?v=20270102a', { cache: 'no-store' })
       .then(function (r) { return r.ok ? r.json() : null; })
       .then(function (data) {
         if (!data) return;
@@ -81,7 +81,7 @@
           document.getElementById('btnScorePending').classList.add('is-hidden');
         }
         if (evData.updatedAt) {
-          document.getElementById('boardUpdatedNote').textContent = '最近核验更新：' + evData.updatedAt + '，仅展示游戏昵称、成绩与对局时间。';
+          document.getElementById('boardUpdatedNote').textContent = '最近核验更新：' + evData.updatedAt + '，榜单展示游戏昵称、成绩与对局时间。';
         }
         renderTrack('boardHazard', evData.tracks && evData.tracks.hazard && evData.tracks.hazard.entries, 'loot');
         renderTrack('boardWarfare', evData.tracks && evData.tracks.warfare && evData.tracks.warfare.entries, 'kd');
@@ -135,7 +135,7 @@
         callout.textContent = '你已完成报名且具备强认证资格，直接前往右侧提交成绩即可参与排名与抽奖。';
       } else {
         callout.classList.add('is-warn');
-        callout.innerHTML = '已完成报名。<strong>领奖提示：</strong>可在 <strong>01-02 20:00</strong> 截止前加管理员微信 <strong>' + site.escapeHtml(adminWechat) + '</strong> 完成一次学生证核验，升级为强认证即可领奖。';
+        callout.innerHTML = '已完成报名。请在 <strong>01-02 20:00</strong> 截止前添加管理员微信 <strong>' + site.escapeHtml(adminWechat) + '</strong> 完成学生证核验，核验通过后即可领奖。';
       }
       return;
     }
@@ -158,7 +158,7 @@
       callout.innerHTML = '已就绪：<strong>' + site.escapeHtml(window.DFS_AUTH.formatMemberNo(profile)) + '</strong> · 强认证 ✓ · 游戏昵称 <strong>' + site.escapeHtml(profile.game_id || '--') + '</strong>';
     } else {
       callout.classList.add('is-warn');
-      callout.innerHTML = '已就绪可先报名打局交图（<strong>' + site.escapeHtml(window.DFS_AUTH.formatMemberNo(profile)) + '</strong>）；在 <strong>01-02 20:00</strong> 截止前加管理员微信 <strong>' + site.escapeHtml(adminWechat) + '</strong> 完成一次学生证核验升级为强认证即可领奖。';
+      callout.innerHTML = '账号已就绪（<strong>' + site.escapeHtml(window.DFS_AUTH.formatMemberNo(profile)) + '</strong>），现在就可以报名提交成绩；请在 <strong>01-02 20:00</strong> 截止前添加管理员微信 <strong>' + site.escapeHtml(adminWechat) + '</strong> 完成学生证核验以便领奖。';
     }
   }
 

@@ -11,36 +11,11 @@
   <link rel="preload" href="assets/hero_vlinder.webp" as="image" type="image/webp" />
   <link rel="preload" href="assets/fonts/LeagueGothic-Regular.ttf" as="font" type="font/ttf" crossorigin />
   <link rel="preload" href="assets/fonts/ZalandoSansExpanded-Black.ttf" as="font" type="font/ttf" crossorigin />
-  <link rel="stylesheet" href="assets/common.css?v=20261230a" />
-  <link rel="stylesheet" href="assets/home.css?v=20261230a" />
+  <link rel="stylesheet" href="assets/common.css?v=20270102a" />
+  <link rel="stylesheet" href="assets/home.css?v=20270102a" />
 </head>
 <body data-base="" data-page="home">
   <div id="site-nav-mount"></div>
-
-  <!-- Tactical Chapter Ruler (Desktop Right Rail / Mobile Bottom Pill) -->
-  <nav class="chapter-ruler" id="chapterRuler" aria-label="篇章导航">
-    <div class="ruler-track" aria-hidden="true">
-      <div class="ruler-fill" id="rulerFill"></div>
-    </div>
-    <div class="ruler-items">
-      <button class="ruler-btn is-active" type="button" data-target="ch-01" aria-label="跳转至篇章 01">
-        <span class="ruler-num">01</span>
-        <span class="ruler-code">ID</span>
-      </button>
-      <button class="ruler-btn" type="button" data-target="ch-02" aria-label="跳转至篇章 02">
-        <span class="ruler-num">02</span>
-        <span class="ruler-code">INTRO</span>
-      </button>
-      <button class="ruler-btn" type="button" data-target="ch-03" aria-label="跳转至篇章 03">
-        <span class="ruler-num">03</span>
-        <span class="ruler-code">EVENTS</span>
-      </button>
-      <button class="ruler-btn" type="button" data-target="ch-04" aria-label="跳转至篇章 04">
-        <span class="ruler-num">04</span>
-        <span class="ruler-code">JOIN</span>
-      </button>
-    </div>
-  </nav>
 
   <!-- Mobile Top Thin Scroll Progress Bar -->
   <div class="mobile-progress-bar" aria-hidden="true">
@@ -106,7 +81,6 @@
           <div class="container h01-content">
             <div class="h01-kicker-row reveal-item rv-kicker">
               <span class="h01-blue-tag">HKU // 2026</span>
-              <span class="h01-index-tag">CH 01 / 04</span>
               <a class="h01-live-pill" href="events/" id="h01LivePill">
                 <span class="h01-live-dot" aria-hidden="true"></span>
                 <span id="h01LiveText">查看当前社团活动 →</span>
@@ -136,32 +110,28 @@
               </button>
             </div>
 
-            <!-- 3-Column Tactical Spec Strip (Enriches composition + quick routes) -->
+            <!-- 3-Column Quick Route Strip -->
             <div class="h01-spec-strip">
               <a class="h01-spec-cell reveal-item rv-spec1" href="events/?cat=tournament">
-                <span class="h01-spec-k">TOURNAMENT</span>
-                <span class="h01-spec-v">双端独立赛事 ↗</span>
+                <span class="h01-spec-k">赛事活动</span>
+                <span class="h01-spec-v">校内冲榜与高校联赛 ↗</span>
               </a>
               <button class="h01-spec-cell reveal-item rv-spec2" type="button" data-jump="ch-02">
-                <span class="h01-spec-k">INTRO &amp; GUIDE</span>
-                <span class="h01-spec-v">认识打洲社 ↓</span>
+                <span class="h01-spec-k">社团介绍</span>
+                <span class="h01-spec-v">了解我们与网站内容 ↓</span>
               </button>
               <button class="h01-spec-cell reveal-item rv-spec3" type="button" data-jump="ch-04">
-                <span class="h01-spec-k">HKU CAMPUS</span>
-                <span class="h01-spec-v">零门槛找搭子</span>
+                <span class="h01-spec-k">加入我们</span>
+                <span class="h01-spec-v">进群找队友一起开黑 ↓</span>
               </button>
             </div>
           </div>
 
-          <!-- Stepped Dark Horizon Shutter & Scroll Cue -->
+          <!-- Stepped Dark Horizon Shutter -->
           <div class="h01-glitch-bars reveal-item rv-footer" aria-hidden="true">
             <span class="gb-dark"></span>
             <span class="gb-blue"></span>
             <span class="gb-orange"></span>
-          </div>
-          <div class="h01-scroll-hint reveal-item rv-footer" aria-hidden="true">
-            <span class="h01-scroll-label">SCROLL 01 / 04</span>
-            <span class="h01-scroll-line"><i></i></span>
           </div>
           <div class="h01-horizon" aria-hidden="true"></div>
         </div>
@@ -210,7 +180,7 @@
               </div>
 
               <h2 class="h02-intro-title">扎根港大的<br />三角洲玩家社群</h2>
-              <p class="h02-intro-lead">免费开放、端手双端、零门槛找搭子。这里可以：</p>
+              <p class="h02-intro-lead">香港大学校内的《三角洲行动》玩家社群，端游和手游玩家都欢迎一起组队。</p>
 
               <div class="h02-nav-cards">
                 <a class="h02-nav-card" href="events/?cat=tournament" data-card="0">
@@ -224,7 +194,7 @@
                   </span>
                   <div class="h02-nav-body">
                     <span class="h02-nav-title">赛事活动</span>
-                    <span class="h02-nav-sub">校内冲榜 · 跨校联赛</span>
+                    <span class="h02-nav-sub">查看校内冲榜赛和港校联赛的赛程、规则与实时榜单。</span>
                   </div>
                   <span class="h02-nav-arrow" aria-hidden="true">→</span>
                 </a>
@@ -240,7 +210,7 @@
                   </span>
                   <div class="h02-nav-body">
                     <span class="h02-nav-title">社群活动</span>
-                    <span class="h02-nav-sub">跨年福利 · 趣味挑战</span>
+                    <span class="h02-nav-sub">参加节日趣味挑战与福利抽奖，赢取赛季通行证等社团奖品。</span>
                   </div>
                   <span class="h02-nav-arrow" aria-hidden="true">→</span>
                 </a>
@@ -254,7 +224,7 @@
                   </span>
                   <div class="h02-nav-body">
                     <span class="h02-nav-title">社员指南</span>
-                    <span class="h02-nav-sub">入群说明 · NFC 碰卡</span>
+                    <span class="h02-nav-sub">了解如何加入社团活动群，以及实体社员卡的 NFC 碰卡玩法。</span>
                   </div>
                   <span class="h02-nav-arrow" aria-hidden="true">→</span>
                 </a>
@@ -281,7 +251,6 @@
                   <span>03 // FEATURED EVENTS</span>
                 </div>
                 <h2 class="h03-ev-title">近期活动</h2>
-                <p class="h03-ev-sub">选一个感兴趣的活动，点进去就能看玩法和报名。</p>
               </div>
               <div class="h03-ev-links">
                 <a class="h03-cat-chip" href="events/?cat=tournament">赛事活动</a>
@@ -295,6 +264,7 @@
               <article class="h03-ev-card is-ny" id="h03NyCard">
                 <div class="h03-ev-cover is-ny">
                   <div class="h03-ev-wm" aria-hidden="true">2027</div>
+                  <img class="h03-ev-op is-ny" src="assets/event_ny_dwolf.webp" alt="" loading="lazy" decoding="async" aria-hidden="true" />
                   <div class="h03-ev-tags">
                     <span class="h03-cat-pill is-community">社群活动</span>
                     <span class="h03-state-pill" id="h03NyState">
@@ -302,15 +272,11 @@
                       <span id="h03NyStateText">进行中</span>
                     </span>
                   </div>
-                  <div class="h03-ny-focal">
-                    <span class="h03-ny-prize">3 张通行证</span>
-                    <span class="h03-ny-target">342,027 · K/D 4.30</span>
-                  </div>
                 </div>
                 <div class="h03-ev-body">
                   <div>
                     <h3 class="h03-ev-name">过三爆四，劲过新春</h3>
-                    <p class="h03-ev-desc">烽火撤离控分、全面战场控 K/D、全员抽奖。</p>
+                    <p class="h03-ev-desc">在烽火地带成功撤离且带出物资价值最接近 342,027，或在全面战场单局 K/D 最接近 4.30，即可赢得对应模式的赛季通行证；提交有效截图还可参与抽奖。</p>
                   </div>
                   <div class="h03-ev-foot">
                     <span class="h03-ev-meta" id="h03NyCd">12.29 – 01.02</span>
@@ -335,7 +301,7 @@
                 <div class="h03-ev-body">
                   <div>
                     <h3 class="h03-ev-name">S12 纵横巅峰赛</h3>
-                    <p class="h03-ev-desc">PC / 移动端双端自由冲榜，查看终榜与五大成就。</p>
+                    <p class="h03-ev-desc">面向港大及校外固排队友的校内冲榜赛，PC 端与移动端分开排名，可查阅最终榜单与五项趣味成就得主。</p>
                   </div>
                   <div class="h03-ev-foot">
                     <span class="h03-ev-meta" id="h03ApexMeta">12.18 – 12.29</span>
@@ -413,9 +379,7 @@
               </div>
 
               <h2 class="h04-title">加入香港大学打洲社</h2>
-              <p class="h04-sub">无论端游手游、新手老兵，欢迎随时进群组队开黑。</p>
-
-              <p class="h04-join-note">添加好友请备注：<strong>三角洲 + 昵称</strong> · 通过后拉进社团活动群（欢迎 HKU 同学与外校固排搭子）。</p>
+              <p class="h04-join-note">端游手游、新手老兵都欢迎。添加下方好友并备注<strong>「三角洲 + 昵称」</strong>，通过后会拉你进社团活动群。</p>
 
               <div class="h04-contact-list">
                 <div class="h04-contact-row stg-c1">
@@ -451,8 +415,8 @@
 
   <div id="site-footer-mount"></div>
 
-  <script src="assets/nav.js?v=20261230a"></script>
-  <script defer src="assets/supabase-client.js?v=20261230a"></script>
-  <script src="assets/home.js?v=20261230a"></script>
+  <script src="assets/nav.js?v=20270102a"></script>
+  <script defer src="assets/supabase-client.js?v=20270102a"></script>
+  <script src="assets/home.js?v=20270102a"></script>
 </body>
 </html>
